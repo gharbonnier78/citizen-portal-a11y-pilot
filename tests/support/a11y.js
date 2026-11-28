@@ -11,6 +11,7 @@ import * as allure from 'allure-js-commons';
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import path from 'node:path';
 import { LEVEL_TAGS } from '../../a11y/levels.js';
+import { CATALOGUE, locate, zoomShot, fiche, ficheTexte, ficheMarkdown } from './explain.js';
 
 const ROOT = path.resolve(import.meta.dirname, '..', '..');
 const BASELINE_DIR = path.join(ROOT, 'a11y', 'baseline');
@@ -42,8 +43,9 @@ function readBaseline(stepId) {
 
 function table(rows) {
   if (!rows.length) return '_Aucune._\n';
-  return ['| Règle | Impact | WCAG | Élément |', '|---|---|---|---|',
-    ...rows.map((r) => `| [${r.rule}](${r.helpUrl}) | ${r.impact} | ${r.wcag || '—'} | \`${r.target.replace(/\|/g, '\\|')}\` |`)].join('\n') + '\n';
+  const titre = (r) => CATALOGUE.regles[r.rule]?.titre ?? r.help;
+  return ['| Problème | Gravité | WCAG | Règle axe · élément |', '|---|---|---|---|',
+    ...rows.map((r) => `| ${titre(r)} | ${(CATALOGUE.gravite[r.impact] ?? r.impact).split(' — ')[0]} | ${r.wcag || '—'} | [${r.rule}](${r.helpUrl}) · \`${r.target.replace(/\|/g, '\\|')}\` |`)].join('\n') + '\n';
 }
 
 async function annotatedScreenshot(page, findings) {
@@ -102,17 +104,32 @@ export async function checkA11y(page, { stepId, level, name }) {
     await allure.tag(`WCAG-${level}`);
     await allure.parameter(`axe ${stepId}`, `${results.passes.length} règles OK · ${findings.length} violation(s) · ${newOnes.length} nouvelle(s)`);
 
+    // Fiches lisibles pour les nouvelles violations (repère humain + capture zoomée).
+    const fiches = [];
+    for (const [i, f] of newOnes.entries()) {
+      const where = await locate(page, f.target);
+      const x = fiche(f, where);
+      fiches.push(x);
+      const zoom = await zoomShot(page, f.target, where?.box);
+      if (zoom) await test.info().attach(`a11y-${stepId}-defaut-${i + 1}-${f.rule}.png`, { body: zoom, contentType: 'image/png' });
+    }
+    // Points « à vérifier manuellement » : expliqués avec le même catalogue.
+    const toReview = flatten(results.incomplete);
+    const reviewFiches = [];
+    for (const f of toReview) reviewFiches.push(fiche(f, await locate(page, f.target)));
+
     const md = [
       `# ${name ?? stepId} — WCAG ${level}`,
       `URL : \`${new URL(page.url()).pathname}\` · axe-core ${results.testEngine.version} · tags : ${LEVEL_TAGS[level].join(', ')}`,
-      `Règles réussies : **${results.passes.length}** · non applicables : ${results.inapplicable.length} · à vérifier manuellement (incomplete) : **${results.incomplete.length}**`,
-      `\n## Nouvelles violations (bloquantes) : ${newOnes.length}\n`, table(newOnes),
-      `\n## Violations connues tolérées (référence initiale) : ${tolerated.length}\n`, table(tolerated),
-      `\n## Corrigées depuis la référence (à retirer avec \`npm run a11y:baseline\`) : ${fixed.length}\n`, table(fixed),
-      `\n## Exclusions justifiées appliquées : ${excluded.length}\n`,
-      ...applicable.map((e) => `- **${e.id}** \`${e.rule}\` sur \`${e.selector}\` — ${e.reason} (resp. ${e.owner}, ${e.ticket}, expire le ${e.expires})`),
-      `\n## À vérifier manuellement (axe « incomplete »)\n`,
-      ...results.incomplete.map((i) => `- \`${i.id}\` — ${i.help} (${i.nodes.length} élément(s))`),
+      `Règles réussies : **${results.passes.length}** · non applicables : ${results.inapplicable.length} · à vérifier manuellement : **${toReview.length}**`,
+      `\n## Nouveaux défauts (bloquants) : ${newOnes.length}\n`,
+      ...(fiches.length ? fiches.map((x, i) => ficheMarkdown(x, i + 1)) : ['_Aucun._\n']),
+      `\n## Défauts connus tolérés (référence initiale) : ${tolerated.length}\n`, table(tolerated),
+      `\n## Corrigés depuis la référence (à retirer avec \`npm run a11y:baseline\`) : ${fixed.length}\n`, table(fixed),
+      `\n## Exceptions justifiées appliquées : ${excluded.length}\n`,
+      ...applicable.map((e) => `- **${e.id}** — ${CATALOGUE.regles[e.rule]?.titre ?? e.rule} sur \`${e.selector}\` : ${e.reason} (resp. ${e.owner}, ${e.ticket}, expire le ${e.expires})`),
+      `\n## À vérifier par un humain (axe n'a pas pu conclure) : ${toReview.length}\n`,
+      ...(reviewFiches.length ? reviewFiches.map((x, i) => ficheMarkdown(x, i + 1)) : ['_Aucun._\n']),
     ].join('\n');
 
     await test.info().attach(`a11y-${stepId}-synthese.md`, { body: md, contentType: 'text/markdown' });
@@ -129,7 +146,13 @@ export async function checkA11y(page, { stepId, level, name }) {
     for (const f of fixed) test.info().annotations.push({ type: 'a11y-fixed', description: `${stepId}: ${fingerprint(f)}` });
 
     expect(expired.map((e) => `${e.id} (expirée le ${e.expires})`), `[A11Y-EXCLUSION] Exclusion(s) expirée(s) sur « ${stepId} »`).toEqual([]);
-    expect(newOnes.map((f) => `${f.rule} [${f.impact}] WCAG ${f.wcag} → ${f.target}`),
-      `[A11Y-NEW] ${newOnes.length} nouvelle(s) violation(s) WCAG ${level} sur « ${stepId} » (hors référence initiale)`).toEqual([]);
+    const message = [
+      `[A11Y-NEW] ${newOnes.length} nouveau(x) défaut(s) d'accessibilité — ${name ?? stepId} (zone ${level}, ${new URL(page.url()).pathname})`,
+      'Ces défauts ne figurent pas dans la référence initiale : ils doivent être corrigés avant fusion.',
+      '',
+      ...fiches.map((x, i) => ficheTexte(x, i + 1) + '\n'),
+      'Capture zoomée de chaque défaut : pièces jointes « a11y-…-defaut-N-….png » du rapport Allure.',
+    ].join('\n');
+    expect(newOnes.length, message).toBe(0);
   });
 }

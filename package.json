@@ -1,6 +1,6 @@
 {
   "name": "citizen-portal-a11y-pilot",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "type": "module",
   "description": "Pilote : tests d'accessibilité automatisés (axe-core + Playwright + Allure) sur des parcours utilisateurs d'un portail citoyen mocké",
