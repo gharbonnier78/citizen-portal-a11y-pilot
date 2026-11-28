@@ -8,3 +8,4 @@ lighthouse-report/
 .lighthouseci/
 server.log
 a11y-summary.md
+presentation/*.pptx

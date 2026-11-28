@@ -27,7 +27,11 @@ export default [
     },
   },
   {
-    files: ['server/**/*.js', 'tests/**/*.js', 'a11y/**/*.js', 'scripts/**/*.js', '*.config.js', '*.cjs'],
+    files: ['**/*.cjs'],
+    languageOptions: { sourceType: 'commonjs', globals: globals.node },
+  },
+  {
+    files: ['server/**/*.js', 'tests/**/*.js', 'a11y/**/*.js', 'scripts/**/*.js', '*.config.js'],
     languageOptions: { ecmaVersion: 'latest', sourceType: 'module', globals: { ...globals.node, ...globals.browser } },
     rules: { 'no-unused-vars': ['error', { ignoreRestSiblings: true }] },
   },
