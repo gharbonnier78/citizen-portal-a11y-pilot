@@ -1,0 +1,17 @@
+{
+  "name": "Pilote accessibilité — Portail citoyen",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:1-22-bookworm",
+  "hostRequirements": { "cpus": 2, "memory": "4gb" },
+  "postCreateCommand": "npm ci --no-audit --no-fund && npx playwright install --with-deps chromium",
+  "forwardPorts": [4173, 9323, 8080],
+  "portsAttributes": {
+    "4173": { "label": "Portail citoyen (mock)", "onAutoForward": "notify" },
+    "9323": { "label": "Rapport Playwright" },
+    "8080": { "label": "Rapport Allure", "onAutoForward": "openBrowser" }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": ["ms-playwright.playwright", "dbaeumer.vscode-eslint", "deque-systems.vscode-axe-linter"]
+    }
+  }
+}

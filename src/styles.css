@@ -1,0 +1,65 @@
+/* Jetons de design. Les contrastes sont choisis par niveau visé :
+   - base : texte ≥ 7:1 et liens ≥ 7:1 (compatible AAA)
+   - --muted-aa : 5,3:1 → conforme AA (4,5:1) mais pas AAA (7:1). Utilisé
+     volontairement dans la zone "niveau A" pour montrer qu'un scan AAA le signalerait. */
+:root {
+  --text: #1e1e1e;
+  --bg: #ffffff;
+  --brand: #000091;
+  --brand-contrast: #ffffff;
+  --muted-aa: #6b6b6b;
+  --muted-aaa: #3a3a3a;
+  --error: #b30000;
+  --success: #18753c;
+  --focus: #0a76f6;
+  --border: #6b6b6b;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 100%;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg);
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+a { color: var(--brand); text-underline-offset: 0.15em; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.skip-link { position: absolute; left: -9999px; top: 0; background: var(--brand); color: var(--brand-contrast); padding: .75rem 1rem; z-index: 10; }
+.skip-link:focus { left: 1rem; top: 1rem; }
+.site-header { border-bottom: 4px solid var(--brand); padding: 1rem 1.5rem; display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; }
+.site-header .logo { font-weight: 700; font-size: 1.25rem; color: var(--text); text-decoration: none; }
+.site-header nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: 1.25rem; margin: 0; padding: 0; }
+.site-header nav a[aria-current="page"] { font-weight: 700; text-decoration-thickness: 3px; }
+main { max-width: 60rem; margin: 0 auto; padding: 1.5rem; }
+.site-footer { border-top: 1px solid var(--border); padding: 1.5rem; margin-top: 3rem; }
+.site-footer ul { list-style: none; display: flex; flex-wrap: wrap; gap: 1.25rem; padding: 0; }
+.zone-badge { display: inline-block; border: 2px solid var(--brand); color: var(--brand); padding: .1rem .5rem; font-size: .875rem; font-weight: 700; border-radius: 4px; }
+.cards { list-style: none; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+.card { border: 1px solid var(--border); border-radius: 6px; padding: 1rem; }
+.card h3 { margin-top: 0; }
+.meta-aa { color: var(--muted-aa); }
+.meta-aaa { color: var(--muted-aaa); }
+.field { margin-bottom: 1.25rem; display: flex; flex-direction: column; gap: .25rem; max-width: 28rem; }
+.field input, .field select, .field textarea { font: inherit; padding: .5rem; border: 2px solid var(--border); border-radius: 4px; }
+.field input[aria-invalid="true"] { border-color: var(--error); }
+.hint { color: var(--muted-aaa); font-size: .95rem; }
+.error-text { color: var(--error); font-weight: 600; }
+.error-summary { border: 3px solid var(--error); padding: 1rem; margin-bottom: 1.5rem; }
+.error-summary a { color: var(--error); }
+.success { border: 3px solid var(--success); padding: 1rem; }
+button, .button { font: inherit; background: var(--brand); color: var(--brand-contrast); border: 0; border-radius: 4px; padding: .6rem 1.2rem; cursor: pointer; text-decoration: none; display: inline-block; }
+button.secondary { background: var(--bg); color: var(--brand); border: 2px solid var(--brand); }
+.actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+.stepper { list-style: none; display: flex; gap: 1rem; padding: 0; flex-wrap: wrap; }
+.stepper li[aria-current="step"] { font-weight: 700; text-decoration: underline; }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; padding: .5rem; border-bottom: 1px solid var(--border); }
+/* Zone AAA : interlignage et espacements renforcés (WCAG 1.4.8), cibles ≥ 44px (2.5.5). */
+.zone-aaa { line-height: 1.6; max-width: 70ch; }
+.zone-aaa a, .zone-aaa button { min-height: 44px; display: inline-flex; align-items: center; }
+.tabs [role="tablist"] { display: flex; gap: .5rem; }
+.tabs [role="tab"][aria-selected="true"] { background: var(--brand); color: var(--brand-contrast); }
+.tabs [role="tab"][aria-selected="false"] { background: var(--bg); color: var(--brand); border: 2px solid var(--brand); }
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* Styles "hérités" (page contact v1) : volontairement non conformes, voir a11y/baseline. */
+.legacy-note { color: #9a9a9a; }
+.legacy-icon-btn { background: #ccc; color: #333; width: 2.5rem; height: 2.5rem; padding: 0; }

@@ -1,0 +1,11 @@
+{
+  "firstName":"Camille","lastName":"Martin","birthDate":"1984-03-12","address":"12 rue des Lilas, 75011 Paris",
+  "requests":[
+    {"reference":"DEM-2026-000142","label":"Acte de naissance — copie intégrale","status":"Envoyé par courrier","updated":"2026-11-14"},
+    {"reference":"DEM-2026-000097","label":"Changement d'adresse","status":"Terminé","updated":"2026-09-30"}
+  ],
+  "documents":[
+    {"id":"avis-imposition-2026","label":"Avis d'imposition 2026","format":"PDF","size":"212 Ko"},
+    {"id":"attestation-droits","label":"Attestation de droits","format":"PDF","size":"98 Ko"}
+  ]
+}

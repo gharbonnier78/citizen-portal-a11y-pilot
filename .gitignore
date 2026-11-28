@@ -1,0 +1,10 @@
+node_modules/
+dist/
+allure-results/
+allure-report/
+playwright-report/
+test-results/
+lighthouse-report/
+.lighthouseci/
+server.log
+a11y-summary.md

@@ -1,0 +1,92 @@
+name: Accessibilité — parcours utilisateurs
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      demo_regression:
+        description: "Injecter une régression d'accessibilité (démonstration : le job doit échouer)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: a11y-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    name: Couche 1 — lint JSX a11y
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version-file: .nvmrc, cache: npm }
+      - run: npm ci --no-audit --no-fund
+      - run: npm run lint
+
+  e2e-a11y:
+    name: Couche 2 — parcours + axe-core (WCAG A/AA/AAA)
+    runs-on: ubuntu-24.04
+    needs: lint
+    env:
+      PORT: 4173
+      VITE_DEMO_REGRESSION: ${{ inputs.demo_regression && '1' || '0' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version-file: .nvmrc, cache: npm }
+
+      - name: 1. Installer les dépendances
+        run: npm ci --no-audit --no-fund
+
+      - name: 2. Installer Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: 3. Construire l'application
+        run: npm run build
+
+      - name: 4. Démarrer l'application en arrière-plan
+        run: |
+          nohup node server/index.js > server.log 2>&1 &
+          npx wait-on -t 60000 http://localhost:${PORT}/api/health
+
+      - name: 5. Lancer les parcours et les tests d'accessibilité
+        run: npx playwright test
+
+      - name: Générer le rapport Allure
+        if: ${{ !cancelled() }}
+        run: npm run report:allure
+
+      - name: Synthèse dans le résumé du job
+        if: ${{ !cancelled() }}
+        run: node scripts/a11y-summary.js >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: rapports-accessibilite
+          path: |
+            allure-report/
+            playwright-report/
+            server.log
+          retention-days: 30
+
+  lighthouse:
+    name: Complément — Lighthouse CI
+    runs-on: ubuntu-24.04
+    needs: lint
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version-file: .nvmrc, cache: npm }
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+      - run: npm run lhci
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with: { name: lighthouse, path: lighthouse-report/, retention-days: 30 }

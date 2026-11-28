@@ -1,0 +1,6 @@
+[
+  {"id":"acte-naissance","title":"Demander un acte de naissance","description":"Copie intégrale ou extrait, envoyé par courrier.","href":"/demarches/acte-naissance"},
+  {"id":"actualites","title":"Consulter les informations officielles","description":"Actualités et annonces des administrations.","href":"/actualites"},
+  {"id":"mon-espace","title":"Accéder à mon espace","description":"Vos informations, vos démarches et vos documents.","href":"/connexion"},
+  {"id":"contact","title":"Contacter un conseiller","description":"Formulaire de contact (ancienne version).","href":"/contact"}
+]
