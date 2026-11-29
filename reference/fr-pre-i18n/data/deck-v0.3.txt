@@ -1,0 +1,374 @@
+## Slide 1
+Tester automatiquement l’accessibilité : ce qui est vérifié, ce qui ne l’est pas
+Pilote sur un portail citoyen fictif — rappel WCAG/RGAA, couverture réelle, et cible pour la suite
+A
+AA
+AAA
+-- notes --
+Cette présentation répond à trois questions simples.
+Un : qu'est-ce que l'accessibilité et combien de règles existent, par niveau.
+Deux : parmi ces règles, lesquelles un outil automatique comme axe-core sait vérifier, et ce que notre pilote couvre réellement aujourd'hui.
+Trois : comment organiser le pilote pour mesurer cela proprement, avec des pages conformes et des pages volontairement fautives à chaque niveau.
+Je vais commencer par un rappel, sans jargon.
+
+## Slide 2
+Les trois messages à retenir
+1
+L’obligation, c’est le niveau AA
+En France, le RGAA (106 critères) traduit les 50 critères A et AA des WCAG 2.1. Le niveau AAA n’est pas exigé.
+2
+L’automate ne voit qu’une partie
+axe-core touche 16 critères A sur 31, 7 AA sur 24 et 5 AAA sur 31, souvent partiellement. Plus le niveau monte, moins il aide.
+3
+Il faut mesurer avec des défauts connus
+Des pages conformes et des pages piégées, avec 5 défauts par niveau, permettent de mesurer ce que la chaîne détecte vraiment.
+-- notes --
+Si vous ne deviez retenir que trois choses.
+Un : l'obligation légale est le niveau AA. Le RGAA, référentiel français, contient 106 critères qui vérifient les 50 critères A et AA des WCAG 2.1.
+Deux : l'outil automatique ne voit qu'une partie. Au niveau A, axe touche environ la moitié des critères ; au niveau AA, moins d'un tiers ; au niveau AAA, presque rien. Et « touche » veut souvent dire « en partie ».
+Trois : pour savoir ce que notre chaîne de test détecte vraiment, il faut l'éprouver avec des défauts connus, placés exprès. Le pilote v0.1 l'a fait partiellement ; je propose de le faire systématiquement.
+
+## Slide 3
+L’accessibilité numérique en une minute
+Permettre à toute personne d’utiliser un service en ligne, quel que soit son handicap ou sa situation : aveugle, malvoyante, sourde, à mobilité réduite, avec des troubles cognitifs… mais aussi au soleil, avec un bras dans le plâtre, ou âgée.
+P
+Perceptible
+L’information doit pouvoir être perçue autrement : texte pour une image, sous-titres pour une vidéo, contraste suffisant.
+U
+Utilisable
+Tout doit fonctionner au clavier, sans piège, sans limite de temps imposée, avec un focus visible.
+C
+Compréhensible
+Textes clairs, comportement prévisible, erreurs expliquées et aide pour les corriger.
+R
+Robuste
+Le code doit être lisible par les technologies d’assistance : bons noms, rôles et états.
+Cadre légal en France : loi du 11 février 2005 (article 47), décret 2019-768 et RGAA 4.1.2 pour les services publics. L’Acte européen sur l’accessibilité étend l’obligation à de nombreux services privés depuis le 28 juin 2025.
+-- notes --
+L'accessibilité numérique, c'est permettre à chacun d'utiliser un service en ligne. Pas seulement les personnes en situation de handicap permanent : aussi quelqu'un en situation temporaire ou passagère.
+Les règles WCAG s'organisent autour de quatre principes, qu'on peut retenir avec l'acronyme « POUR » en anglais.
+Perceptible : on doit pouvoir percevoir l'information par un autre sens. Utilisable : on doit pouvoir tout faire au clavier, sans piège. Compréhensible : le contenu et les erreurs doivent être clairs. Robuste : le code doit être compris par les technologies d'assistance, comme un lecteur d'écran.
+Côté légal en France : la loi de 2005 et le RGAA pour le secteur public ; et depuis juin 2025, l'Acte européen sur l'accessibilité concerne aussi de nombreux services privés.
+
+## Slide 4
+Combien de règles ? WCAG 2.2 et RGAA 4.1.2
+chart: WCAG 2.2 : 86 critères de succès
+categories: Niveau A | Niveau AA | Niveau AAA
+series: Critères WCAG 2.2=[31.0, 24.0, 31.0]
+Les niveaux sont cumulatifs : être AA, c’est respecter les 31 critères A et les 24 critères AA, soit 55 critères.
+RGAA 4.1.2 (référentiel français)
+106
+critères de contrôle, environ 2,5 tests chacun
+13
+thématiques : images, couleurs, formulaires, navigation…
+50
+critères WCAG 2.1 couverts : 30 de niveau A et 20 de niveau AA
+Le RGAA s’appuie sur WCAG 2.1, pas encore sur 2.2.
+-- notes --
+Combien de règles exactement ?
+La norme internationale WCAG, version 2.2, compte 86 critères de succès : 31 de niveau A, 24 de niveau AA, 31 de niveau AAA.
+Les niveaux s'empilent : viser AA, c'est respecter A et AA, donc 55 critères.
+Le RGAA, référentiel français, est construit sur la version précédente, WCAG 2.1. Il traduit ses 50 critères A et AA en 106 critères de contrôle, répartis en 13 thématiques, avec en moyenne deux à trois tests concrets par critère. C'est cette grille qu'utilise un auditeur.
+Les WCAG disent ce qu'il faut obtenir ; le RGAA dit comment le vérifier.
+
+## Slide 5
+À quoi doit-on être conforme ?
+A
+Obligatoire
+Le minimum vital. Sans lui, des personnes sont tout simplement bloquées : image sans texte, formulaire impossible au clavier.
+AA
+Obligatoire
+La cible légale (RGAA, norme européenne EN 301 549). Elle ajoute contraste, zoom, focus visible, messages d’erreur utiles.
+AAA
+Non exigé
+Impossible à garantir sur tous les contenus. On peut le viser sur des zones précises, comme l’espace personnel dans le pilote.
+Conséquence pour les tests : tout ce qui est A et AA doit être vérifié, automatiquement quand c’est possible, sinon manuellement. Le AAA est un objectif de qualité, pas une conformité à démontrer.
+-- notes --
+Concrètement, à quoi doit-on être conforme ?
+Niveaux A et AA : obligatoires. C'est ce que demandent le RGAA et la norme européenne.
+Niveau AAA : non exigé, parce que certains critères ne sont pas atteignables pour tous les contenus. Par exemple, un contraste de 7:1 partout, ou expliquer chaque mot rare. On peut le viser sur une zone, comme on l'a fait sur l'espace personnel.
+Conséquence directe pour la stratégie de test : tout ce qui relève de A et AA doit être vérifié. Automatiquement quand l'outil le permet, et sinon par une vérification manuelle. C'est précisément ce partage que les slides suivantes rendent visible.
+
+## Slide 6
+Niveau A : 10 critères représentatifs (sur 31)
+Critère WCAG | Ce que ça veut dire, concrètement | axe le vérifie ? | Dans le pilote v0.1
+1.1.1 Contenu non textuel | Toute image utile a une alternative textuelle | oui | Conçu · vérifié par axe · défaut provoqué, détecté
+1.3.1 Information et relations | Titres, listes, tableaux, groupes de champs balisés | partiel | Conçu · vérifié par axe
+2.1.1 Clavier | Tout est utilisable au clavier | partiel | Conçu · vérifié par test Playwright
+2.1.2 Pas de piège au clavier | On peut toujours sortir d’un composant | non | Non couvert
+2.4.1 Contourner des blocs | Lien « Aller au contenu principal » | oui | Conçu · vérifié par axe
+2.4.2 Titre de page | Un titre unique et explicite par page | partiel | Conçu · vérifié par axe
+2.4.3 Parcours du focus | Ordre de tabulation logique | non | Conçu · vérifié par test Playwright
+3.3.1 Identification des erreurs | Le champ en erreur est signalé en texte | non | Conçu · vérifié par test Playwright
+3.3.2 Étiquettes ou instructions | Chaque champ a une étiquette visible | partiel | Conçu · vérifié par axe · défaut provoqué, NON détecté
+4.1.2 Nom, rôle, valeur | Un bouton icône a un nom accessible | oui | Conçu · vérifié par axe · défaut provoqué, détecté
+Sur ces 10 critères : axe en touche 7 · le pilote en implémente 9 · en vérifie automatiquement 9 · défauts provoqués : 3 (2 détectés)
+-- notes --
+Voici dix critères du niveau A, choisis parmi les 31 parce qu'on les rencontre dans presque tout service en ligne.
+Colonne « axe le vérifie ? » : oui si une règle de l'outil le contrôle bien, partiel s'il ne contrôle qu'un aspect, non s'il ne le contrôle pas du tout. Exemple de partiel : pour le titre de page, axe vérifie qu'il existe, pas qu'il est pertinent.
+Colonne pilote : ce que la version actuelle fait. Neuf critères sur dix sont implémentés. Trois défauts ont été provoqués : deux sont détectés, et un, l'étiquette manquante remplacée par un texte indicatif, n'est pas détecté par axe.
+Seul le piège au clavier n'est pas couvert du tout.
+
+## Slide 7
+Niveau AA : 10 critères représentatifs (sur 24)
+Critère WCAG | Ce que ça veut dire, concrètement | axe le vérifie ? | Dans le pilote v0.1
+1.3.5 Finalité des champs | autocomplete="email" sur le champ e-mail | oui | Conçu · vérifié par axe
+1.4.3 Contraste minimum | Texte contrasté à 4,5:1 au moins | oui | Conçu · vérifié par axe · défaut provoqué, détecté
+1.4.4 Redimensionnement du texte | Zoom texte à 200 % sans perte | partiel | Conçu · non vérifié automatiquement
+1.4.10 Redistribution | Lisible à 320 px sans défilement horizontal | non | Non couvert
+1.4.11 Contraste non textuel | Bordures de champs, icônes à 3:1 | non | Conçu · non vérifié automatiquement
+1.4.12 Espacement du texte | Rien ne se coupe si on espace le texte | partiel | Non couvert
+2.4.6 En-têtes et étiquettes | Des intitulés qui décrivent le contenu | non | Conçu · non vérifié automatiquement
+2.4.7 Visibilité du focus | On voit où est le focus clavier | non | Conçu · vérifié par test Playwright
+3.3.3 Suggestion après erreur | « Format : JJ/MM/AAAA » | non | Conçu · non vérifié automatiquement
+4.1.3 Messages d’état | « 1 résultat » annoncé sans déplacer le focus | non | Conçu · non vérifié automatiquement
+Sur ces 10 critères : axe en touche 4 · le pilote en implémente 8 · en vérifie automatiquement 3 · défauts provoqués : 1 (1 détecté)
+-- notes --
+Dix critères du niveau AA, sur 24.
+On voit tout de suite la différence avec le niveau A : axe n'en touche que quatre sur dix. Le contraste et l'autocomplétion sont bien vérifiés. Le zoom et l'espacement du texte, seulement en partie. La redistribution à 320 pixels, les intitulés pertinents, les suggestions après erreur ou l'annonce des messages d'état ne sont pas vérifiés du tout par l'outil.
+Dans le pilote, huit sont implémentés, mais seulement trois sont vérifiés automatiquement. Le focus visible l'est grâce à un test Playwright écrit à la main, pas grâce à axe.
+Un seul défaut AA a été provoqué : le contraste, et il est détecté.
+
+## Slide 8
+Niveau AAA : 10 critères représentatifs (sur 31)
+Critère WCAG | Ce que ça veut dire, concrètement | axe le vérifie ? | Dans le pilote v0.1
+1.4.6 Contraste renforcé | Texte contrasté à 7:1 au moins | oui | Conçu · vérifié par axe · défaut provoqué, détecté
+1.4.8 Présentation visuelle | Lignes courtes, interlignage 1,5 | non | Conçu · non vérifié automatiquement
+2.1.3 Clavier, sans exception | Aucune fonction réservée à la souris | partiel | Conçu · vérifié par test Playwright
+2.2.3 Pas de délai | Aucune limite de temps | non | Conçu · non vérifié automatiquement
+2.4.9 Fonction du lien (lien seul) | « Télécharger l’avis d’imposition (PDF) » | partiel | Conçu · vérifié par axe
+2.4.10 En-têtes de section | Contenu découpé par des titres | non | Conçu · non vérifié automatiquement
+2.5.5 Taille de cible renforcée | Cibles cliquables de 44 × 44 px | non | Conçu · non vérifié automatiquement
+3.1.3 Mots rares | Le jargon administratif est expliqué | non | Non couvert
+3.1.4 Abréviations | « PDF » développé | non | Conçu · non vérifié automatiquement
+3.3.5 Aide | Aide contextuelle disponible | non | Conçu · non vérifié automatiquement
+Sur ces 10 critères : axe en touche 3 · le pilote en implémente 9 · en vérifie automatiquement 3 · défauts provoqués : 1 (1 détecté)
+-- notes --
+Dix critères AAA sur 31.
+Ici, l'automate n'aide presque plus : le contraste renforcé est vérifié, la fonction d'un lien et le clavier sans exception en partie, et c'est tout.
+Le pilote implémente neuf de ces critères dans l'espace personnel, mais n'en vérifie automatiquement que trois. Les autres, comme les abréviations, l'aide contextuelle ou l'absence de limite de temps, demandent un humain.
+Un seul défaut AAA a été provoqué : le contraste des dates dans la zone A, détecté uniquement quand on scanne en AAA.
+Message : pour le AAA, une page verte ne prouve à peu près rien.
+
+## Slide 9
+Plus le niveau monte, moins l’automate aide
+chart: Critères WCAG 2.2 touchés par au moins une règle axe-core 4.14
+categories: A | AA | AAA
+series: Critères touchés par axe=[16.0, 7.0, 5.0] | Critères non touchés=[15.0, 17.0, 26.0]
+Comment le lire
+A : 16 critères sur 31, environ la moitié.
+AA : 7 sur 24, moins d’un tiers.
+AAA : 5 sur 31.
+« Touché » ≠ « vérifié » : souvent, une règle ne contrôle qu’un aspect du critère, comme la présence d’un titre mais pas sa pertinence.
+Décompte établi à partir des étiquettes WCAG des 105 règles d’axe-core 4.14.1.
+-- notes --
+Ce graphique résume la couverture possible de l'outil, sur l'ensemble de la norme et pas seulement sur nos exemples.
+On a pris les 105 règles d'axe-core, version 4.14, et regardé à quels critères WCAG elles sont rattachées.
+Au niveau A, l'outil touche 16 critères sur 31. Au niveau AA, 7 sur 24. Au niveau AAA, 5 sur 31.
+Et attention : « touché » ne veut pas dire « entièrement vérifié ». Une règle contrôle souvent un seul aspect.
+C'est ce qui justifie la couche manuelle. Ce n'est pas une faiblesse d'axe : ces critères demandent un jugement humain.
+
+## Slide 10
+Le pilote v0.1 en un schéma
+A
+Informations officielles
+Pages conformes A, avec un écart AAA voulu (contraste 5,3:1)
+AA
+Accueil, démarche, connexion
+Pages conformes AA
+AAA
+Mon espace
+Pages conformes AAA
+!
+Contact (page piégée)
+5 défauts provoqués, de niveau A et AA
+1. Installer
+2. Chromium
+3. Construire
+4. Démarrer
+5. Tester
+Le même script tourne dans Codespaces, en local et dans GitHub Actions.
+À chaque étape d’un parcours
+une action utilisateur (clic, saisie)
+une vérification fonctionnelle
+un scan axe au niveau de la zone
+une capture dans le rapport Allure
+-- notes --
+Le pilote actuel, en un seul schéma.
+À gauche, le site : trois zones conformes, une par niveau, et une page piégée, Contact, qui contient des défauts placés exprès.
+Au centre, les cinq étapes de la chaîne, identiques partout.
+À droite, ce qui se passe à chaque étape d'un parcours : on agit comme un utilisateur, on vérifie que la fonction marche, on lance axe avec le niveau de la zone, et on garde une preuve dans le rapport.
+C'est déjà le principe « pages conformes / pages piégées » que vous décriviez, mais pas encore de façon systématique : une seule page piégée, et ses défauts ne couvrent pas les trois niveaux.
+
+## Slide 11
+Couvre-t-on les 10 + 10 + 10 ? Pas encore
+chart: Pilote v0.1, sur les 10 critères retenus par niveau
+categories: A | AA | AAA
+series: Implémentés (conçus)=[9.0, 8.0, 9.0] | Vérifiés automatiquement=[9.0, 3.0, 3.0] | Défauts provoqués=[3.0, 1.0, 1.0]
+Réponse franche
+Conçus : presque tout (9, 8 et 9 sur 10).
+Vérifiés automatiquement : 9 en A, mais seulement 3 en AA et 3 en AAA, dont certains en partie.
+Défauts provoqués : 3 en A, 1 en AA, 1 en AAA, au lieu de 5 par niveau. 4 sont détectés sur 5.
+Donc : le pilote démontre le principe, pas encore la couverture.
+-- notes --
+Votre question : est-ce que le pilote couvre bien 10 critères A, 10 AA et 10 AAA, conformes par conception et vérifiés par les outils ? La réponse franche est : pas encore.
+Côté conception, oui presque : le site implémente la quasi-totalité des critères retenus.
+Côté vérification automatique, non : c'est bon en A grâce à axe et aux tests clavier, mais en AA et en AAA seuls trois critères sur dix sont vérifiés automatiquement.
+Côté défauts provoqués, on en a cinq au total, et pas cinq par niveau.
+Conclusion : le pilote v0.1 démontre que la chaîne fonctionne. Il ne démontre pas encore la couverture. C'est l'objet de la proposition qui suit.
+
+## Slide 12
+Ce que le pilote v0.1 a montré
+Ce qu’on a testé | Résultat | Ce que ça nous apprend
+12 étapes de pages conformes | 0 violation | Les règles que l’outil sait vérifier sont respectées, rien de plus.
+Page piégée : 5 défauts | 4 détectés, 1 invisible | Un champ sans étiquette passe à travers axe et le lint.
+Zone A scannée en AAA | 1 écart détecté | Le niveau demandé à l’outil change bien ce qui est contrôlé.
+Défaut ajouté exprès (régression) | Pipeline rouge | Un nouveau défaut détectable est bloqué avant livraison.
+Test clavier écrit à la main | 1 vrai défaut trouvé | Le lien « Aller au contenu » n’était plus le premier arrêt. Corrigé.
+Lisibilité des erreurs (v0.1.1) | Fiches en français | Un non-spécialiste comprend le problème, sa gravité et la correction.
+Sur la page piégée, les éléments détectés sont encadrés en rouge dans le rapport. Le champ e-mail sans étiquette ne l’est pas.
+-- notes --
+Les résultats du pilote v0.1, simplifiés.
+Les pages conformes ne remontent aucune violation, ce qui veut seulement dire que les règles que l'outil connaît sont respectées.
+Sur la page piégée, quatre défauts sur cinq sont détectés. Le cinquième, un champ sans étiquette, passe inaperçu.
+Le scan AAA de la zone A trouve bien l'écart attendu, et un défaut ajouté exprès fait échouer le pipeline.
+Enfin, le résultat le plus intéressant n'est pas venu d'axe : c'est un test clavier écrit à la main qui a trouvé un vrai défaut de conception. Les tests dédiés ont donc toute leur place à côté de l'outil.
+
+## Slide 13
+Lire le rapport : quatre cas
+Nouveau défaut
+Absent de la liste des défauts connus. Le pipeline échoue : on corrige avant de livrer.
+Défaut connu
+Il existait déjà et figure dans la liste des défauts connus. Il ne bloque pas mais reste affiché, pour qu’on le corrige un jour.
+Exception justifiée
+Un élément précis qu’on ne maîtrise pas (widget d’un fournisseur), avec un responsable et une date limite.
+À vérifier par un humain
+L’outil n’a pas pu trancher. Exemple dans le pilote : un attribut ARIA sur le résumé d’erreurs.
+Chaque défaut rouge et chaque point gris est accompagné d’une fiche en français (slide suivante). La liste des défauts connus ne peut que raccourcir.
+-- notes --
+Pour lire le rapport, il suffit de connaître quatre cas.
+Rouge : un défaut nouveau. C'est le seul qui bloque.
+Orange : un défaut déjà connu. On ne bloque pas l'équipe, mais il reste visible à chaque exécution.
+Violet : une exception justifiée, par exemple un composant d'un fournisseur qu'on ne peut pas modifier. Elle a toujours un responsable et une date limite ; passé cette date, elle bloque.
+Gris : l'outil n'a pas su trancher, un humain doit regarder.
+La liste des défauts connus fonctionne comme un cliquet : elle ne peut que diminuer.
+
+## Slide 14
+Un défaut expliqué pour toute l’équipe
+Rubrique | 1. BOUTON SANS NOM — Accueil (zone AA)
+Problème | Un bouton n’a aucun texte lisible par les technologies d’assistance (souvent : une icône seule).
+Où | Bouton sans texte lisible (affiche seulement « ⚙ »), juste après « Rechercher », section « Bienvenue sur le portail citoyen »
+Qui est gêné | Utilisateurs de lecteur d’écran : ils entendent « bouton » sans savoir à quoi il sert. Utilisateurs de commande vocale : ils ne peuvent pas le nommer.
+Gravité | Bloquant — certaines personnes ne peuvent pas utiliser cet élément
+Correction | Ajouter un texte visible dans le bouton, ou à défaut aria-label="…" décrivant l’action.
+Référentiels | WCAG 4.1.2 Nom, rôle et valeur (A) · RGAA 7.1, 11.9
+Pour le développeur | Règle axe button-name, HTML de l’élément, diagnostic d’axe, lien vers la documentation
+Capture zoomée jointe au rapport, une par nouveau défaut.
+Comment c’est produit
+Un catalogue en français de 47 règles axe, versionné dans le dépôt
+Le « Où » est calculé dans la page : nature, texte lu, voisin, section
+La même fiche dans le message d’échec, Allure et le résumé GitHub
+Correspondances RGAA à faire relire par un expert
+-- notes --
+Avant, un défaut s'affichait sous la forme « button-name, critical, WCAG 4.1.2, point secondary » : compréhensible pour un développeur qui connaît l'outil, opaque pour tous les autres.
+Depuis la version 0.1.1, chaque nouveau défaut produit une fiche en français. Elle dit quel est le problème, où il se trouve en des termes qu'on retrouve à l'écran, qui est gêné, la gravité, comment corriger et les critères WCAG et RGAA. Les détails techniques restent disponibles pour le développeur.
+À droite, la capture zoomée jointe au rapport : on voit immédiatement le bouton en cause, à côté de « Rechercher ».
+Ces explications viennent d'un catalogue de 47 règles, versionné dans le dépôt et protégé par des tests. Un point d'attention : les correspondances avec les critères RGAA sont indicatives et doivent être relues par un expert avant tout usage contractuel.
+
+## Slide 15
+Proposition : pages conformes et pages piégées, par niveau
+Pages conformes
+Pages piégées (jumelles)
+A
+10 critères A respectés
+5 défauts A provoqués
+AA
+10 critères AA respectés
+5 défauts AA provoqués
+AAA
+10 critères AAA respectés
+5 défauts AAA provoqués
+Principe : chaque page piégée est la copie d’une page conforme, avec 5 défauts ciblés. On décide à l’avance qui doit détecter chaque défaut : axe, un test Playwright dédié, ou seulement un humain. Le pilote mesure ensuite l’écart entre l’attendu et l’observé.
+-- notes --
+Voici la proposition, qui reprend exactement votre idée.
+Pour chaque niveau, deux jeux de pages. Des pages conformes, qui respectent les dix critères retenus. Et des pages jumelles, identiques mais dans lesquelles on provoque cinq défauts ciblés de ce niveau.
+L'intérêt des jumelles : on ne multiplie pas les pages. On part de la page conforme et on la casse de façon contrôlée, ce qui permet de comparer directement.
+Et surtout, pour chaque défaut, on décide à l'avance qui est censé le détecter : axe, un test Playwright écrit pour ça, ou seulement un humain. Le pilote devient alors une mesure : ce qu'on attendait de la chaîne de test, contre ce qu'elle a réellement trouvé.
+
+## Slide 16
+Les 15 défauts ciblés et qui doit les détecter
+Niv. | Critère | Défaut provoqué | Détecteur attendu
+A | 1.1.1 | Image informative sans alternative | axe
+A | 4.1.2 | Bouton icône sans nom accessible | axe
+A | 2.4.2 | Page sans titre | axe
+A | 2.1.2 | Fenêtre modale qui piège le focus | test Playwright
+A | 3.3.2 | Champ avec texte indicatif seul, sans étiquette | humain
+AA | 1.4.3 | Texte gris à 3:1 | axe
+AA | 1.3.5 | autocomplete invalide sur l’e-mail | axe
+AA | 1.4.10 | Défilement horizontal à 320 px | test Playwright
+Niv. | Critère | Défaut provoqué | Détecteur attendu
+AA | 2.4.7 | Focus masqué (outline: none) | test Playwright
+AA | 4.1.3 | Message de résultat non annoncé | humain
+AAA | 1.4.6 | Texte à 5:1 (conforme AA, pas AAA) | axe
+AAA | 2.4.9 | Plusieurs liens « En savoir plus » vers des pages différentes | axe
+AAA | 2.5.5 | Cibles cliquables de 30 px | test Playwright
+AAA | 3.1.4 | Abréviation non expliquée | humain
+AAA | 2.2.3 | Session limitée à 5 minutes | humain
+Résultat attendu : axe 7 défauts sur 15, tests Playwright dédiés 4, humain seul 4. Le pilote v0.2 confirmera ou corrigera ces prévisions.
+-- notes --
+Voici les quinze défauts que je propose de provoquer, cinq par niveau.
+Pour chacun, la colonne de droite dit qui devrait le détecter. Ce n'est pas un hasard : on mélange volontairement des défauts que l'outil voit, des défauts qu'un test Playwright spécifique peut voir, comme un défilement horizontal à 320 pixels ou un focus masqué, et des défauts que seul un humain peut juger, comme un message de résultat qui n'est pas annoncé au lecteur d'écran.
+Prévision : axe en trouverait sept sur quinze, les tests dédiés quatre, et quatre resteraient pour la vérification manuelle.
+C'est une prévision : le pilote v0.2 servira justement à la confirmer ou à la corriger.
+
+## Slide 17
+Ce que le pilote v0.2 mesurera
+chart: Détection attendue des 5 défauts provoqués par niveau
+categories: A | AA | AAA
+series: axe=[3.0, 2.0, 2.0] | Test Playwright dédié=[1.0, 2.0, 1.0] | Humain seul=[1.0, 1.0, 2.0]
+Indicateurs produits à chaque exécution
+Faux positifs : alertes sur les pages conformes. Attendu : 0.
+Taux de détection : défauts trouvés sur défauts provoqués, par niveau et par outil.
+Écart à la prévision : un défaut « axe » non détecté est une surprise à analyser.
+Reste à charge manuel : la liste des critères que seule la revue humaine couvre, qui sert de grille d’audit.
+-- notes --
+Ce que le pilote v0.2 produira, à chaque exécution.
+Le graphique montre la prévision par niveau : on voit que la part de l'humain augmente quand le niveau monte.
+Quatre indicateurs. Les faux positifs : l'outil ne doit rien signaler sur les pages conformes. Le taux de détection : combien de défauts provoqués sont trouvés, par niveau et par outil. L'écart à la prévision : si un défaut qu'on pensait détectable par axe passe inaperçu, c'est une information. Et le reste à charge manuel : la liste exacte de ce que la revue humaine doit couvrir.
+Ce dernier point est le plus utile pour un projet réel : il dit précisément où mettre l'effort manuel.
+
+## Slide 18
+La part humaine : les technologies d’assistance
+Technologie d’assistance | Utilisée par | Ce qu’elle permet de vérifier
+Lecteur d’écran : NVDA, JAWS, VoiceOver, TalkBack | personnes aveugles ou très malvoyantes | ordre de lecture, noms des éléments, annonce des erreurs et des résultats
+Plage braille | personnes aveugles, sourdaveugles | les mêmes informations, en braille
+Loupe, zoom 200 à 400 % | personnes malvoyantes | contenus perdus ou qui se chevauchent
+Clavier seul | handicap moteur | pièges, ordre et visibilité du focus
+Commande vocale | handicap moteur | boutons impossibles à nommer à la voix
+Proposition : environ 30 minutes par parcours critique, avec la grille du dépôt (docs/verification-manuelle.md). Ces essais se font sur un poste Windows ou un Mac : Codespaces ne peut pas faire tourner un lecteur d’écran.
+-- notes --
+La part humaine, avec les technologies d'assistance. Ce sont les outils qu'utilisent les personnes en situation de handicap pour naviguer.
+Le lecteur d'écran lit la page à voix haute ; c'est le test le plus révélateur : on entend tout de suite si une erreur est annoncée ou non.
+La loupe et le zoom montrent ce qui se casse quand on agrandit. Le clavier seul révèle les pièges. La commande vocale montre les boutons qu'on ne peut pas nommer.
+Proposition : une demi-heure par parcours critique, avec la grille du dépôt. Et ces essais se font sur un vrai poste, pas dans Codespaces.
+
+## Slide 19
+Suites proposées
+Décision attendue : lancer la v0.2 du pilote
+1
+Pages piégées
+Créer les pages jumelles avec les 15 défauts ciblés
+2
+Tests dédiés
+Ajouter les 4 tests Playwright : piège, reflow, focus, taille de cible
+3
+Mesurer
+Comparer détection attendue et observée, par niveau et par outil
+4
+Revue experte
+Faire relire les correspondances RGAA du catalogue, puis passer la grille manuelle
+-- notes --
+Pour conclure, la décision attendue est de lancer la version 0.2 du pilote.
+Quatre étapes. Un : créer les pages piégées, jumelles des pages conformes, avec les quinze défauts. Deux : écrire les quatre tests Playwright dédiés à ce qu'axe ne voit pas mais qu'un script peut mesurer. Trois : mesurer l'écart entre la détection prévue et la détection réelle. Quatre : faire relire par un expert les correspondances RGAA du catalogue d'explications, puis faire passer la revue humaine sur ce qui reste.
+À la fin, on saura précisément, niveau par niveau, ce que l'automatisation couvre et où il faut mettre l'effort manuel. C'est exactement l'information qui manque aujourd'hui pour dimensionner l'accessibilité sur un projet réel.
+

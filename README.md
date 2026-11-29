@@ -169,6 +169,7 @@ npm run demo:regression   # adds an icon button without a name → the pipeline 
 npm run demo:lint         # faulty JSX file → the linter sees it as soon as it is written, without a browser
 npm run lhci              # Lighthouse CI: 1.0 on the clean pages… which does not prove compliance
 npm run deck              # regenerates the EN and FR presentations from the translation tables
+npm run compare:fr-reference  # compares the French version with the frozen pre-i18n reference (0 unexpected deviation)
 ```
 
 ## What the tool does not see
