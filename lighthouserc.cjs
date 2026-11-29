@@ -1,23 +1,23 @@
-// Lighthouse CI : complément optionnel. Son score d'accessibilité repose lui aussi
-// sur axe-core (sous-ensemble de règles, pages statiques seulement, sans parcours).
-// Utile surtout pour suivre performance et bonnes pratiques dans la durée.
+// Lighthouse CI: optional complement. Its accessibility score is also based on
+// axe-core (a subset of the rules, static pages only, no journeys). Mostly useful
+// to track performance and best practices over time. Every site language is audited.
+const { locales } = require('./i18n/locales.json');
+
+const PAGES = ['', 'news', 'services/birth-certificate', 'contact'];
+const urls = Object.keys(locales).flatMap((l) => PAGES.map((p) => `http://localhost:4173/${l}/${p}`));
+
 module.exports = {
   ci: {
     collect: {
       startServerCommand: 'npm run start',
-      startServerReadyPattern: 'Portail citoyen',
-      url: [
-        'http://localhost:4173/',
-        'http://localhost:4173/actualites',
-        'http://localhost:4173/demarches/acte-naissance',
-        'http://localhost:4173/contact',
-      ],
+      startServerReadyPattern: 'Citizen portal',
+      url: urls,
       numberOfRuns: 1,
       settings: { preset: 'desktop', chromeFlags: '--no-sandbox --headless=new', onlyCategories: ['accessibility', 'best-practices', 'performance'] },
     },
     assert: {
-      // Même logique que la référence axe : la page héritée a un seuil "plancher"
-      // égal à son score initial (0,82) — il ne doit pas baisser ; les autres pages ≥ 0,9.
+      // Same logic as the axe baseline: the legacy page has a "floor" threshold equal
+      // to its initial score (0.82) — it must not go down; the other pages ≥ 0.9.
       assertMatrix: [
         {
           matchingUrlPattern: '.*/contact$',

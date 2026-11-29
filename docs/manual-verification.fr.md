@@ -1,5 +1,7 @@
 # Vérifications manuelles et technologies d'assistance
 
+*English version: [manual-verification.md](manual-verification.md)*
+
 Les tests automatisés (lint + axe) sont les **couches 1 et 2**. Ce document décrit la **couche 3** : ce qu'un humain doit vérifier, et avec quels outils.
 
 ## Qu'est-ce qu'une technologie d'assistance ?
@@ -18,7 +20,7 @@ C'est un logiciel ou un matériel qu'une personne en situation de handicap utili
 
 ## Protocole minimal par parcours (environ 30 min par parcours)
 
-Rejouer **les mêmes parcours** que les tests automatisés.
+Rejouer **les mêmes parcours** que les tests automatisés, dans **chaque langue du site** (`/en/…`, `/fr/…`).
 
 ### 1. Clavier seul (sans souris)
 - [ ] Le premier Tab atteint « Aller au contenu principal ».
@@ -46,9 +48,16 @@ Rejouer **les mêmes parcours** que les tests automatisés.
 - [ ] Vocabulaire simple, abréviations expliquées (zone AAA).
 - [ ] Aucune limite de temps imposée.
 
+### 5. Langues
+- [ ] Le lecteur d'écran prend la bonne voix sur chaque page (`lang` de la page, WCAG 3.1.1).
+- [ ] Dans le sélecteur de langue, chaque nom de langue est prononcé dans sa langue (`lang` du lien, WCAG 3.1.2).
+- [ ] Changer de langue garde la même page, et le focus repart du haut de la page.
+- [ ] Dates, nombres et pluriels se lisent naturellement dans chaque langue (« 1 résultat », « 4 erreurs à corriger »).
+- [ ] Aucun texte ne reste dans l'autre langue (étiquettes, messages d'erreur, titres de page, alternatives).
+
 ## Défaut piège présent dans le pilote
 
-Sur `/contact`, le champ e-mail n'a **qu'un placeholder**. axe et le lint ne signalent rien. Avec un lecteur d'écran, le champ est annoncé de façon variable selon le couple navigateur / lecteur, et l'indication disparaît dès la saisie. C'est un bon exercice pour montrer l'apport de la couche 3.
+Sur `/fr/contact` (comme sur `/en/contact`), le champ e-mail n'a **qu'un placeholder**. axe et le lint ne signalent rien. Avec un lecteur d'écran, le champ est annoncé de façon variable selon le couple navigateur / lecteur, et l'indication disparaît dès la saisie. C'est un bon exercice pour montrer l'apport de la couche 3.
 
 ## Pour aller plus loin
 

@@ -1,6 +1,6 @@
 {
   "name": "citizen-portal-a11y-pilot",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "description": "Pilot: automated accessibility tests (axe-core + Playwright + Allure) on user journeys of a mocked, multilingual citizen portal",
@@ -18,9 +18,12 @@
     "demo:lint": "eslint --no-ignore examples/lint-demo/BadImage.jsx",
     "a11y:summary": "node scripts/a11y-summary.js",
     "lhci": "lhci autorun --config=lighthouserc.cjs",
-    "deck": "node presentation/build_deck.cjs",
+    "deck": "node presentation/build-deck.mjs --lang en && node presentation/build-deck.mjs --lang fr",
     "i18n:generate": "node scripts/i18n-generate.mjs",
-    "prebuild": "npm run i18n:generate"
+    "prebuild": "npm run i18n:generate",
+    "deck:images": "node scripts/capture-deck-images.mjs",
+    "snapshot": "node scripts/snapshot-site.mjs",
+    "report:allure:fr": "REPORT_LOCALE=fr allure generate allure-results"
   },
   "dependencies": {
     "@formatjs/icu-messageformat-parser": "3.5.23",

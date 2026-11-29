@@ -16,6 +16,15 @@ const FIELDS = ['title', 'problem', 'affected', 'fix', 'wcag', 'rgaa'];
 const SOURCE = LOCALES.source;
 const ROOT = path.resolve(import.meta.dirname, '..', '..');
 
+/** Flattens a (possibly nested) catalogue into { "path.to[0].leaf": "message" }; arrays keep their length in the path set. */
+function flat(obj, prefix = '', out = {}) {
+  if (Array.isArray(obj)) { out[`${prefix}[]`] = `#${obj.length}`; obj.forEach((v, i) => flat(v, `${prefix}[${i}]`, out)); }
+  else if (obj && typeof obj === 'object') Object.entries(obj).forEach(([k, v]) => { if (k !== '$comment') flat(v, prefix ? `${prefix}.${k}` : k, out); });
+  else out[prefix] = obj;
+  return out;
+}
+const isMessage = (k, v) => typeof v === 'string' && !k.endsWith('[]');
+
 /** Arguments and plural selectors used by an ICU message. */
 function icuShape(message) {
   const args = new Set(); const plurals = [];
@@ -31,11 +40,15 @@ function icuShape(message) {
 
 for (const domain of ['site', 'report', 'deck']) {
   if (!existsSync(path.join(ROOT, 'i18n', domain, `${SOURCE}.json`))) continue;
-  const source = loadCatalog(domain, SOURCE);
+  const source = flat(loadCatalog(domain, SOURCE));
 
   test(r('unit.parity', { domain }), () => {
     for (const locale of REAL_LOCALES) {
-      const keys = Object.keys(loadCatalog(domain, locale));
+      const cat = flat(loadCatalog(domain, locale));
+      const keys = Object.keys(cat);
+      // Arrays must have the same length in every language (same number of rows, bullets, slides…).
+      const lengths = Object.keys(source).filter((k) => k.endsWith('[]') && cat[k] !== source[k]);
+      expect({ locale, lengths }).toEqual({ locale, lengths: [] });
       expect({ locale, missing: Object.keys(source).filter((k) => !keys.includes(k)), extra: keys.filter((k) => !(k in source)) })
         .toEqual({ locale, missing: [], extra: [] });
     }
@@ -44,9 +57,9 @@ for (const domain of ['site', 'report', 'deck']) {
   test(r('unit.icu', { domain }), () => {
     const problems = [];
     for (const locale of REAL_LOCALES) {
-      const cat = loadCatalog(domain, locale);
+      const cat = flat(loadCatalog(domain, locale));
       for (const [key, msg] of Object.entries(cat)) {
-        if (typeof msg !== 'string') continue;
+        if (!isMessage(key, msg)) continue;
         try {
           const a = icuShape(msg).args.join(','); const b = icuShape(source[key]).args.join(',');
           if (a !== b) problems.push(`${locale} ${key}: {${a}} ≠ {${b}}`);
@@ -61,8 +74,8 @@ for (const domain of ['site', 'report', 'deck']) {
     for (const locale of REAL_LOCALES) {
       const optional = localeInfo(locale).pluralOptional ?? [];
       const required = new Intl.PluralRules(localeInfo(locale).intl).resolvedOptions().pluralCategories.filter((c) => !optional.includes(c));
-      for (const [key, msg] of Object.entries(loadCatalog(domain, locale))) {
-        if (typeof msg !== 'string') continue;
+      for (const [key, msg] of Object.entries(flat(loadCatalog(domain, locale)))) {
+        if (!isMessage(key, msg)) continue;
         for (const p of icuShape(msg).plurals) {
           const missing = required.filter((c) => !(c in p.options));
           if (missing.length) problems.push(`${locale} ${key}: ${missing.join(', ')}`);
