@@ -1,7 +1,7 @@
 // Produces the screenshots used by the presentation, for every language:
 //   presentation/img/<lang>/contact-crop.png     — legacy contact page, axe violations outlined
 //   presentation/img/<lang>/zoom-button-name.png — zoom on the simulated regression (icon button without a name)
-// Requires the application to be running (npm start). Usage: node scripts/capture-deck-images.mjs [en fr]
+// Requires the application to be running (npm start). Usage: node scripts/capture-deck-images.mjs [en fr ar]
 import { chromium } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { mkdirSync, writeFileSync } from 'node:fs';
@@ -9,6 +9,7 @@ import path from 'node:path';
 import { REAL_LOCALES, translator, localeInfo } from '../i18n/lib/catalog.js';
 import { LEVEL_TAGS } from '../a11y/levels.js';
 import { zoomShot } from '../tests/support/explain.js';
+import { needsCursiveComplement, addCursiveContrast } from '../tests/support/cursive-contrast.js';
 
 const langs = process.argv.slice(2).length ? process.argv.slice(2) : REAL_LOCALES;
 const BASE = `http://localhost:${process.env.PORT ?? 4173}`;
@@ -24,7 +25,10 @@ for (const lang of langs) {
   // 1. Legacy contact page with the axe violations outlined, as in the report.
   await page.goto(`${BASE}/${lang}/contact`);
   await page.getByRole('heading', { level: 1, name: t('contact.heading') }).waitFor();
-  const { violations } = await new AxeBuilder({ page }).withTags(LEVEL_TAGS.AA).analyze();
+  const results = await new AxeBuilder({ page }).withTags(LEVEL_TAGS.AA).analyze();
+  // Joined scripts (Arabic): same complement as in the tests, so that the same defects are outlined.
+  if (needsCursiveComplement(lang)) await addCursiveContrast(page, results, lang);
+  const { violations } = results;
   await page.evaluate((sels) => sels.forEach((s) => document.querySelectorAll(s).forEach((el) => {
     el.style.setProperty('outline', '4px dashed #d6001c', 'important');
     el.style.setProperty('outline-offset', '2px', 'important');

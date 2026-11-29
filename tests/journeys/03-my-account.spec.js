@@ -3,6 +3,7 @@ import { test, expect, exact } from '../support/fixtures.js';
 import { r } from '../support/i18n.js';
 import { fixture } from '../support/data.js';
 import { checkA11y } from '../support/a11y.js';
+import { localeInfo } from '../../i18n/lib/catalog.js';
 
 test.describe(r('j3.describe'), () => {
   test(`${r('j3.title')} @a11y`, async ({ page, t, siteLocale }) => {
@@ -25,7 +26,8 @@ test.describe(r('j3.describe'), () => {
 
     await test.step(r('j3.s.tab', { tab: t('account.tabs.documents') }), async () => {
       await page.getByRole('tab', { name: t('account.tabs.requests') }).focus();
-      await page.keyboard.press('ArrowRight');
+      // "Next tab": ArrowRight in left-to-right languages, ArrowLeft in right-to-left ones (ARIA APG).
+      await page.keyboard.press(localeInfo(siteLocale).dir === 'rtl' ? 'ArrowLeft' : 'ArrowRight');
       await expect(page.getByRole('tab', { name: t('account.tabs.documents') })).toHaveAttribute('aria-selected', 'true');
       await expect(page.getByRole('tab', { name: t('account.tabs.documents') })).toBeFocused();
       await expect(page.getByRole('link', { name: exact(me.documents[0].label) })).toBeVisible();

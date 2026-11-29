@@ -58,6 +58,8 @@ export default defineConfig({
   projects: [
     { name: 'unit', testDir: './tests/unit' },
     ...SITE_LOCALES.map((locale) => siteProject(locale, './tests/journeys')),
+    // Right-to-left languages also get the direction checks (mirrored layout, keyboard, isolation).
+    ...SITE_LOCALES.filter((locale) => (LOCALES.locales[locale] ?? LOCALES.pseudo[locale]).dir === 'rtl').map((locale) => ({ ...siteProject(locale, './tests/rtl'), name: `rtl-${locale}` })),
     ...(process.env.SKIP_PSEUDO === '1' ? [] : Object.keys(LOCALES.pseudo).map((locale) => ({ ...siteProject(locale, './tests/pseudo'), name: `pseudo-${locale}` }))),
   ],
   // If the application is already running in the background (step 4 of the CI), it is reused.

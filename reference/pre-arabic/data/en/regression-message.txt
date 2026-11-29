@@ -1,0 +1,14 @@
+[A11Y-NEW] 1 new accessibility defect — Home (AA zone, /en/)
+These defects are not in the initial baseline: they must be fixed before merging.
+
+1. BUTTON WITHOUT A NAME
+Problem        : A button has no text that assistive technologies can read (often: an icon on its own).
+Where          : button without readable text (only shows “⚙”), right after “Search”, section “Welcome to the citizen portal”
+Element        : <button type="button" class="secondary"><span aria-hidden="true">⚙</span></button>
+Who is affected: Screen reader users: they hear “button” without knowing what it does. Voice control users: they cannot name it.
+Severity       : Blocking — some people cannot use this element
+Fix            : Add visible text inside the button, or failing that aria-label="…" describing the action (e.g. “Send by email”).
+Standards      : WCAG 4.1.2 Name, Role, Value (A) · RGAA 7.1, 11.9
+axe rule       : button-name — https://dequeuniversity.com/rules/axe/4.14/button-name?application=playwright
+
+Zoomed screenshot of each defect: “a11y-…-defect-N-….png” attachments in the Allure report.

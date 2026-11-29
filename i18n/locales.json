@@ -1,5 +1,5 @@
 {
-  "$comment": "Single source of truth for supported languages. 'source' is the reference language: every other catalogue must have exactly the same keys. 'intl' is the BCP 47 tag used for dates and numbers. 'pseudo' locales are generated (never edited) and used only for testing. 'pluralOptional' lists CLDR plural categories that may be omitted because their fallback to 'other' is correct for the texts used (e.g. French 'many' only applies to millions).",
+  "$comment": "Single source of truth for supported languages. 'source' is the reference language: every other catalogue must have exactly the same keys. 'intl' is the BCP 47 tag used for dates and numbers. 'pseudo' locales are generated (never edited) and used only for testing. 'pluralOptional' lists CLDR plural categories that may be omitted because their fallback to 'other' is correct for the texts used (e.g. French 'many' only applies to millions). 'review' records the state of native review for draft languages. 'script' is the ISO 15924 writing system; for joined scripts (e.g. Arab) the tests add a contrast complement to axe-core (tests/support/cursive-contrast.js).",
   "source": "en",
   "default": "en",
   "locales": {
@@ -7,6 +7,7 @@
       "name": "English",
       "dir": "ltr",
       "intl": "en-GB",
+      "script": "Latn",
       "status": "reference",
       "pluralOptional": []
     },
@@ -14,10 +15,20 @@
       "name": "Français",
       "dir": "ltr",
       "intl": "fr-FR",
+      "script": "Latn",
       "status": "reviewed",
       "pluralOptional": [
         "many"
       ]
+    },
+    "ar": {
+      "name": "العربية",
+      "dir": "rtl",
+      "intl": "ar-MA",
+      "script": "Arab",
+      "status": "draft",
+      "review": "pending native review (Morocco), see i18n/review/ar.md",
+      "pluralOptional": []
     }
   },
   "pseudo": {
@@ -25,7 +36,8 @@
       "name": "Pseudo (accents)",
       "dir": "ltr",
       "intl": "en-GB",
-      "from": "en"
+      "from": "en",
+      "script": "Latn"
     }
   }
 }

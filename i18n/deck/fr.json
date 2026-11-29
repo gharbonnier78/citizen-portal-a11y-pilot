@@ -10,7 +10,9 @@
     "recap": "Rappel accessibilité",
     "pilot": "Le pilote v0.1",
     "proposal": "Proposition v0.2",
-    "next": "Suite"
+    "next": "Suite",
+    "languages": "Langues",
+    "evaluation": "Évaluation manuelle"
   },
   "labels": {
     "critHead": [
@@ -482,7 +484,7 @@
     "imageCaption": "Capture zoomée jointe au rapport, une par nouveau défaut.",
     "howTitle": "Comment c’est produit",
     "how": [
-      "Un catalogue en français de 47 règles axe, versionné dans le dépôt",
+      "Un catalogue de 47 règles axe expliquées en anglais, en français et en arabe, versionné dans le dépôt",
       "Le « Où » est calculé dans la page : nature, texte lu, voisin, section",
       "La même fiche dans le message d’échec, Allure et le résumé GitHub",
       {
@@ -608,21 +610,124 @@
     "next": [
       {
         "h": "Pages piégées",
-        "d": "Créer les pages jumelles avec les 15 défauts ciblés"
-      },
-      {
-        "h": "Tests dédiés",
-        "d": "Ajouter les 4 tests Playwright : piège, reflow, focus, taille de cible"
+        "d": "Créer les pages jumelles avec les 15 défauts ciblés et les 4 tests Playwright dédiés"
       },
       {
         "h": "Mesurer",
-        "d": "Comparer détection attendue et observée, par niveau et par outil"
+        "d": "Comparer la détection attendue et la détection observée, par niveau et par outil"
       },
       {
-        "h": "Revue experte",
-        "d": "Faire relire les correspondances RGAA du catalogue, puis passer la grille manuelle"
+        "h": "Évaluation CX",
+        "d": "Passage manuel sur le même build, fiche remplie, écarts classés"
+      },
+      {
+        "h": "Relecture de l'arabe",
+        "d": "Relecture native des tables arabes par les collègues au Maroc"
+      },
+      {
+        "h": "Revue d'expert",
+        "d": "Faire relire les correspondances RGAA, puis dérouler la grille manuelle"
       }
     ],
-    "notes": "Pour conclure, la décision attendue est de lancer la version 0.2 du pilote.\nQuatre étapes. Un : créer les pages piégées, jumelles des pages conformes, avec les quinze défauts. Deux : écrire les quatre tests Playwright dédiés à ce qu'axe ne voit pas mais qu'un script peut mesurer. Trois : mesurer l'écart entre la détection prévue et la détection réelle. Quatre : faire relire par un expert les correspondances RGAA du catalogue d'explications, puis faire passer la revue humaine sur ce qui reste.\nÀ la fin, on saura précisément, niveau par niveau, ce que l'automatisation couvre et où il faut mettre l'effort manuel. C'est exactement l'information qui manque aujourd'hui pour dimensionner l'accessibilité sur un projet réel."
+    "notes": "Pour conclure, la décision attendue est de lancer la version 0.2 du pilote.\nCinq étapes. Un : créer les pages piégées, jumelles des pages conformes, avec les quinze défauts, et écrire les quatre tests Playwright dédiés à ce qu'axe ne voit pas mais qu'un script peut mesurer. Deux : mesurer l'écart entre la détection prévue et la détection réelle. Trois : faire dérouler par l'équipe Customer Experience son évaluation manuelle sur le même build, avec la fiche d'environnement, et classer chaque écart. Quatre : faire relire les tables arabes par nos collègues au Maroc. Cinq : faire relire par un expert les correspondances RGAA du catalogue d'explications, puis dérouler la revue humaine sur ce qui reste.\nAu final, nous saurons précisément, niveau par niveau et langue par langue, ce que l'automatisation couvre et où doit porter l'effort manuel. C'est exactement l'information qui manque aujourd'hui pour dimensionner l'accessibilité sur un vrai projet."
+  },
+  "s20": {
+    "title": "Troisième langue : l'arabe, écrit de droite à gauche",
+    "changesTitle": "Ce que change le sens de droite à gauche",
+    "changes": [
+      {
+        "b": "Sens fixé par le serveur : ",
+        "t": "lang=\"ar\" et dir=\"rtl\" sur la page avant tout script (WCAG 3.1.1)."
+      },
+      {
+        "b": "Mise en page inversée : ",
+        "t": "en-tête, menus, formulaires et tableaux commencent à droite, grâce aux propriétés CSS logiques."
+      },
+      {
+        "b": "Valeurs isolées : ",
+        "t": "numéros de suivi, adresses e-mail et termes recherchés gardent leur ordre de gauche à droite."
+      },
+      {
+        "b": "Six formes de pluriel : ",
+        "t": "l'arabe distingue zéro, un, deux, quelques, beaucoup et autre ; chaque message les couvre."
+      },
+      {
+        "b": "Conventions marocaines (ar-MA) : ",
+        "t": "chiffres latins et noms de mois du Maghreb, choisis pour les relecteurs au Maroc."
+      }
+    ],
+    "resultsTitle": "Ce que montrent les tests",
+    "results": [
+      {
+        "b": "Mêmes défauts : ",
+        "t": "les 13 étapes des parcours donnent les mêmes règles, éléments et gravités qu'en anglais et en français."
+      },
+      {
+        "b": "6 nouvelles vérifications : ",
+        "t": "sens, inversion, absence de défilement horizontal, flèches dans les onglets, isolation, limite de l'outil."
+      },
+      {
+        "em": true,
+        "t": "Constat : axe-core ignorait le contraste du texte arabe, pris pour des icônes. Le pilote le vérifie désormais."
+      },
+      {
+        "b": "Traductions : ",
+        "t": "version de travail, à relire par des locuteurs natifs au Maroc."
+      }
+    ],
+    "notes": "Le portail, les tests, les rapports et cette présentation existent maintenant dans une troisième langue : l'arabe, qui s'écrit de droite à gauche.\nLe sens de droite à gauche n'est pas qu'une traduction. Le serveur déclare la langue et le sens avant tout script. Toute la mise en page est inversée : le logo, les menus et les libellés des formulaires commencent à droite. Les valeurs qui s'écrivent toujours de gauche à droite, comme un numéro de suivi ou une adresse e-mail, sont isolées pour garder leur ordre. Et l'arabe a six formes de pluriel, contre deux en français : chaque message les couvre.\nNous avons choisi les conventions marocaines, chiffres latins et noms de mois du Maghreb, parce que la relecture native sera faite par des collègues au Maroc. C'est un réglage d'une ligne si un autre public est visé.\nRésultat : sur les 13 étapes des parcours, le site arabe a exactement les mêmes défauts que les sites anglais et français. Six vérifications propres au sens de droite à gauche ont été ajoutées.\nEt un vrai constat : axe-core ne vérifiait pas le contraste du texte arabe. Son heuristique de détection des polices d'icônes prend les lettres arabes liées pour des icônes et les ignore. Sans complément, un défaut de contraste en arabe passerait inaperçu. Le pilote vérifie désormais ces textes avec les fonctions de couleur d'axe lui-même, et un test de diagnostic nous dira si une future version d'axe corrige ce point.\nLes traductions sont une version de travail : elles seront relues par des locuteurs natifs avant tout usage."
+  },
+  "s21": {
+    "title": "Confronter à une évaluation manuelle (équipe CX)",
+    "steps": [
+      {
+        "h": "Même build",
+        "d": "Le site tourne dans un Codespace GitHub dont le port est rendu public. Le pied de page affiche « Version · commit », et le rapport Allure la même valeur."
+      },
+      {
+        "h": "Conditions connues",
+        "d": "L'évaluateur remplit une fiche par séance : navigateur et version exacte, système, extensions, zoom, polices, couleurs forcées, taille de fenêtre, technologie d'assistance."
+      },
+      {
+        "h": "Écarts classés",
+        "d": "Chaque différence avec le rapport automatisé relève de l'un de trois cas : hors de ce qu'un outil peut vérifier, différence d'environnement, ou erreur de l'outil."
+      }
+    ],
+    "leadIn": "Enregistré automatiquement à chaque exécution (Allure, Environment) : ",
+    "text": "version du site et commit, version exacte de Chromium, fenêtre 1280 × 900, zoom 100 %, préférences d'affichage (thème, réduction des animations, couleurs forcées), langue du navigateur, fuseau horaire, extensions (aucune), système d'exploitation, Node.js et la version exacte de 14 bibliothèques.",
+    "notes": "L'étape suivante consiste à confronter les résultats automatisés à une évaluation WCAG manuelle, faite par une personne de l'équipe Customer Experience.\nPour que la comparaison ait un sens, trois conditions.\nUn : le même build. Le site reste dynamique, dans un Codespace dont le port est rendu public. Le pied de chaque page affiche la version et le commit, et le rapport Allure la même valeur. S'ils diffèrent, on ne compare pas la même chose. Une limite à connaître : le Codespace s'arrête après trente minutes d'inactivité, et seul son propriétaire peut le relancer.\nDeux : des conditions connues. L'évaluateur remplit une fiche à chaque séance : le navigateur et sa version exacte, le système, les extensions, le zoom, les polices, les couleurs forcées, la taille de fenêtre et la technologie d'assistance. La fiche et ses valeurs de référence sont dans le guide, dans le dépôt.\nTrois : chaque écart est classé. Soit l'outil ne peut pas le vérifier, soit l'environnement diffère, soit l'outil s'est trompé.\nCôté automatisé, tout est désormais enregistré à chaque exécution, jusqu'à la version exacte de chaque bibliothèque."
+  },
+  "s22": {
+    "title": "Le navigateur change-t-il les résultats ?",
+    "head": [
+      "Ce qui est testé",
+      "Le navigateur compte-t-il ?",
+      "Ce que nous faisons"
+    ],
+    "rows": [
+      [
+        "Règles vérifiées par axe : noms, ARIA, libellés",
+        "Rarement : mêmes résultats d'un moteur à l'autre",
+        "Chromium à chaque pull request, bloquant"
+      ],
+      [
+        "Règles de rendu, comme le contraste des couleurs",
+        "Parfois : un résultat peut passer de « violation » à « à revoir »",
+        "Proposition : Firefox et WebKit chaque nuit, non bloquants, en lisant les éléments à revoir"
+      ],
+      [
+        "Ce qu'annonce le lecteur d'écran",
+        "Beaucoup : chaque couple navigateur et lecteur d'écran se comporte différemment",
+        "Passages manuels : NVDA + Firefox (référence RGAA), NVDA ou JAWS + Chrome ou Edge, VoiceOver + Safari"
+      ],
+      [
+        "Zoom, polices, couleurs forcées",
+        "Oui : les réglages de l'utilisateur changent la page",
+        "Réglages consignés, et remis par défaut pour l'évaluation"
+      ]
+    ],
+    "leadIn": "Aucune règle d'or ne dit « lancez axe dans tous les navigateurs ». ",
+    "text": "La pratique reconnue (WCAG-EM du W3C, RGAA, GOV.UK) consiste à définir un ensemble de référence de navigateurs et de technologies d'assistance, à tester manuellement avec, et à consigner l'environnement. Le WebKit de Playwright n'est pas Safari.",
+    "notes": "Le navigateur change-t-il les résultats ? Oui, mais pas partout de la même façon.\nPour les règles que vérifie axe, noms, attributs ARIA, libellés, les résultats sont presque identiques d'un moteur à l'autre. Chromium, le moteur de Chrome et d'Edge, reste notre référence à chaque pull request.\nLes règles de rendu font exception, le contraste des couleurs en premier. Selon le moteur, un même élément peut être signalé comme violation ou comme élément à revoir. D'où la proposition : lancer aussi Firefox et WebKit chaque nuit, sans bloquer, et lire les éléments à revoir.\nLà où le navigateur compte vraiment, c'est avec les technologies d'assistance. Chaque navigateur expose la page par une interface différente, et chaque couple navigateur et lecteur d'écran se comporte différemment. Cela ne se voit que manuellement : NVDA avec Firefox, la référence du RGAA, puis NVDA ou JAWS avec Chrome ou Edge, les couples les plus courants, et VoiceOver avec Safari si du matériel Apple est disponible.\nEnfin, les réglages propres à l'utilisateur, zoom, polices, couleurs forcées, changent la page : on les consigne, et on les remet par défaut pour l'évaluation.\nIl n'y a donc pas de règle d'or disant « lancez axe dans tous les navigateurs ». La pratique reconnue est de définir un ensemble de référence, de tester manuellement avec, et de consigner l'environnement. Et un détail qui compte : le WebKit de Playwright n'est pas Safari."
   }
 }

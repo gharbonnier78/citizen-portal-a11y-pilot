@@ -15,6 +15,7 @@ import path from 'node:path';
 import { LEVEL_TAGS } from '../../a11y/levels.js';
 import { r, rules, REPORT_LOCALE } from './i18n.js';
 import { locate, zoomShot, sheet, sheetText, sheetMarkdown } from './explain.js';
+import { needsCursiveComplement, addCursiveContrast } from './cursive-contrast.js';
 
 const ROOT = path.resolve(import.meta.dirname, '..', '..');
 const { exclusions } = JSON.parse(readFileSync(path.join(ROOT, 'a11y', 'exclusions.json'), 'utf8'));
@@ -89,6 +90,8 @@ export async function checkA11y(page, { stepId, level }) {
     if (declared) expect(declared, r('a11y.levelMismatch', { declared, step: stepId, level })).toBe(level);
 
     const results = await new AxeBuilder({ page }).withTags(LEVEL_TAGS[level]).analyze();
+    // Joined scripts (Arabic…): contrast of the text that axe skipped (see cursive-contrast.js).
+    const complement = needsCursiveComplement(locale) ? await addCursiveContrast(page, results, locale) : null;
     const all = flatten(results.violations);
 
     // Justified exclusions, checked against the real DOM: the failing element must be (or be inside) the excluded selector.
@@ -131,6 +134,7 @@ export async function checkA11y(page, { stepId, level }) {
       r('md.header', { name, level }),
       r('md.meta', { url, version: results.testEngine.version, tags: LEVEL_TAGS[level].join(', ') }),
       r('md.counts', { passes: results.passes.length, inapplicable: results.inapplicable.length, review: toReview.length }),
+      ...(complement ? [r('md.cursive', complement)] : []),
       `\n${r('md.new', { count: newOnes.length })}\n`,
       ...(sheets.length ? sheets.map((x, i) => sheetMarkdown(x, i + 1)) : [`${r('md.emptyList')}\n`]),
       `\n${r('md.tolerated', { count: tolerated.length })}\n`, table(tolerated),

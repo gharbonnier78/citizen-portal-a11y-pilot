@@ -1,0 +1,8 @@
+{
+  "step": "my-account-documents",
+  "locale": "fr",
+  "level": "AAA",
+  "url": "/fr/my-account",
+  "axe": "4.14.1",
+  "findings": []
+}

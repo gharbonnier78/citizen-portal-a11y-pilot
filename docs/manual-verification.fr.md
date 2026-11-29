@@ -71,7 +71,7 @@ Pour chaque écart entre vos constats et le rapport automatisé, indiquez sa nat
 
 ## Protocole minimal par parcours (environ 30 min par parcours)
 
-Rejouer **les mêmes parcours** que les tests automatisés, dans **chaque langue du site** (`/en/…`, `/fr/…`).
+Rejouer **les mêmes parcours** que les tests automatisés, dans **chaque langue du site** (`/en/…`, `/fr/…`, `/ar/…`).
 
 ### 1. Clavier seul (sans souris)
 - [ ] Le premier Tab atteint « Aller au contenu principal ».
@@ -105,6 +105,8 @@ Rejouer **les mêmes parcours** que les tests automatisés, dans **chaque langue
 - [ ] Changer de langue garde la même page, et le focus repart du haut de la page.
 - [ ] Dates, nombres et pluriels se lisent naturellement dans chaque langue (« 1 résultat », « 4 erreurs à corriger »).
 - [ ] Aucun texte ne reste dans l'autre langue (étiquettes, messages d'erreur, titres de page, alternatives).
+- [ ] **Arabe (`/ar/…`)** : toute la page se lit de droite à gauche (en-tête, menus, libellés, tableaux) ; numéros de suivi, adresses e-mail et dates gardent leur ordre ; le lecteur d'écran prend une voix arabe (NVDA avec une voix arabe, ou VoiceOver).
+- [ ] **Arabe, contraste** : vérifier le contraste des textes arabes avec un outil de mesure. axe-core 4.14 en ignore beaucoup (voir le README) ; le pilote compense, mais la vérification humaine reste la référence.
 
 ## Défaut piège présent dans le pilote
 

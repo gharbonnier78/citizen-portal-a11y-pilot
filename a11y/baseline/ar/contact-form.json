@@ -1,0 +1,30 @@
+{
+  "step": "contact-form",
+  "locale": "ar",
+  "level": "AA",
+  "url": "/ar/contact",
+  "axe": "4.14.1",
+  "findings": [
+    {
+      "rule": "button-name",
+      "impact": "critical",
+      "wcag": "4.1.2",
+      "target": ".legacy-icon-btn",
+      "html": "<button type=\"button\" class=\"legacy-icon-btn\"><span aria-hidden=\"true\">✉</span></button>"
+    },
+    {
+      "rule": "color-contrast",
+      "impact": "serious",
+      "wcag": "",
+      "target": ".legacy-note",
+      "html": "<p class=\"legacy-note\">نردّ خلال 48 ساعة عمل. الحقول المعلَّمة إلزامية.</p>"
+    },
+    {
+      "rule": "image-alt",
+      "impact": "critical",
+      "wcag": "1.1.1",
+      "target": "img",
+      "html": "<img width=\"120\" height=\"120\" src=\"/conseiller.svg\">"
+    }
+  ]
+}

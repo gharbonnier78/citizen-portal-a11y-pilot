@@ -67,3 +67,9 @@ th, td { text-align: start; padding: .5rem; border-bottom: 1px solid var(--borde
 
 .lang-switcher ul { list-style: none; display: flex; gap: 1rem; margin: 0; padding: 0; }
 .lang-switcher a[aria-current="true"] { font-weight: 700; }
+
+/* Right-to-left (Arabic): values that are always written left to right (email addresses,
+   identifiers) keep a left-to-right direction inside the field, aligned with the
+   right-to-left page. The rest of the layout mirrors through the logical properties above. */
+[dir="rtl"] input[type="email"] { direction: ltr; text-align: end; }
+[dir="rtl"] body { font-family: system-ui, "Segoe UI", Tahoma, "Noto Naskh Arabic", "Noto Sans Arabic", sans-serif; }

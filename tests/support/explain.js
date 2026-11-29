@@ -14,6 +14,8 @@ const WHERE = {
   noText: r('where.noText', { nature: '%N%' }),
   after: r('where.after', { text: '%T%' }),
   section: r('where.section', { text: '%T%' }),
+  // List separator of the report language (", " in English and French, "، " in Arabic).
+  sep: r('list.sep'),
 };
 
 /** Human landmark of the element, computed in the page: nature, text, neighbour, section. */
@@ -49,7 +51,7 @@ export async function locate(page, target) {
     const parts = [own ? fill(W.named, { '%N%': nature, '%T%': own }) : (shown ? fill(W.iconOnly, { '%N%': nature, '%T%': shown }) : fill(W.noText, { '%N%': nature }))];
     if (prev && prev !== own) parts.push(fill(W.after, { '%T%': prev }));
     if (section) parts.push(fill(W.section, { '%T%': section }));
-    return { text: parts.join(', '), box: { x: r.left + window.scrollX, y: r.top + window.scrollY, width: r.width, height: r.height } };
+    return { text: parts.join(W.sep), box: { x: r.left + window.scrollX, y: r.top + window.scrollY, width: r.width, height: r.height } };
   }, { sel: target.split(' >> ')[0], W: WHERE });
 }
 
@@ -87,7 +89,7 @@ export function sheet(f, where) {
     fix: c?.fix ?? r('fiche.seeDoc', { url: f.helpUrl }),
     severity: rules.severity[f.impact] ?? f.impact,
     wcag: c?.wcag?.join(' · ') ?? (f.wcag || '—'),
-    rgaa: c?.rgaa?.join(', ') ?? r('fiche.rgaaUnknown'),
+    rgaa: c?.rgaa?.join(r('list.sep')) ?? r('fiche.rgaaUnknown'),
     where: where?.text ?? r('fiche.notFound'),
     html: f.html,
     selector: f.target,

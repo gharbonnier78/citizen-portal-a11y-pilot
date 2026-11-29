@@ -20,7 +20,7 @@ A **fictitious**, multilingual citizen portal (fully mocked back end) used as a 
 
 ### In GitHub Codespaces (recommended)
 
-1. **Code → Codespaces → Create codespace on main.** The container (`.devcontainer/`) installs Node 22, the dependencies and Chromium.
+1. **Code → Codespaces → Create codespace on main.** The container (`.devcontainer/`) installs Node 22.23.5, the dependencies and Chromium.
 2. In the terminal:
    ```bash
    npm run pilot                    # replays the 5 steps end to end (English report)
@@ -30,7 +30,7 @@ A **fictitious**, multilingual citizen portal (fully mocked back end) used as a 
 3. To see the application: `npm start`, then open port **4173** in the *Ports* tab (`/en/` or `/fr/`).
 4. To let someone else evaluate it manually (for example the CX team), make port 4173 public and give them the record of [docs/manual-verification.md](docs/manual-verification.md#before-you-start-access-version-and-test-environment). The footer shows the version and commit of the build.
 
-### Locally (Node 22)
+### Locally (Node 22.18 or later, 22.23.5 recommended)
 
 ```bash
 npm run pilot
@@ -52,7 +52,7 @@ The workflow `.github/workflows/a11y.yml` runs on every push and pull request. I
 
 ### Reproducibility
 
-- **Pinned versions**: exact dependency versions (`.npmrc save-exact`) + `package-lock.json`, Node 22 (`.nvmrc`, `engines`), Chromium tied to the Playwright version, explicit devcontainer image and runner (`ubuntu-24.04`).
+- **Pinned versions**: exact dependency versions (`.npmrc save-exact`) + `package-lock.json`, Node 22.23.5 (`.nvmrc`, devcontainer feature; `engines` requires ≥ 22.18, the minimum of Allure 3), Chromium tied to the Playwright version, explicit devcontainer image and runner (`ubuntu-24.04`).
 - **Deterministic data**: the mocked back end (`server/fixtures/<language>/`) always returns the same answers (fixed request references, no "now" dates).
 - **Deterministic execution**: a single worker, fixed order, no retries, locale and time zone set per project.
 - **Checked**: regenerating the baseline twice in a row produces identical files.
@@ -76,19 +76,21 @@ i18n/
 
 | Layer | How the language is chosen |
 |---|---|
-| Site | URL prefix: `/en/…`, `/fr/…`. The server sets `<html lang dir>`, the title and the description before any script runs. An accessible language switcher sits in the header (each language written in its own language, with its own `lang`). |
+| Site | URL prefix: `/en/…`, `/fr/…`, `/ar/…` (Arabic, right to left). The server sets `<html lang dir>`, the title and the description before any script runs. An accessible language switcher sits in the header (each language written in its own language, with its own `lang`). |
 | Mocked back end | `?lang=` on every API call; fixtures in `server/fixtures/<lang>/`. |
-| Tests | One Playwright project per site language (`site-en`, `site-fr`); journeys find elements by their **translated** label. `SITE_LOCALES=fr` restricts the run. |
+| Tests | One Playwright project per site language (`site-en`, `site-fr`, `site-ar`); journeys find elements by their **translated** label. Right-to-left languages also get `rtl-<lang>`: direction served before any script, mirrored layout, no horizontal scrolling, arrow keys in the tabs, isolated values. `SITE_LOCALES=fr` restricts the run. |
 | Reports | `REPORT_LOCALE` (default `en`), **independent from the site language**: the French site can be tested with an English report. The Allure interface follows `REPORT_LOCALE`. The raw axe diagnostic stays in English and is labelled as such. |
 | Baselines | One per site language: `a11y/baseline/<lang>/<step>.json`. They only contain language-independent facts. |
-| Presentation | `npm run deck` produces `presentation/accessibility-pilot-wcag_<version>_en.pptx` and `presentation/pilote-accessibilite-wcag_<version>_fr.pptx` from the same generator; screenshots per language with `npm run deck:images`. |
+| Presentation | `npm run deck` produces `presentation/accessibility-pilot-wcag_<version>_en.pptx` and `presentation/pilote-accessibilite-wcag_<version>_fr.pptx` and `…_ar.pptx` from the same generator (the Arabic deck is mirrored: positions, table columns, charts); screenshots per language with `npm run deck:images`. |
 
 Quality gates:
 - **Lint**: `formatjs/no-literal-string-in-jsx` forbids text written directly in JSX.
 - **Pseudo-locale `en-XA`**: every text is accented, lengthened by about 30 % and wrapped in ⟦ ⟧; the `pseudo-en-XA` project fails if a visible text was not translated (hard-coded) or if a page scrolls horizontally.
 - **Unit tests** (`tests/unit/catalogue.spec.js`): key parity, same ICU arguments, CLDR plural categories, same list lengths, rule explanations in every language, every known defect explained.
 
-Adding a language: add it to `i18n/locales.json`, create the `site`, `report`, `rules` and `deck` tables and the `server/fixtures/<lang>/` folder, then run `npm run a11y:baseline`. The unit tests list everything that is missing. Arabic (right-to-left) is planned for phase 2: the CSS already uses logical properties, and the plural checks will require the six Arabic CLDR forms.
+Adding a language: add it to `i18n/locales.json`, create the `site`, `report`, `rules` and `deck` tables and the `server/fixtures/<lang>/` folder, then run `npm run a11y:baseline`. The unit tests list everything that is missing. **Arabic** (phase 2) is in place as a **draft**: Moroccan conventions (`ar-MA`), six plural forms, values isolated with Unicode marks, layout mirrored with CSS logical properties. It waits for a native review: see [i18n/review/ar.md](i18n/review/ar.md) and the review sheet produced by `npm run i18n:review ar`.
+
+Non-regression of the other languages: `npm run compare:fr-reference` (French against the version before internationalisation) and `npm run compare:pre-arabic` (English and French against the version just before Arabic). Both exit with an error on any unexpected deviation.
 
 ---
 
@@ -182,6 +184,8 @@ More generally, automation does not judge:
 - the **logic** of navigation and the understanding of the content;
 - the **real experience** with the keyboard, a screen reader, 200 % zoom or voice control;
 - videos (captions, audio description), animations and complex content.
+
+**Tool limitation found with Arabic.** axe-core 4.14 skips the contrast of many Arabic texts: its heuristic for icon fonts ("icon ligatures") compares a letter drawn alone with the whole word, and joined Arabic letters look like an icon to it. The contrast rules then report the text as *inapplicable*, and a real defect goes unnoticed. The pilot adds a complement for joined scripts (`tests/support/cursive-contrast.js`): it computes the contrast of the text axe skipped, with axe's own colour functions and thresholds, and its findings go through the same baseline and reports, marked `pilotComplement`. The diagnostic test `rtl-ar › axe-core skips the contrast of Arabic text` fails the day axe-core evaluates this text itself.
 
 → Complement with a manual review and tests with assistive technologies: [docs/manual-verification.md](docs/manual-verification.md).
 

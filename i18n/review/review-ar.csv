@@ -1,0 +1,1185 @@
+﻿"Table","Key","Reference (en)","Version fr","Text to review (ar)","OK? (yes/no)","Proposed text","Comment"
+"site","app.name","Citizen portal","Portail citoyen","بوابة المواطن","","",""
+"site","app.description","Demonstration citizen portal — accessibility pilot","Portail citoyen de démonstration — pilote d'accessibilité","بوابة مواطن تجريبية — مشروع تجريبي لإمكانية الوصول الرقمي","","",""
+"site","app.titleSuffix","{title} — Citizen portal","{title} — Portail citoyen","{title} — بوابة المواطن","","",""
+"site","layout.skipLink","Skip to main content","Aller au contenu principal","الانتقال إلى المحتوى الرئيسي","","",""
+"site","layout.homeLinkHidden","— home","— accueil","— الصفحة الرئيسية","","",""
+"site","layout.nav.label","Main navigation","Navigation principale","التنقل الرئيسي","","",""
+"site","layout.nav.home","Home","Accueil","الرئيسية","","",""
+"site","layout.nav.news","Official information","Informations officielles","المعلومات الرسمية","","",""
+"site","layout.nav.services","Services","Démarches","الخدمات","","",""
+"site","layout.nav.account","My account","Mon espace","حسابي","","",""
+"site","layout.nav.contact","Contact","Contact","الاتصال","","",""
+"site","layout.lang.label","Language","Langue","اللغة","","",""
+"site","layout.footer.demo","Demonstration site — all data is fictitious.","Site de démonstration — toutes les données sont fictives.","موقع تجريبي — جميع البيانات وهمية.","","",""
+"site","layout.footer.version","Version {version} · commit {commit}","Version {version} · commit {commit}","الإصدار ⁅{version}⁆ · الإيداع ⁅{commit}⁆","","",""
+"site","layout.footer.a11y","Accessibility: partially compliant","Accessibilité : partiellement conforme","إمكانية الوصول: مطابقة جزئية","","",""
+"site","layout.footer.contact","Contact us","Nous contacter","اتصل بنا","","",""
+"site","zone.badge","Target WCAG level: {level}","Niveau WCAG visé : {level}","مستوى WCAG المستهدف: ⁅{level}⁆","","",""
+"site","home.title","Home","Accueil","الرئيسية","","",""
+"site","home.heading","Welcome to the citizen portal","Bienvenue sur le portail citoyen","مرحبًا بكم في بوابة المواطن","","",""
+"site","home.search.label","Search for a service","Rechercher une démarche","البحث عن خدمة","","",""
+"site","home.search.field","Search for a service or information","Rechercher une démarche ou une information","ابحث عن خدمة أو معلومة","","",""
+"site","home.search.button","Search","Rechercher","بحث","","",""
+"site","home.services.heading","Most used services","Services les plus utilisés","الخدمات الأكثر استخدامًا","","",""
+"site","home.services.count","{count, plural, one {# service available} other {# services available}}","{count, plural, one {# service disponible} other {# services disponibles}}","{count, plural, zero {لا توجد أي خدمة متاحة} one {خدمة واحدة متاحة} two {خدمتان متاحتان} few {# خدمات متاحة} many {# خدمةً متاحة} other {# خدمة متاحة}}","","",""
+"site","home.search.results","{count, plural, =0 {No results} one {# result} other {# results}} for “{query}”","{count, plural, =0 {Aucun résultat} one {# résultat} other {# résultats}} pour « {query} »","{count, plural, =0 {لا توجد أي نتيجة} zero {لا توجد أي نتيجة} one {نتيجة واحدة} two {نتيجتان} few {# نتائج} many {# نتيجةً} other {# نتيجة}} للبحث عن «⁅{query}⁆»","","",""
+"site","news.title","Official information","Informations officielles","المعلومات الرسمية","","",""
+"site","news.heading","Official information","Informations officielles","المعلومات الرسمية","","",""
+"site","news.loading","Loading information…","Chargement des informations…","جارٍ تحميل المعلومات…","","",""
+"site","news.published","Published on {date}","Publié le {date}","نُشر بتاريخ {date}","","",""
+"site","article.titleLoading","Official information","Information officielle","المعلومات الرسمية","","",""
+"site","article.loading","Loading…","Chargement…","جارٍ التحميل…","","",""
+"site","article.back","Back to the list of official information","Retour à la liste des informations officielles","العودة إلى قائمة المعلومات الرسمية","","",""
+"site","bc.steps.identity","Identity","Identité","الهوية","","",""
+"site","bc.steps.contact","Contact details","Coordonnées","معلومات الاتصال","","",""
+"site","bc.steps.review","Review","Vérification","المراجعة","","",""
+"site","bc.title","Birth certificate request — step {step} of {total}: {name}","Demande d'acte de naissance — étape {step} sur {total} : {name}","طلب عقد الازدياد — الخطوة {step} من {total}: {name}","","",""
+"site","bc.stepsNav","Steps of the procedure","Étapes de la démarche","خطوات الإجراء","","",""
+"site","bc.stepItem","{number}. {name}","{number}. {name}","{number}. {name}","","",""
+"site","bc.stepDone","(completed)","(terminée)","(مكتملة)","","",""
+"site","bc.errors.heading","{count, plural, one {# error to fix} other {# errors to fix}}","{count, plural, one {# erreur à corriger} other {# erreurs à corriger}}","{count, plural, zero {لا يوجد أي خطأ} one {خطأ واحد يجب تصحيحه} two {خطآن يجب تصحيحهما} few {# أخطاء يجب تصحيحها} many {# خطأً يجب تصحيحه} other {# خطأ يجب تصحيحه}}","","",""
+"site","bc.errors.required","The “{label}” field is required.","Le champ « {label} » est obligatoire.","الحقل «{label}» إلزامي.","","",""
+"site","bc.errors.format","The “{label}” field is not in the expected format. {hint}","Le champ « {label} » n'a pas le bon format. {hint}","الحقل «{label}» ليس بالصيغة المطلوبة. {hint}","","",""
+"site","bc.type.legend","Type of certificate requested","Type d'acte demandé","نوع الوثيقة المطلوبة","","",""
+"site","bc.type.full","Full copy","Copie intégrale","نسخة كاملة","","",""
+"site","bc.type.extract","Extract with parentage","Extrait avec filiation","نسخة موجزة مع النسب","","",""
+"site","bc.field.lastName","Surname at birth","Nom de naissance","الاسم العائلي عند الولادة","","",""
+"site","bc.field.firstName","First name(s)","Prénom(s)","الاسم الشخصي (الأسماء الشخصية)","","",""
+"site","bc.field.birthDate","Date of birth","Date de naissance","تاريخ الازدياد","","",""
+"site","bc.field.birthDate.hint","Format: DD/MM/YYYY, for example 12/03/1984","Format : JJ/MM/AAAA, par exemple 12/03/1984","الصيغة: يوم/شهر/سنة، مثلًا 12/03/1984","","",""
+"site","bc.field.birthPlace","Place of birth","Commune de naissance","مكان الازدياد","","",""
+"site","bc.field.email","Email address","Adresse électronique","البريد الإلكتروني","","",""
+"site","bc.field.address","Postal address for delivery","Adresse postale de réception","العنوان البريدي للإرسال","","",""
+"site","bc.field.required","(required)","(obligatoire)","(إلزامي)","","",""
+"site","bc.review.heading","Check your information","Vérifiez vos informations","تحقّق من معلوماتك","","",""
+"site","bc.action.previous","Previous step","Étape précédente","الخطوة السابقة","","",""
+"site","bc.action.continue","Continue","Continuer","متابعة","","",""
+"site","bc.action.submit","Send my request","Envoyer ma demande","إرسال طلبي","","",""
+"site","bc.done.title","Request sent","Demande envoyée","تم إرسال الطلب","","",""
+"site","bc.done.heading","Your request has been sent","Votre demande a bien été envoyée","تم إرسال طلبك","","",""
+"site","bc.done.reference","Tracking number: {reference}","Numéro de suivi : {reference}","رقم التتبع: ⁅{reference}⁆","","",""
+"site","bc.done.delay","Estimated time: {days, plural, one {# working day} other {# working days}}.","Délai estimé : {days, plural, one {# jour ouvré} other {# jours ouvrés}}.","المدة التقديرية: {days, plural, zero {# يوم عمل} one {يوم عمل واحد} two {يوما عمل} few {# أيام عمل} many {# يومَ عمل} other {# يوم عمل}}.","","",""
+"site","bc.done.home","Back to home","Revenir à l'accueil","العودة إلى الصفحة الرئيسية","","",""
+"site","login.title","Sign in","Connexion","تسجيل الدخول","","",""
+"site","login.heading","Sign in to my account","Se connecter à mon espace","تسجيل الدخول إلى حسابي","","",""
+"site","login.intro","All fields are required. Demonstration: any identifier is accepted.","Tous les champs sont obligatoires. Démonstration : tout identifiant est accepté.","جميع الحقول إلزامية. في هذا العرض التجريبي، يُقبل أي معرّف.","","",""
+"site","login.error","Enter your identifier and your password.","Saisissez votre identifiant et votre mot de passe.","أدخل معرّفك وكلمة المرور.","","",""
+"site","login.identifier","Identifier","Identifiant","المعرّف","","",""
+"site","login.password","Password","Mot de passe","كلمة المرور","","",""
+"site","login.submit","Sign in","Se connecter","تسجيل الدخول","","",""
+"site","account.title","My account","Mon espace","حسابي","","",""
+"site","account.heading","My account","Mon espace","حسابي","","",""
+"site","account.loading","Loading your information…","Chargement de vos informations…","جارٍ تحميل معلوماتك…","","",""
+"site","account.info.heading","My personal information","Mes informations personnelles","معلوماتي الشخصية","","",""
+"site","account.info.name","Full name","Nom et prénom","الاسم الكامل","","",""
+"site","account.info.birthDate","Date of birth","Date de naissance","تاريخ الازدياد","","",""
+"site","account.info.address","Address","Adresse","العنوان","","",""
+"site","account.info.help","Is some information incorrect?","Une information est inexacte ?","هل توجد معلومة غير صحيحة؟","","",""
+"site","account.info.fix","Request a correction of my personal information","Demander la correction de mes informations personnelles","طلب تصحيح معلوماتي الشخصية","","",""
+"site","account.tracking.heading","Tracking","Suivi","التتبع","","",""
+"site","account.tabs.label","Tracking of my file","Suivi de mon dossier","تتبع ملفي","","",""
+"site","account.tabs.requests","My requests","Mes démarches","طلباتي","","",""
+"site","account.tabs.documents","My documents","Mes documents","وثائقي","","",""
+"site","account.requests.caption","My ongoing and completed requests","Mes démarches en cours et terminées","طلباتي الجارية والمنجزة","","",""
+"site","account.requests.reference","Reference","Référence","المرجع","","",""
+"site","account.requests.label","Request","Démarche","الطلب","","",""
+"site","account.requests.status","Status","Statut","الحالة","","",""
+"site","account.requests.updated","Last update","Mise à jour","آخر تحديث","","",""
+"site","account.documents.download","Download the document “{label}” (<abbr>PDF</abbr>, {size})","Télécharger le document « {label} » (<abbr>PDF</abbr>, {size})","تنزيل الوثيقة «{label}» (<abbr>PDF</abbr>، ⁅{size}⁆)","","",""
+"site","account.documents.pdf","Portable Document Format","Portable Document Format","صيغة المستندات المحمولة (Portable Document Format)","","",""
+"site","account.signOut","Sign out of my account","Se déconnecter de mon espace","تسجيل الخروج من حسابي","","",""
+"site","a11y.title","Accessibility statement","Déclaration d'accessibilité","التصريح بإمكانية الوصول","","",""
+"site","a11y.heading","Accessibility statement","Déclaration d'accessibilité","التصريح بإمكانية الوصول","","",""
+"site","a11y.status","This demonstration site is <strong>partially compliant</strong>.","Ce site de démonstration est <strong>partiellement conforme</strong>.","هذا الموقع التجريبي <strong>مطابق جزئيًا</strong>.","","",""
+"site","a11y.known.heading","Known non-accessible content","Contenus non accessibles connus","محتويات معروفة غير قابلة للوصول","","",""
+"site","a11y.known.contact","The “Contact” page (former version) has defects recorded in the pilot's initial baseline.","La page « Contact » (ancienne version) présente des défauts recensés dans la référence initiale du pilote.","تتضمّن صفحة «الاتصال» (النسخة السابقة) عيوبًا مسجّلة في المرجع الأولي للمشروع التجريبي.","","",""
+"site","a11y.method.heading","Method","Méthode","المنهجية","","",""
+"site","a11y.method.text","Automated tests (axe-core) on user journeys, complemented by a manual review and tests with assistive technologies.","Tests automatisés (axe-core) sur les parcours, complétés par une revue manuelle et des essais avec des technologies d'assistance.","اختبارات آلية (axe-core) على مسارات المستخدمين، تُستكمَل بمراجعة يدوية واختبارات باستعمال التكنولوجيات المساعِدة.","","",""
+"site","notFound.title","Page not found","Page introuvable","الصفحة غير موجودة","","",""
+"site","notFound.heading","Page not found","Page introuvable","الصفحة غير موجودة","","",""
+"site","notFound.home","Back to home","Revenir à l'accueil","العودة إلى الصفحة الرئيسية","","",""
+"site","contact.title","Contact","Contact","الاتصال","","",""
+"site","contact.heading","Contact an advisor","Contacter un conseiller","التواصل مع مستشار","","",""
+"site","contact.note","Reply within 48 working hours. Marked fields are required.","Réponse sous 48 heures ouvrées. Les champs marqués sont obligatoires.","نردّ خلال 48 ساعة عمل. الحقول المعلَّمة إلزامية.","","",""
+"site","contact.email.placeholder","Your email","Votre e-mail","بريدك الإلكتروني","","",""
+"site","contact.message","Your message","Votre message","رسالتك","","",""
+"site","contact.send","Send","Envoyer","إرسال","","",""
+"site","contact.sent","Message sent (simulation).","Message envoyé (simulation).","تم إرسال الرسالة (محاكاة).","","",""
+"report","report.name","Accessibility pilot — Citizen portal","Pilote accessibilité — Portail citoyen","المشروع التجريبي لإمكانية الوصول — بوابة المواطن","","",""
+"report","env.application","Application","Application","التطبيق","","",""
+"report","env.applicationValue","Citizen portal (mocked back end)","Portail citoyen (back-end mocké)","بوابة المواطن (واجهة خلفية مُحاكاة)","","",""
+"report","env.siteLocales","Site language(s)","Langue(s) du site","لغة (لغات) الموقع","","",""
+"report","env.reportLocale","Report language","Langue du rapport","لغة التقرير","","",""
+"report","env.siteVersion","Site version (footer)","Version du site (pied de page)","إصدار الموقع (تذييل الصفحة)","","",""
+"report","env.browser","Browser (exact version)","Navigateur (version exacte)","المتصفح (الإصدار الدقيق)","","",""
+"report","env.headless","Headless browser","Navigateur sans interface (headless)","متصفح بدون واجهة (headless)","","",""
+"report","env.yes","yes","oui","نعم","","",""
+"report","env.viewport","Window size","Taille de la fenêtre","حجم النافذة","","",""
+"report","env.zoom","Zoom and text size","Zoom et taille du texte","التكبير وحجم النص","","",""
+"report","env.zoomValue","100 % (no browser zoom), default font size 16 px","100 % (pas de zoom navigateur), taille de police par défaut 16 px","100 % (بدون تكبير المتصفح)، حجم الخط الافتراضي 16 px","","",""
+"report","env.display","Display preferences","Préférences d'affichage","تفضيلات العرض","","",""
+"report","env.browserLocale","Browser language (per site language)","Langue du navigateur (par langue du site)","لغة المتصفح (حسب لغة الموقع)","","",""
+"report","env.timezone","Time zone","Fuseau horaire","المنطقة الزمنية","","",""
+"report","env.extensions","Browser extensions","Extensions du navigateur","إضافات المتصفح","","",""
+"report","env.none","none (clean test profile)","aucune (profil de test vierge)","لا شيء (ملف تعريف اختبار نظيف)","","",""
+"report","env.os","Operating system","Système d'exploitation","نظام التشغيل","","",""
+"report","env.library","Library {name}","Bibliothèque {name}","المكتبة ⁅{name}⁆","","",""
+"report","cat.new","New accessibility violations (not in the baseline)","Nouvelles violations d'accessibilité (hors référence)","مخالفات جديدة لإمكانية الوصول (غير موجودة في المرجع الأولي)","","",""
+"report","cat.exclusion","Expired or invalid exclusions","Exclusions expirées ou invalides","استثناءات منتهية الصلاحية أو غير صالحة","","",""
+"report","cat.level","Declared level / tested level mismatch","Incohérence niveau déclaré / niveau testé","عدم تطابق بين المستوى المُعلَن والمستوى المُختبَر","","",""
+"report","cat.functional","Functional defects in the journey","Défauts fonctionnels du parcours","عيوب وظيفية في المسار","","",""
+"report","cat.technical","Technical errors","Erreurs techniques","أخطاء تقنية","","",""
+"report","param.siteLocale","Site language","Langue du site","لغة الموقع","","",""
+"report","param.browser","Browser","Navigateur","المتصفح","","",""
+"report","epic","Citizen portal","Portail citoyen","بوابة المواطن","","",""
+"report","j1.describe","Journey 1 — Read government information","Parcours 1 — Consulter les informations gouvernementales","المسار 1 — الاطلاع على المعلومات الإدارية","","",""
+"report","j1.title","Home → search → official information → article","Accueil → recherche → informations officielles → article","الرئيسية ← البحث ← المعلومات الرسمية ← مقال","","",""
+"report","j1.feature","Citizen information","Information du citoyen","إعلام المواطن","","",""
+"report","j1.story","Read official information","Consulter une information officielle","الاطلاع على المعلومات الرسمية","","",""
+"report","j1.s.openHome","Open the home page","Ouvrir la page d'accueil","فتح الصفحة الرئيسية","","",""
+"report","j1.s.search","Search for “{query}”","Rechercher « {query} »","البحث عن «⁅{query}⁆»","","",""
+"report","j1.s.openNews","Open official information","Ouvrir les informations officielles","فتح المعلومات الرسمية","","",""
+"report","j1.s.readArticle","Read an article","Lire un article","قراءة مقال","","",""
+"report","step.home","Home","Accueil","الرئيسية","","",""
+"report","step.home-search","Home — search results","Accueil — résultats de recherche","الرئيسية — نتائج البحث","","",""
+"report","step.news-list","List of official information","Liste des informations officielles","قائمة المعلومات الرسمية","","",""
+"report","step.news-article","Article","Article","المقال","","",""
+"report","j2.describe","Journey 2 — Request a birth certificate (3-step procedure)","Parcours 2 — Demander un acte de naissance (démarche en 3 étapes)","المسار 2 — طلب عقد الازدياد (إجراء من 3 خطوات)","","",""
+"report","j2.title","Input errors → identity → contact details → review → confirmation","Erreurs de saisie → identité → coordonnées → vérification → confirmation","أخطاء الإدخال ← الهوية ← معلومات الاتصال ← المراجعة ← التأكيد","","",""
+"report","j2.feature","Online services","Démarches en ligne","الخدمات الإلكترونية","","",""
+"report","j2.story","Birth certificate request","Demande d'acte de naissance","طلب عقد الازدياد","","",""
+"report","j2.s.open","Open the procedure","Ouvrir la démarche","فتح الإجراء","","",""
+"report","j2.s.empty","Submit the empty form: errors announced","Soumettre le formulaire vide : erreurs annoncées","إرسال الاستمارة فارغة: الإعلان عن الأخطاء","","",""
+"report","j2.s.identity","Fill in the identity","Renseigner l’identité","ملء معلومات الهوية","","",""
+"report","j2.s.contact","Fill in the contact details","Renseigner les coordonnées","ملء معلومات الاتصال","","",""
+"report","j2.s.send","Send the request","Envoyer la demande","إرسال الطلب","","",""
+"report","step.bc-step1","Step 1 — Identity (blank)","Étape 1 — Identité (vierge)","الخطوة 1 — الهوية (فارغة)","","",""
+"report","step.bc-step1-errors","Step 1 — Error summary","Étape 1 — Résumé des erreurs","الخطوة 1 — ملخص الأخطاء","","",""
+"report","step.bc-step2","Step 2 — Contact details","Étape 2 — Coordonnées","الخطوة 2 — معلومات الاتصال","","",""
+"report","step.bc-step3","Step 3 — Review","Étape 3 — Vérification","الخطوة 3 — المراجعة","","",""
+"report","step.bc-confirmation","Confirmation","Confirmation","التأكيد","","",""
+"report","j3.describe","Journey 3 — View my information (AAA zone)","Parcours 3 — Consulter mes informations (zone AAA)","المسار 3 — الاطلاع على معلوماتي (منطقة AAA)","","",""
+"report","j3.title","Sign-in → my account → documents tab","Connexion → mon espace → onglet documents","تسجيل الدخول ← حسابي ← تبويب الوثائق","","",""
+"report","j3.feature","Personal account","Espace personnel","الحساب الشخصي","","",""
+"report","j3.story","View my information and documents","Consulter mes informations et documents","الاطلاع على معلوماتي ووثائقي","","",""
+"report","j3.s.signIn","Sign in","Se connecter","تسجيل الدخول","","",""
+"report","j3.s.tab","Switch to the “{tab}” tab with the keyboard","Passer à l’onglet « {tab} » au clavier","الانتقال إلى تبويب «{tab}» باستعمال لوحة المفاتيح","","",""
+"report","step.sign-in","Sign-in","Connexion","تسجيل الدخول","","",""
+"report","step.my-account-requests","My account — requests","Mon espace — démarches","حسابي — الطلبات","","",""
+"report","step.my-account-documents","My account — documents","Mon espace — documents","حسابي — الوثائق","","",""
+"report","j4.describe","Journey 4 — Contact an advisor (legacy page, under initial baseline)","Parcours 4 — Contacter un conseiller (page héritée, sous référence initiale)","المسار 4 — التواصل مع مستشار (صفحة قديمة، مشمولة بالمرجع الأولي)","","",""
+"report","j4.title","Contact form v1","Formulaire de contact v1","استمارة الاتصال، النسخة 1","","",""
+"report","j4.feature","Contact","Contact","الاتصال","","",""
+"report","j4.story","Send a message (non-compliant existing page)","Envoyer un message (existant non conforme)","إرسال رسالة (صفحة قائمة غير مطابقة)","","",""
+"report","j4.description","Deliberately non-compliant legacy page. Its defects are in the initial baseline: they are tolerated and listed, but any new violation makes the test fail. The third-party widget is covered by a justified exclusion (EXC-001).","Page héritée volontairement non conforme. Ses défauts sont dans la référence initiale : ils sont tolérés et listés, mais toute nouvelle violation fait échouer le test. Le widget tiers fait l’objet d’une exclusion justifiée (EXC-001).","صفحة قديمة غير مطابقة عن قصد. عيوبها مسجّلة في المرجع الأولي: فهي مقبولة ومُدرَجة، لكن أي مخالفة جديدة تؤدي إلى فشل الاختبار. الأداة المُدمَجة من طرف ثالث مشمولة باستثناء مُبرَّر (⁅EXC-001⁆).","","",""
+"report","j4.s.open","Open the form","Ouvrir le formulaire","فتح الاستمارة","","",""
+"report","j4.s.send","Send a message","Envoyer un message","إرسال رسالة","","",""
+"report","step.contact-form","Contact — form","Contact — formulaire","الاتصال — الاستمارة","","",""
+"report","j5.describe","Journey 5 — Keyboard navigation (automatable checks)","Parcours 5 — Navigation au clavier (contrôles automatisables)","المسار 5 — التنقل بلوحة المفاتيح (فحوص قابلة للأتمتة)","","",""
+"report","j5.feature","Keyboard","Clavier","لوحة المفاتيح","","",""
+"report","j5.t1","The skip link is the first stop and leads to the content","Le lien d’évitement est le premier arrêt et mène au contenu","رابط التخطي هو أول نقطة تركيز ويؤدي إلى المحتوى","","",""
+"report","j5.t2","The procedure form can be filled in and submitted with the keyboard only","Le formulaire de démarche se remplit et se soumet au clavier seul","يمكن ملء استمارة الإجراء وإرسالها باستعمال لوحة المفاتيح فقط","","",""
+"report","j5.t3","Every focusable element has a visible focus indicator","Chaque élément focalisable a un indicateur de focus visible","لكل عنصر قابل للتركيز مؤشر تركيز مرئي","","",""
+"report","j5.missingFocus","Elements without a visible focus (WCAG 2.4.7)","Éléments sans focus visible (WCAG 2.4.7)","عناصر بدون تركيز مرئي (WCAG 2.4.7)","","",""
+"report","j6.title","Level gap: the “A” zone passes AA but not AAA","Écart de niveau : la zone « A » passe en AA mais pas en AAA","فارق المستوى: المنطقة «A» تجتاز AA ولا تجتاز AAA","","",""
+"report","j6.feature","WCAG levels by design","Niveaux WCAG par conception","مستويات WCAG حسب التصميم","","",""
+"report","pseudo.describe","Pseudo-localisation — no hard-coded text","Pseudo-localisation — aucun texte en dur","الترجمة الزائفة — لا نصوص مكتوبة مباشرة في الشيفرة","","",""
+"report","pseudo.title","Every visible text comes from the translation tables","Chaque texte visible provient des tables de traduction","كل نص مرئي مصدره جداول الترجمة","","",""
+"report","pseudo.untranslated","Visible texts not coming from the translation tables (hard-coded)","Textes visibles ne provenant pas des tables de traduction (en dur)","نصوص مرئية لا مصدر لها في جداول الترجمة (مكتوبة مباشرة في الشيفرة)","","",""
+"report","pseudo.overflow","Pages with horizontal scrolling once texts are 30 % longer","Pages avec défilement horizontal quand les textes sont 30 % plus longs","صفحات يظهر فيها تمرير أفقي عندما تطول النصوص بنسبة 30 %","","",""
+"report","unit.axeRules","every catalogue entry matches an existing axe-core rule","chaque entrée du catalogue correspond à une règle axe-core existante","كل مدخل في الدليل يطابق قاعدة موجودة في axe-core","","",""
+"report","unit.complete","every catalogue entry is complete","chaque entrée du catalogue est complète","كل مدخل في الدليل مكتمل","","",""
+"report","unit.baseline","every defect in the initial baseline and every exception is explained","chaque défaut de la référence initiale et chaque exception sont expliqués","كل عيب في المرجع الأولي وكل استثناء له شرح","","",""
+"report","unit.parity","every language has exactly the keys of the reference language ({domain})","chaque langue a exactement les clés de la langue de référence ({domain})","كل لغة تحتوي بالضبط على مفاتيح اللغة المرجعية (⁅{domain}⁆)","","",""
+"report","unit.icu","every message is valid ICU and uses the same arguments as the reference ({domain})","chaque message est un ICU valide et utilise les mêmes arguments que la référence ({domain})","كل رسالة صالحة بصيغة ICU وتستعمل نفس معاملات المرجع (⁅{domain}⁆)","","",""
+"report","unit.plurals","every plural covers the categories required by each language ({domain})","chaque pluriel couvre les catégories requises par chaque langue ({domain})","كل صيغة جمع تغطي الفئات التي تتطلبها كل لغة (⁅{domain}⁆)","","",""
+"report","unit.rulesParity","the rule explanations exist in every language","les explications de règles existent dans toutes les langues","شروح القواعد موجودة بكل اللغات","","",""
+"report","a11y.step","Accessibility WCAG {level} — {name}","Accessibilité WCAG {level} — {name}","إمكانية الوصول WCAG ⁅{level}⁆ — {name}","","",""
+"report","a11y.levelMismatch","[A11Y-LEVEL] The page declares {declared}, step “{step}” tests {level}","[A11Y-LEVEL] La page déclare {declared}, l'étape « {step} » teste {level}","⁅[A11Y-LEVEL]⁆ الصفحة تُعلن المستوى ⁅{declared}⁆، والخطوة «{step}» تختبر المستوى ⁅{level}⁆","","",""
+"report","a11y.paramValue","{passes, plural, one {# rule passed} other {# rules passed}} · {violations, plural, one {# violation} other {# violations}} · {fresh} new","{passes, plural, one {# règle OK} other {# règles OK}} · {violations, plural, one {# violation} other {# violations}} · {fresh, plural, one {# nouvelle} other {# nouvelles}}","{passes, plural, zero {لم تُجتَز أي قاعدة} one {قاعدة واحدة مُجتازة} two {قاعدتان مُجتازتان} few {# قواعد مُجتازة} many {# قاعدةً مُجتازة} other {# قاعدة مُجتازة}} · {violations, plural, zero {لا توجد أي مخالفة} one {مخالفة واحدة} two {مخالفتان} few {# مخالفات} many {# مخالفةً} other {# مخالفة}} · جديدة: {fresh}","","",""
+"report","a11y.expired","[A11Y-EXCLUSION] {count, plural, one {Expired exclusion} other {Expired exclusions}} on “{step}”","[A11Y-EXCLUSION] {count, plural, one {Exclusion expirée} other {Exclusions expirées}} sur « {step} »","⁅[A11Y-EXCLUSION]⁆ {count, plural, zero {لا يوجد استثناء منتهي الصلاحية} one {استثناء منتهي الصلاحية} two {استثناءان منتهيا الصلاحية} few {استثناءات منتهية الصلاحية} many {استثناءات منتهية الصلاحية} other {استثناءات منتهية الصلاحية}} في «{step}»","","",""
+"report","a11y.expiredItem","{id} (expired on {date})","{id} (expirée le {date})","⁅{id}⁆ (انتهت صلاحيته في {date})","","",""
+"report","a11y.new.title","[A11Y-NEW] {count, plural, one {# new accessibility defect} other {# new accessibility defects}} — {name} ({level} zone, {url})","[A11Y-NEW] {count, plural, one {# nouveau défaut} other {# nouveaux défauts}} d'accessibilité — {name} (zone {level}, {url})","⁅[A11Y-NEW]⁆ {count, plural, zero {لا يوجد أي عيب جديد في إمكانية الوصول} one {عيب جديد واحد في إمكانية الوصول} two {عيبان جديدان في إمكانية الوصول} few {# عيوب جديدة في إمكانية الوصول} many {# عيبًا جديدًا في إمكانية الوصول} other {# عيب جديد في إمكانية الوصول}} — {name} (المنطقة ⁅{level}⁆، ⁅{url}⁆)","","",""
+"report","a11y.new.intro","These defects are not in the initial baseline: they must be fixed before merging.","Ces défauts ne figurent pas dans la référence initiale : ils doivent être corrigés avant fusion.","هذه العيوب غير موجودة في المرجع الأولي: يجب تصحيحها قبل الدمج.","","",""
+"report","a11y.new.zoom","Zoomed screenshot of each defect: “a11y-…-defect-N-….png” attachments in the Allure report.","Capture zoomée de chaque défaut : pièces jointes « a11y-…-defect-N-….png » du rapport Allure.","لقطة شاشة مكبَّرة لكل عيب: المرفقات «⁅a11y-…-defect-N-….png⁆» في تقرير Allure.","","",""
+"report","md.header","# {name} — WCAG {level}","# {name} — WCAG {level}","# {name} — WCAG ⁅{level}⁆","","",""
+"report","md.meta","URL: `{url}` · axe-core {version} · tags: {tags}","URL : `{url}` · axe-core {version} · tags : {tags}","الرابط: ⁅`{url}`⁆ · ⁅axe-core {version}⁆ · الوسوم: ⁅{tags}⁆","","",""
+"report","md.counts","Rules passed: **{passes}** · not applicable: {inapplicable} · to review manually: **{review}**","Règles réussies : **{passes}** · non applicables : {inapplicable} · à vérifier manuellement : **{review}**","القواعد المُجتازة: **{passes}** · غير قابلة للتطبيق: {inapplicable} · للمراجعة اليدوية: **{review}**","","",""
+"report","md.cursive","Contrast of text in a joined script, skipped by axe-core and checked by the pilot complement: {checked} {checked, plural, one {element} other {elements}}, {failed} below the threshold.","Contraste des textes en écriture liée, ignorés par axe-core et vérifiés par le complément du pilote : {checked} {checked, plural, one {élément} other {éléments}}, {failed} sous le seuil.","تباين النصوص المكتوبة بخط متصل، التي تجاهلها axe-core وفحصها مُكمِّل المشروع التجريبي: {checked, plural, zero {لا يوجد أي عنصر} one {عنصر واحد} two {عنصران} few {# عناصر} many {# عنصرًا} other {# عنصر}}، منها {failed} دون الحد الأدنى.","","",""
+"report","md.new","## New defects (blocking): {count}","## Nouveaux défauts (bloquants) : {count}","## عيوب جديدة (مانعة للدمج): {count}","","",""
+"report","md.tolerated","## Known defects tolerated (initial baseline): {count}","## Défauts connus tolérés (référence initiale) : {count}","## عيوب معروفة مقبولة (المرجع الأولي): {count}","","",""
+"report","md.fixed","## Fixed since the baseline (to remove with `npm run a11y:baseline`): {count}","## Corrigés depuis la référence (à retirer avec `npm run a11y:baseline`) : {count}","## عيوب صُحّحت منذ المرجع الأولي (تُحذف بالأمر ⁅`npm run a11y:baseline`⁆): {count}","","",""
+"report","md.exceptions","## Justified exceptions applied: {count}","## Exceptions justifiées appliquées : {count}","## استثناءات مُبرَّرة مطبَّقة: {count}","","",""
+"report","md.exceptionItem","- **{id}** — {title} on `{selector}`: {reason} (owner {owner}, {ticket}, expires on {expires})","- **{id}** — {title} sur `{selector}` : {reason} (resp. {owner}, {ticket}, expire le {expires})","- **⁅{id}⁆** — {title} على ⁅`{selector}`⁆: {reason} (المسؤول ⁅{owner}⁆، ⁅{ticket}⁆، تنتهي صلاحيته في {expires})","","",""
+"report","md.review","## To be checked by a human (axe could not decide): {count}","## À vérifier par un humain (axe n'a pas pu conclure) : {count}","## للتحقق من طرف شخص (لم يتمكن axe من الحسم): {count}","","",""
+"report","md.emptyList","_None._","_Aucun._","_لا شيء._","","",""
+"report","md.emptyTable","_None._","_Aucune._","_لا شيء._","","",""
+"report","md.tableHead","| Problem | Severity | WCAG | axe rule · element |","| Problème | Gravité | WCAG | Règle axe · élément |","| المشكلة | الخطورة | WCAG | قاعدة axe · العنصر |","","",""
+"report","fiche.problem","Problem","Problème","المشكلة","","",""
+"report","fiche.where","Where","Où","الموضع","","",""
+"report","fiche.element","Element","Élément","العنصر","","",""
+"report","fiche.affected","Who is affected","Qui est gêné","الفئات المتضرّرة","","",""
+"report","fiche.severity","Severity","Gravité","الخطورة","","",""
+"report","fiche.fix","Fix","Correction","التصحيح","","",""
+"report","fiche.standards","Standards","Référentiels","المعايير","","",""
+"report","fiche.rule","axe rule","Règle axe","قاعدة axe","","",""
+"report","fiche.selector","selector","sélecteur","المُحدِّد","","",""
+"report","fiche.diagnostic","Technical diagnostic from axe (English)","Diagnostic technique d'axe (anglais)","التشخيص التقني الصادر عن axe (بالإنجليزية)","","",""
+"report","fiche.untranslated","{help} (explanation to be written)","{help} (explication à rédiger)","{help} (الشرح قيد التحرير)","","",""
+"report","fiche.seeDoc","See the rule documentation: {url}","Voir la documentation de la règle : {url}","راجع توثيق القاعدة: ⁅{url}⁆","","",""
+"report","fiche.rgaaUnknown","to be established","à établir","يُحدَّد لاحقًا","","",""
+"report","fiche.notFound","element not found at analysis time","élément introuvable au moment de l’analyse","لم يُعثر على العنصر لحظة التحليل","","",""
+"report","where.named","{nature} “{text}”","{nature} « {text} »","{nature} «{text}»","","",""
+"report","where.iconOnly","{nature} without readable text (only shows “{shown}”)","{nature} sans texte lisible (affiche seulement « {shown} »)","{nature} بدون نص مقروء (يعرض فقط «{shown}»)","","",""
+"report","where.noText","{nature} without text","{nature} sans texte","{nature} بدون نص","","",""
+"report","where.after","right after “{text}”","juste après « {text} »","مباشرة بعد «{text}»","","",""
+"report","where.section","section “{text}”","section « {text} »","القسم «{text}»","","",""
+"report","where.role","“{role}” element","élément « {role} »","عنصر «⁅{role}⁆»","","",""
+"report","where.tag","<{tag}> element","élément <{tag}>","العنصر ⁅<{tag}>⁆","","",""
+"report","nature.div","block","bloc","كتلة","","",""
+"report","nature.section","section","section","قسم","","",""
+"report","nature.form","form","formulaire","استمارة","","",""
+"report","nature.button","button","bouton","زر","","",""
+"report","nature.a","link","lien","رابط","","",""
+"report","nature.img","image","image","صورة","","",""
+"report","nature.input","input field","champ de saisie","حقل إدخال","","",""
+"report","nature.select","drop-down list","liste déroulante","قائمة منسدلة","","",""
+"report","nature.textarea","text area","zone de texte","منطقة نص","","",""
+"report","nature.p","paragraph","paragraphe","فقرة","","",""
+"report","nature.iframe","frame","cadre","إطار","","",""
+"report","nature.svg","SVG image","image SVG","صورة SVG","","",""
+"report","nature.li","list item","élément de liste","عنصر قائمة","","",""
+"report","nature.ul","list","liste","قائمة","","",""
+"report","nature.ol","list","liste","قائمة","","",""
+"report","nature.table","table","tableau","جدول","","",""
+"report","nature.html","page","page","صفحة","","",""
+"report","summary.title","## Accessibility — initial baseline (known debt)","## Accessibilité — référence initiale (dette connue)","## إمكانية الوصول — المرجع الأولي (الدَّين المعروف)","","",""
+"report","summary.locale","### Site language: {name}","### Langue du site : {name}","### لغة الموقع: {name}","","",""
+"report","summary.counts","Journey steps covered: **{steps}** · tolerated violations: **{violations}** · justified exclusions: **{exclusions}**","Étapes de parcours couvertes : **{steps}** · violations tolérées : **{violations}** · exclusions justifiées : **{exclusions}**","خطوات المسارات المشمولة: **{steps}** · مخالفات مقبولة: **{violations}** · استثناءات مُبرَّرة: **{exclusions}**","","",""
+"report","summary.tableHead","| Step | Level | URL | Tolerated defects | Problems |","| Étape | Niveau | URL | Défauts tolérés | Problèmes |","| الخطوة | المستوى | الرابط | عيوب مقبولة | المشكلات |","","",""
+"report","summary.exception","- Exception **{id}** — {title}: {reason} (expires on {expires})","- Exception **{id}** — {title} : {reason} (expire le {expires})","- الاستثناء **⁅{id}⁆** — {title}: {reason} (تنتهي صلاحيته في {expires})","","",""
+"report","summary.untranslated","{rule} (explanation to be written)","{rule} (explication à rédiger)","⁅{rule}⁆ (الشرح قيد التحرير)","","",""
+"report","rtl.describe","Right-to-left layout (automatable checks)","Mise en page de droite à gauche (vérifications automatisables)","التخطيط من اليمين إلى اليسار (فحوص قابلة للأتمتة)","","",""
+"report","rtl.feature","Right-to-left languages","Langues écrites de droite à gauche","اللغات المكتوبة من اليمين إلى اليسار","","",""
+"report","rtl.t.served","Every page is served with its language and the right-to-left direction, before any script","Chaque page est servie avec sa langue et le sens de droite à gauche, avant tout script","كل صفحة تُرسَل بلغتها وباتجاه من اليمين إلى اليسار قبل تنفيذ أي سكربت","","",""
+"report","rtl.t.mirrored","The layout is mirrored: header, skip link and form labels start on the right","La mise en page est inversée : en-tête, lien d'évitement et libellés commencent à droite","التخطيط معكوس: الترويسة ورابط التخطي وتسميات الحقول تبدأ من اليمين","","",""
+"report","rtl.t.noOverflow","No page scrolls horizontally in right-to-left","Aucune page ne défile horizontalement de droite à gauche","لا تمرير أفقي في أي صفحة في الاتجاه من اليمين إلى اليسار","","",""
+"report","rtl.t.tabs","The tabs follow the reading direction: ArrowLeft goes to the next tab","Les onglets suivent le sens de lecture : Flèche gauche passe à l'onglet suivant","التبويبات تتبع اتجاه القراءة: السهم الأيسر ينتقل إلى التبويب التالي","","",""
+"report","rtl.t.isolation","Left-to-right values are isolated, email fields are typed left to right, dates follow the locale","Les valeurs de gauche à droite sont isolées, les adresses e-mail se saisissent de gauche à droite, les dates suivent la langue","القيم المكتوبة من اليسار إلى اليمين معزولة، وعناوين البريد الإلكتروني تُكتب من اليسار إلى اليمين، والتواريخ تتبع إعدادات اللغة","","",""
+"report","rtl.t.axeGap","axe-core skips the contrast of Arabic text (tool limitation, compensated by the pilot)","axe-core ignore le contraste du texte arabe (limite de l'outil, compensée par le pilote)","يتجاهل axe-core تباين النص العربي (قصور في الأداة يعوّضه المشروع التجريبي)","","",""
+"report","list.sep",", ",", ","، ","","",""
+"report","summary.sep"," ; "," ; ","؛ ","","",""
+"rules","severity.critical","Blocking — some people cannot use this element","Bloquant — certaines personnes ne peuvent pas utiliser cet élément","مانع — بعض الأشخاص لا يستطيعون استعمال هذا العنصر","","",""
+"rules","severity.serious","Major — very difficult to use for some people","Majeur — usage très difficile pour certaines personnes","كبير — استعماله صعب جدًا لبعض الأشخاص","","",""
+"rules","severity.moderate","Moderate — real nuisance, can be worked around","Modéré — gêne réelle, contournable","متوسط — إزعاج حقيقي يمكن الالتفاف عليه","","",""
+"rules","severity.minor","Minor — slight nuisance","Mineur — gêne légère","طفيف — إزعاج بسيط","","",""
+"rules","rules.image-alt.title","Image without a text alternative","Image sans alternative textuelle","صورة بدون بديل نصي","","",""
+"rules","rules.image-alt.problem","An image has no alt attribute. If it carries information, that information is lost for anyone who cannot see the image.","Une image n'a pas d'attribut alt. Si elle porte une information, celle-ci est perdue pour qui ne voit pas l'image.","صورة لا تحمل السمة ⁅alt⁆. إذا كانت تحمل معلومة، فإن هذه المعلومة تضيع على كل من لا يستطيع رؤية الصورة.","","",""
+"rules","rules.image-alt.affected","Screen reader and braille display users; also anyone when the image fails to load.","Utilisateurs de lecteur d'écran ou de plage braille ; aussi quand l'image ne se charge pas.","مستعملو قارئات الشاشة وأجهزة برايل؛ وكذلك الجميع عندما يتعذّر تحميل الصورة.","","",""
+"rules","rules.image-alt.fix","Add alt=""…"" describing the information carried by the image. If the image is purely decorative: alt="""".","Ajouter alt=""…"" décrivant l'information portée par l'image. Si l'image est purement décorative : alt="""".","أضف ⁅alt=""…""⁆ يصف المعلومة التي تحملها الصورة. إذا كانت الصورة زخرفية فقط: ⁅alt=""""⁆.","","",""
+"rules","rules.image-alt.wcag[0]","1.1.1 Non-text Content (A)","1.1.1 Contenu non textuel (A)","1.1.1 المحتوى غير النصي (A)","","",""
+"rules","rules.input-image-alt.title","Image button without a text alternative","Bouton image sans alternative","زر على شكل صورة بدون بديل نصي","","",""
+"rules","rules.input-image-alt.problem","An image button (<input type=""image"">) has no alternative text: its function is not announced.","Un bouton de type image (<input type=""image"">) n'a pas de texte alternatif : sa fonction n'est pas annoncée.","زر على شكل صورة (⁅<input type=""image"">⁆) بدون نص بديل: لا يُعلَن عن وظيفته.","","",""
+"rules","rules.input-image-alt.affected","Screen reader users.","Utilisateurs de lecteur d'écran.","مستعملو قارئات الشاشة.","","",""
+"rules","rules.input-image-alt.fix","Add alt=""…"" describing the button's action (e.g. “Search”).","Ajouter alt=""…"" décrivant l'action du bouton (ex. « Rechercher »).","أضف ⁅alt=""…""⁆ يصف وظيفة الزر (مثلًا «بحث»).","","",""
+"rules","rules.input-image-alt.wcag[0]","1.1.1 Non-text Content (A)","1.1.1 Contenu non textuel (A)","1.1.1 المحتوى غير النصي (A)","","",""
+"rules","rules.input-image-alt.wcag[1]","4.1.2 Name, Role, Value (A)","4.1.2 Nom, rôle et valeur (A)","4.1.2 الاسم، الدور، القيمة (A)","","",""
+"rules","rules.svg-img-alt.title","SVG image without a text alternative","Image SVG sans alternative","صورة SVG بدون بديل نصي","","",""
+"rules","rules.svg-img-alt.problem","An SVG image declared as an image (role=""img"") has no alternative text.","Une image SVG déclarée comme image (role=""img"") n'a pas de texte alternatif.","صورة SVG مُعرَّفة كصورة (⁅role=""img""⁆) بدون نص بديل.","","",""
+"rules","rules.svg-img-alt.affected","Screen reader users.","Utilisateurs de lecteur d'écran.","مستعملو قارئات الشاشة.","","",""
+"rules","rules.svg-img-alt.fix","Add a <title> inside the SVG, or aria-label / aria-labelledby. If decorative: aria-hidden=""true"".","Ajouter un <title> dans le SVG, ou aria-label / aria-labelledby. Si décoratif : aria-hidden=""true"".","أضف عنصر ⁅<title>⁆ داخل SVG، أو ⁅aria-label⁆ / ⁅aria-labelledby⁆. إذا كانت زخرفية: ⁅aria-hidden=""true""⁆.","","",""
+"rules","rules.svg-img-alt.wcag[0]","1.1.1 Non-text Content (A)","1.1.1 Contenu non textuel (A)","1.1.1 المحتوى غير النصي (A)","","",""
+"rules","rules.role-img-alt.title","“Image” element without a text alternative","Élément « image » sans alternative","عنصر «صورة» بدون بديل نصي","","",""
+"rules","rules.role-img-alt.problem","An element declared as an image (role=""img"") has no accessible name.","Un élément déclaré comme image (role=""img"") n'a pas de nom accessible.","عنصر مُعرَّف كصورة (⁅role=""img""⁆) ليس له اسم قابل للوصول.","","",""
+"rules","rules.role-img-alt.affected","Screen reader users.","Utilisateurs de lecteur d'écran.","مستعملو قارئات الشاشة.","","",""
+"rules","rules.role-img-alt.fix","Add aria-label or aria-labelledby describing the information.","Ajouter aria-label ou aria-labelledby décrivant l'information.","أضف ⁅aria-label⁆ أو ⁅aria-labelledby⁆ يصف المعلومة.","","",""
+"rules","rules.role-img-alt.wcag[0]","1.1.1 Non-text Content (A)","1.1.1 Contenu non textuel (A)","1.1.1 المحتوى غير النصي (A)","","",""
+"rules","rules.button-name.title","Button without a name","Bouton sans nom","زر بدون اسم","","",""
+"rules","rules.button-name.problem","A button has no text that assistive technologies can read (often: an icon on its own).","Un bouton n'a aucun texte lisible par les technologies d'assistance (souvent : une icône seule).","زر لا يحتوي على أي نص يمكن للتكنولوجيات المساعِدة قراءته (غالبًا: أيقونة وحدها).","","",""
+"rules","rules.button-name.affected","Screen reader users: they hear “button” without knowing what it does. Voice control users: they cannot name it.","Utilisateurs de lecteur d'écran : ils entendent « bouton » sans savoir à quoi il sert. Utilisateurs de commande vocale : ils ne peuvent pas le nommer.","مستعملو قارئات الشاشة: يسمعون «زر» دون أن يعرفوا وظيفته. مستعملو التحكم الصوتي: لا يستطيعون تسميته.","","",""
+"rules","rules.button-name.fix","Add visible text inside the button, or failing that aria-label=""…"" describing the action (e.g. “Send by email”).","Ajouter un texte visible dans le bouton, ou à défaut aria-label=""…"" décrivant l'action (ex. « Envoyer par e-mail »).","أضف نصًا مرئيًا داخل الزر، وإلا فأضف ⁅aria-label=""…""⁆ يصف الإجراء (مثلًا «إرسال عبر البريد الإلكتروني»).","","",""
+"rules","rules.button-name.wcag[0]","4.1.2 Name, Role, Value (A)","4.1.2 Nom, rôle et valeur (A)","4.1.2 الاسم، الدور، القيمة (A)","","",""
+"rules","rules.input-button-name.title","Form button without a label","Bouton de formulaire sans intitulé","زر استمارة بدون تسمية","","",""
+"rules","rules.input-button-name.problem","An <input type=""button|submit|reset""> has no label (empty or missing value attribute).","Un <input type=""button|submit|reset""> n'a pas d'intitulé (attribut value vide ou absent).","عنصر ⁅<input type=""button|submit|reset"">⁆ بدون تسمية (السمة ⁅value⁆ فارغة أو غائبة).","","",""
+"rules","rules.input-button-name.affected","Screen reader and voice control users.","Utilisateurs de lecteur d'écran et de commande vocale.","مستعملو قارئات الشاشة والتحكم الصوتي.","","",""
+"rules","rules.input-button-name.fix","Fill in the value attribute with the action (e.g. value=""Confirm"").","Renseigner l'attribut value avec l'action (ex. value=""Valider"").","املأ السمة ⁅value⁆ بالإجراء (مثلًا ⁅value=""تأكيد""⁆).","","",""
+"rules","rules.input-button-name.wcag[0]","4.1.2 Name, Role, Value (A)","4.1.2 Nom, rôle et valeur (A)","4.1.2 الاسم، الدور، القيمة (A)","","",""
+"rules","rules.aria-command-name.title","Clickable element without a name","Élément cliquable sans nom","عنصر قابل للنقر بدون اسم","","",""
+"rules","rules.aria-command-name.problem","An element that behaves like a button or a link (role=""button"", ""link"", ""menuitem"") has no accessible name.","Un élément qui se comporte comme un bouton ou un lien (role=""button"", ""link"", ""menuitem"") n'a pas de nom accessible.","عنصر يتصرّف كزر أو كرابط (⁅role=""button""⁆، ⁅""link""⁆، ⁅""menuitem""⁆) ليس له اسم قابل للوصول.","","",""
+"rules","rules.aria-command-name.affected","Screen reader and voice control users.","Utilisateurs de lecteur d'écran et de commande vocale.","مستعملو قارئات الشاشة والتحكم الصوتي.","","",""
+"rules","rules.aria-command-name.fix","Prefer a real <button> with text. Otherwise, add aria-label=""…"".","Utiliser de préférence un vrai <button> avec un texte. Sinon, ajouter aria-label=""…"".","فضّل زرًا حقيقيًا ⁅<button>⁆ يحتوي على نص. وإلا فأضف ⁅aria-label=""…""⁆.","","",""
+"rules","rules.aria-command-name.wcag[0]","4.1.2 Name, Role, Value (A)","4.1.2 Nom, rôle et valeur (A)","4.1.2 الاسم، الدور، القيمة (A)","","",""
+"rules","rules.link-name.title","Link without text","Lien sans intitulé","رابط بدون نص","","",""
+"rules","rules.link-name.problem","A link has no text (often: an image or icon on its own, without an alternative).","Un lien n'a aucun texte (souvent : une image ou une icône seule, sans alternative).","رابط لا يحتوي على أي نص (غالبًا: صورة أو أيقونة وحدها، بدون بديل).","","",""
+"rules","rules.link-name.affected","Screen reader users: the link is announced without its destination.","Utilisateurs de lecteur d'écran : le lien est annoncé sans destination.","مستعملو قارئات الشاشة: يُعلَن عن الرابط دون وجهته.","","",""
+"rules","rules.link-name.fix","Add text to the link, or an alternative to the image it contains, describing the destination.","Ajouter un texte au lien, ou une alternative à l'image qu'il contient, décrivant la destination.","أضف نصًا إلى الرابط، أو بديلًا للصورة التي يحتويها، يصف الوجهة.","","",""
+"rules","rules.link-name.wcag[0]","2.4.4 Link Purpose (In Context) (A)","2.4.4 Fonction du lien (selon le contexte) (A)","2.4.4 غرض الرابط (في السياق) (A)","","",""
+"rules","rules.link-name.wcag[1]","4.1.2 Name, Role, Value (A)","4.1.2 Nom, rôle et valeur (A)","4.1.2 الاسم، الدور، القيمة (A)","","",""
+"rules","rules.identical-links-same-purpose.title","Links with the same text leading to different destinations","Liens de même intitulé vers des destinations différentes","روابط بنفس النص تؤدي إلى وجهات مختلفة","","",""
+"rules","rules.identical-links-same-purpose.problem","Several links have the same text (e.g. “Read more”) but lead to different pages.","Plusieurs liens ont le même texte (ex. « En savoir plus ») mais mènent à des pages différentes.","عدة روابط لها نفس النص (مثلًا «اقرأ المزيد») لكنها تؤدي إلى صفحات مختلفة.","","",""
+"rules","rules.identical-links-same-purpose.affected","Screen reader users browsing the list of links: they cannot tell them apart.","Utilisateurs de lecteur d'écran qui parcourent la liste des liens : impossible de les distinguer.","مستعملو قارئات الشاشة الذين يتصفحون قائمة الروابط: لا يستطيعون التمييز بينها.","","",""
+"rules","rules.identical-links-same-purpose.fix","Make each link text unique and explicit (e.g. “Read more about the energy voucher”).","Rendre chaque intitulé unique et explicite (ex. « En savoir plus sur le chèque énergie »).","اجعل نص كل رابط فريدًا وصريحًا (مثلًا «اقرأ المزيد عن شيك الطاقة»).","","",""
+"rules","rules.identical-links-same-purpose.wcag[0]","2.4.9 Link Purpose (Link Only) (AAA)","2.4.9 Fonction du lien (lien uniquement) (AAA)","2.4.9 غرض الرابط (الرابط فقط) (AAA)","","",""
+"rules","rules.link-in-text-block.title","Link distinguished by colour only","Lien distingué uniquement par la couleur","رابط لا يتميّز إلا باللون","","",""
+"rules","rules.link-in-text-block.problem","A link within a paragraph is distinguished from the text by its colour only.","Un lien dans un paragraphe ne se distingue du texte que par sa couleur.","رابط داخل فقرة لا يتميّز عن النص إلا بلونه.","","",""
+"rules","rules.link-in-text-block.affected","People with colour blindness or low vision.","Personnes daltoniennes ou malvoyantes.","الأشخاص المصابون بعمى الألوان أو بضعف البصر.","","",""
+"rules","rules.link-in-text-block.fix","Underline the link, or ensure a 3:1 contrast with the surrounding text plus an indicator on hover and focus.","Souligner le lien, ou garantir un contraste de 3:1 avec le texte et un indicateur au survol et au focus.","ضع خطًا تحت الرابط، أو اضمن تباينًا بنسبة 3:1 مع النص المحيط به مع مؤشر عند التمرير وعند التركيز.","","",""
+"rules","rules.link-in-text-block.wcag[0]","1.4.1 Use of Color (A)","1.4.1 Utilisation de la couleur (A)","1.4.1 استخدام اللون (A)","","",""
+"rules","rules.label.title","Form field without a label","Champ de formulaire sans étiquette","حقل استمارة بدون تسمية","","",""
+"rules","rules.label.problem","An input field has no associated label.","Un champ de saisie n'a pas d'étiquette associée.","حقل إدخال ليست له تسمية مرتبطة به.","","",""
+"rules","rules.label.affected","Screen reader users: they do not know what to enter. Voice control users: they cannot refer to the field.","Utilisateurs de lecteur d'écran : ils ne savent pas quoi saisir. Utilisateurs de commande vocale : ils ne peuvent pas désigner le champ.","مستعملو قارئات الشاشة: لا يعرفون ما يجب إدخاله. مستعملو التحكم الصوتي: لا يستطيعون الإشارة إلى الحقل.","","",""
+"rules","rules.label.fix","Add a visible <label for=""field-id"">. Note: a placeholder alone is not enough, it disappears when typing (yet axe accepts it).","Ajouter un <label for=""id-du-champ""> visible. Attention : un placeholder seul ne suffit pas, il disparaît à la saisie (axe l'accepte pourtant).","أضف تسمية مرئية ⁅<label for=""field-id"">⁆. ملاحظة: النص النائب (⁅placeholder⁆) وحده لا يكفي، فهو يختفي عند الكتابة (ومع ذلك يقبله axe).","","",""
+"rules","rules.label.wcag[0]","4.1.2 Name, Role, Value (A)","4.1.2 Nom, rôle et valeur (A)","4.1.2 الاسم، الدور، القيمة (A)","","",""
+"rules","rules.label.wcag[1]","3.3.2 Labels or Instructions (A)","3.3.2 Étiquettes ou instructions (A)","3.3.2 التسميات أو التعليمات (A)","","",""
+"rules","rules.form-field-multiple-labels.title","Field with several labels","Champ avec plusieurs étiquettes","حقل بعدة تسميات","","",""
+"rules","rules.form-field-multiple-labels.problem","A field is associated with several <label> elements: assistive technologies do not all announce the same thing.","Un champ est associé à plusieurs <label> : les technologies d'assistance n'annoncent pas toutes la même chose.","حقل مرتبط بعدة عناصر ⁅<label>⁆: لا تُعلن كل التكنولوجيات المساعِدة الشيء نفسه.","","",""
+"rules","rules.form-field-multiple-labels.affected","Screen reader users.","Utilisateurs de lecteur d'écran.","مستعملو قارئات الشاشة.","","",""
+"rules","rules.form-field-multiple-labels.fix","Keep a single label; additional information goes through aria-describedby.","Ne garder qu'une étiquette ; les compléments passent par aria-describedby.","احتفظ بتسمية واحدة؛ وتُقدَّم المعلومات الإضافية عبر ⁅aria-describedby⁆.","","",""
+"rules","rules.form-field-multiple-labels.wcag[0]","3.3.2 Labels or Instructions (A)","3.3.2 Étiquettes ou instructions (A)","3.3.2 التسميات أو التعليمات (A)","","",""
+"rules","rules.select-name.title","Drop-down list without a label","Liste déroulante sans étiquette","قائمة منسدلة بدون تسمية","","",""
+"rules","rules.select-name.problem","A selection list (<select>) has no associated label.","Une liste de choix (<select>) n'a pas d'étiquette associée.","قائمة اختيار (⁅<select>⁆) ليست لها تسمية مرتبطة بها.","","",""
+"rules","rules.select-name.affected","Screen reader and voice control users.","Utilisateurs de lecteur d'écran et de commande vocale.","مستعملو قارئات الشاشة والتحكم الصوتي.","","",""
+"rules","rules.select-name.fix","Add a visible <label for=""…"">.","Ajouter un <label for=""…""> visible.","أضف تسمية مرئية ⁅<label for=""…"">⁆.","","",""
+"rules","rules.select-name.wcag[0]","4.1.2 Name, Role, Value (A)","4.1.2 Nom, rôle et valeur (A)","4.1.2 الاسم، الدور، القيمة (A)","","",""
+"rules","rules.aria-input-field-name.title","Custom field without a name","Champ personnalisé sans nom","حقل مخصَّص بدون اسم","","",""
+"rules","rules.aria-input-field-name.problem","A field built with ARIA (role=""combobox"", ""textbox"", ""searchbox""…) has no accessible name.","Un champ construit en ARIA (role=""combobox"", ""textbox"", ""searchbox""…) n'a pas de nom accessible.","حقل مبني باستعمال ARIA (⁅role=""combobox""⁆، ⁅""textbox""⁆، ⁅""searchbox""⁆…) ليس له اسم قابل للوصول.","","",""
+"rules","rules.aria-input-field-name.affected","Screen reader users.","Utilisateurs de lecteur d'écran.","مستعملو قارئات الشاشة.","","",""
+"rules","rules.aria-input-field-name.fix","Add aria-labelledby pointing to the visible label, or aria-label.","Ajouter aria-labelledby pointant vers l'étiquette visible, ou aria-label.","أضف ⁅aria-labelledby⁆ يشير إلى التسمية المرئية، أو ⁅aria-label⁆.","","",""
+"rules","rules.aria-input-field-name.wcag[0]","4.1.2 Name, Role, Value (A)","4.1.2 Nom, rôle et valeur (A)","4.1.2 الاسم، الدور، القيمة (A)","","",""
+"rules","rules.aria-toggle-field-name.title","Custom checkbox or switch without a name","Case ou interrupteur personnalisé sans nom","خانة اختيار أو مفتاح مخصَّص بدون اسم","","",""
+"rules","rules.aria-toggle-field-name.problem","A checkbox, radio button or switch built with ARIA has no name.","Un élément de type case à cocher, bouton radio ou interrupteur construit en ARIA n'a pas de nom.","خانة اختيار أو زر اختيار أو مفتاح تبديل مبني باستعمال ARIA ليس له اسم.","","",""
+"rules","rules.aria-toggle-field-name.affected","Screen reader users.","Utilisateurs de lecteur d'écran.","مستعملو قارئات الشاشة.","","",""
+"rules","rules.aria-toggle-field-name.fix","Add aria-labelledby or aria-label; better, use a native <input type=""checkbox""> with a <label>.","Ajouter aria-labelledby ou aria-label ; mieux, utiliser un <input type=""checkbox""> natif avec <label>.","أضف ⁅aria-labelledby⁆ أو ⁅aria-label⁆؛ والأفضل استعمال عنصر أصلي ⁅<input type=""checkbox"">⁆ مع ⁅<label>⁆.","","",""
+"rules","rules.aria-toggle-field-name.wcag[0]","4.1.2 Name, Role, Value (A)","4.1.2 Nom, rôle et valeur (A)","4.1.2 الاسم، الدور، القيمة (A)","","",""
+"rules","rules.label-content-name-mismatch.title","Accessible name differs from the visible text","Nom accessible différent du texte visible","الاسم القابل للوصول يختلف عن النص المرئي","","",""
+"rules","rules.label-content-name-mismatch.problem","The name read by assistive technologies does not contain the text shown on screen.","Le nom lu par les technologies d'assistance ne contient pas le texte affiché à l'écran.","الاسم الذي تقرؤه التكنولوجيات المساعِدة لا يتضمّن النص المعروض على الشاشة.","","",""
+"rules","rules.label-content-name-mismatch.affected","Voice control users: they say the visible text, and nothing happens.","Utilisateurs de commande vocale : ils prononcent le texte visible, et rien ne se passe.","مستعملو التحكم الصوتي: ينطقون النص المرئي فلا يحدث شيء.","","",""
+"rules","rules.label-content-name-mismatch.fix","Start the aria-label with the visible text, or remove the aria-label.","Faire commencer le aria-label par le texte visible, ou supprimer le aria-label.","ابدأ قيمة ⁅aria-label⁆ بالنص المرئي، أو احذف ⁅aria-label⁆.","","",""
+"rules","rules.label-content-name-mismatch.wcag[0]","2.5.3 Label in Name (A)","2.5.3 Étiquette dans le nom (A)","2.5.3 التسمية ضمن الاسم (A)","","",""
+"rules","rules.autocomplete-valid.title","Invalid autocomplete attribute","Attribut autocomplete invalide","سمة إكمال تلقائي غير صالحة","","",""
+"rules","rules.autocomplete-valid.problem","The value of the autocomplete attribute is not recognised: the browser cannot offer to fill in the field.","La valeur de l'attribut autocomplete n'est pas reconnue : le navigateur ne peut pas proposer le remplissage automatique.","قيمة السمة ⁅autocomplete⁆ غير معروفة: لا يستطيع المتصفح أن يقترح ملء الحقل.","","",""
+"rules","rules.autocomplete-valid.affected","People with motor or cognitive impairments, for whom every input is costly.","Personnes avec troubles moteurs ou cognitifs, pour qui chaque saisie est coûteuse.","الأشخاص ذوو الإعاقة الحركية أو المعرفية، الذين يكلّفهم كل إدخال جهدًا.","","",""
+"rules","rules.autocomplete-valid.fix","Use a standard value: email, given-name, family-name, bday, street-address…","Utiliser une valeur normalisée : email, given-name, family-name, bday, street-address…","استعمل قيمة معيارية: ⁅email⁆، ⁅given-name⁆، ⁅family-name⁆، ⁅bday⁆، ⁅street-address⁆…","","",""
+"rules","rules.autocomplete-valid.wcag[0]","1.3.5 Identify Input Purpose (AA)","1.3.5 Identifier la finalité de la saisie (AA)","1.3.5 تحديد غرض الإدخال (AA)","","",""
+"rules","rules.color-contrast.title","Insufficient text contrast","Contraste du texte insuffisant","تباين غير كافٍ للنص","","",""
+"rules","rules.color-contrast.problem","The text is not contrasted enough with its background: less than 4.5:1 (or 3:1 for large text).","Le texte n'est pas assez contrasté avec son fond : moins de 4,5:1 (ou 3:1 pour un grand texte).","النص غير متباين بما يكفي مع خلفيته: أقل من 4.5:1 (أو 3:1 للنص الكبير).","","",""
+"rules","rules.color-contrast.affected","People with low vision, older people, or any user in bright sunlight.","Personnes malvoyantes, âgées, ou tout utilisateur en plein soleil.","الأشخاص ضعاف البصر، والمسنّون، أو أي مستعمل تحت ضوء الشمس القوي.","","",""
+"rules","rules.color-contrast.fix","Darken the text or lighten the background to reach at least 4.5:1. Check with a contrast measurement tool.","Foncer le texte ou éclaircir le fond pour atteindre au moins 4,5:1. Vérifier avec un outil de mesure de contraste.","اجعل النص أغمق أو الخلفية أفتح لبلوغ 4.5:1 على الأقل. تحقّق بأداة لقياس التباين.","","",""
+"rules","rules.color-contrast.wcag[0]","1.4.3 Contrast (Minimum) (AA)","1.4.3 Contraste (minimum) (AA)","1.4.3 التباين (الحد الأدنى) (AA)","","",""
+"rules","rules.color-contrast-enhanced.title","Insufficient enhanced contrast (level AAA)","Contraste renforcé insuffisant (niveau AAA)","تباين مُحسَّن غير كافٍ (المستوى AAA)","","",""
+"rules","rules.color-contrast-enhanced.problem","The text is contrasted at less than 7:1 (4.5:1 for large text). Enough for AA, not for AAA.","Le texte est contrasté à moins de 7:1 (4,5:1 pour un grand texte). Suffisant pour AA, pas pour AAA.","تباين النص أقل من 7:1 (4.5:1 للنص الكبير). وهذا كافٍ للمستوى AA وليس للمستوى AAA.","","",""
+"rules","rules.color-contrast-enhanced.affected","People with low vision.","Personnes malvoyantes.","الأشخاص ضعاف البصر.","","",""
+"rules","rules.color-contrast-enhanced.fix","Darken the text to reach 7:1. Only applies to zones targeting level AAA.","Foncer le texte pour atteindre 7:1. Ne s'applique qu'aux zones visant le niveau AAA.","اجعل النص أغمق لبلوغ 7:1. لا ينطبق إلا على المناطق التي تستهدف المستوى AAA.","","",""
+"rules","rules.color-contrast-enhanced.wcag[0]","1.4.6 Contrast (Enhanced) (AAA)","1.4.6 Contraste (amélioré) (AAA)","1.4.6 التباين (المُحسَّن) (AAA)","","",""
+"rules","rules.color-contrast-enhanced.rgaa[0]","outside RGAA (level AAA)","hors RGAA (niveau AAA)","خارج RGAA (المستوى AAA)","","",""
+"rules","rules.document-title.title","Page without a title","Page sans titre","صفحة بدون عنوان","","",""
+"rules","rules.document-title.problem","The page has no <title>: the tab and the spoken announcement do not say where you are.","La page n'a pas de <title> : l'onglet et l'annonce vocale ne disent pas où l'on est.","الصفحة لا تحتوي على عنصر ⁅<title>⁆: لا يُبيّن التبويب ولا الإعلان الصوتي أين أنت.","","",""
+"rules","rules.document-title.affected","Screen reader users, and anyone with several tabs open.","Utilisateurs de lecteur d'écran, et toute personne avec plusieurs onglets ouverts.","مستعملو قارئات الشاشة، وكل من يفتح عدة تبويبات.","","",""
+"rules","rules.document-title.fix","Give each page a unique title: “Step 2 of 3 — Birth certificate request — Citizen portal”.","Donner à chaque page un titre unique : « Étape 2 sur 3 — Demande d'acte de naissance — Portail citoyen ».","أعطِ كل صفحة عنوانًا فريدًا: «الخطوة 2 من 3 — طلب عقد الازدياد — بوابة المواطن».","","",""
+"rules","rules.document-title.wcag[0]","2.4.2 Page Titled (A)","2.4.2 Titre de page (A)","2.4.2 عنوان الصفحة (A)","","",""
+"rules","rules.html-has-lang.title","Page language not declared","Langue de la page non déclarée","لغة الصفحة غير مُعلَنة","","",""
+"rules","rules.html-has-lang.problem","The <html> element has no lang attribute: speech synthesis may read the text with the wrong accent.","La balise <html> n'a pas d'attribut lang : la synthèse vocale risque de lire le français avec un accent anglais.","العنصر ⁅<html>⁆ لا يحمل السمة ⁅lang⁆: قد يقرأ التركيب الصوتي النص بنطق خاطئ.","","",""
+"rules","rules.html-has-lang.affected","Screen reader users.","Utilisateurs de lecteur d'écran.","مستعملو قارئات الشاشة.","","",""
+"rules","rules.html-has-lang.fix","Add <html lang=""en""> (or the page's language).","Ajouter <html lang=""fr"">.","أضف ⁅<html lang=""ar"">⁆ (أو لغة الصفحة).","","",""
+"rules","rules.html-has-lang.wcag[0]","3.1.1 Language of Page (A)","3.1.1 Langue de la page (A)","3.1.1 لغة الصفحة (A)","","",""
+"rules","rules.html-lang-valid.title","Invalid page language","Langue de la page invalide","لغة الصفحة غير صالحة","","",""
+"rules","rules.html-lang-valid.problem","The lang attribute of <html> contains an unrecognised language code.","L'attribut lang de <html> contient un code de langue non reconnu.","السمة ⁅lang⁆ للعنصر ⁅<html>⁆ تحتوي على رمز لغة غير معروف.","","",""
+"rules","rules.html-lang-valid.affected","Screen reader users.","Utilisateurs de lecteur d'écran.","مستعملو قارئات الشاشة.","","",""
+"rules","rules.html-lang-valid.fix","Use a valid code: lang=""en"", lang=""en-GB"", lang=""fr"".","Utiliser un code valide : lang=""fr"", lang=""fr-FR"".","استعمل رمزًا صالحًا: ⁅lang=""ar""⁆، ⁅lang=""ar-MA""⁆، ⁅lang=""fr""⁆.","","",""
+"rules","rules.html-lang-valid.wcag[0]","3.1.1 Language of Page (A)","3.1.1 Langue de la page (A)","3.1.1 لغة الصفحة (A)","","",""
+"rules","rules.valid-lang.title","Change of language incorrectly declared","Changement de langue mal déclaré","تغيير اللغة مُعلَن بشكل غير صحيح","","",""
+"rules","rules.valid-lang.problem","A passage declares a language with an unrecognised code.","Un passage déclare une langue avec un code non reconnu.","مقطع يُعلن لغة برمز غير معروف.","","",""
+"rules","rules.valid-lang.affected","Screen reader users.","Utilisateurs de lecteur d'écran.","مستعملو قارئات الشاشة.","","",""
+"rules","rules.valid-lang.fix","Fix the code (e.g. lang=""fr"" for a passage in French).","Corriger le code (ex. lang=""en"" pour un passage en anglais).","صحّح الرمز (مثلًا ⁅lang=""fr""⁆ لمقطع بالفرنسية).","","",""
+"rules","rules.valid-lang.wcag[0]","3.1.2 Language of Parts (AA)","3.1.2 Langue d'un passage (AA)","3.1.2 لغة الأجزاء (AA)","","",""
+"rules","rules.bypass.title","No way to skip repeated blocks","Aucun moyen de passer les blocs répétés","لا توجد وسيلة لتجاوز الكتل المتكررة","","",""
+"rules","rules.bypass.problem","The page offers no skip link, headings or landmarks to go straight to the content.","La page n'offre ni lien d'évitement, ni titres, ni zones (landmarks) pour aller directement au contenu.","الصفحة لا توفّر رابط تخطٍّ ولا عناوين ولا معالم للانتقال مباشرة إلى المحتوى.","","",""
+"rules","rules.bypass.affected","Keyboard and screen reader users: they must go through the whole menu on every page.","Utilisateurs du clavier et de lecteur d'écran : ils doivent traverser tout le menu à chaque page.","مستعملو لوحة المفاتيح وقارئات الشاشة: يضطرون إلى المرور بالقائمة كاملة في كل صفحة.","","",""
+"rules","rules.bypass.fix","Add a “Skip to main content” link at the very top of the page, and a <main> element.","Ajouter un lien « Aller au contenu principal » en tout début de page, et une balise <main>.","أضف رابط «الانتقال إلى المحتوى الرئيسي» في أعلى الصفحة، وعنصر ⁅<main>⁆.","","",""
+"rules","rules.bypass.wcag[0]","2.4.1 Bypass Blocks (A)","2.4.1 Contourner des blocs (A)","2.4.1 تجاوز الكتل (A)","","",""
+"rules","rules.frame-title.title","Frame (iframe) without a title","Cadre (iframe) sans titre","إطار (⁅iframe⁆) بدون عنوان","","",""
+"rules","rules.frame-title.problem","An iframe has no title attribute: its content is not announced.","Une iframe n'a pas d'attribut title : son contenu n'est pas annoncé.","إطار ⁅iframe⁆ لا يحمل السمة ⁅title⁆: لا يُعلَن عن محتواه.","","",""
+"rules","rules.frame-title.affected","Screen reader users.","Utilisateurs de lecteur d'écran.","مستعملو قارئات الشاشة.","","",""
+"rules","rules.frame-title.fix","Add title=""…"" describing the content (e.g. “Map of town halls”).","Ajouter title=""…"" décrivant le contenu (ex. « Carte des mairies »).","أضف ⁅title=""…""⁆ يصف المحتوى (مثلًا «خريطة مقرات الجماعات»).","","",""
+"rules","rules.frame-title.wcag[0]","4.1.2 Name, Role, Value (A)","4.1.2 Nom, rôle et valeur (A)","4.1.2 الاسم، الدور، القيمة (A)","","",""
+"rules","rules.list.title","Badly structured list","Liste mal structurée","قائمة سيئة البنية","","",""
+"rules","rules.list.problem","A <ul> or <ol> list contains something other than <li> elements.","Une liste <ul> ou <ol> contient autre chose que des éléments <li>.","قائمة ⁅<ul>⁆ أو ⁅<ol>⁆ تحتوي على عناصر غير ⁅<li>⁆.","","",""
+"rules","rules.list.affected","Screen reader users: the announced number of items is wrong.","Utilisateurs de lecteur d'écran : le nombre d'éléments annoncé est faux.","مستعملو قارئات الشاشة: عدد العناصر المُعلَن خاطئ.","","",""
+"rules","rules.list.fix","Put each list item inside an <li>.","Placer chaque élément de la liste dans un <li>.","ضع كل عنصر من القائمة داخل ⁅<li>⁆.","","",""
+"rules","rules.list.wcag[0]","1.3.1 Info and Relationships (A)","1.3.1 Information et relations (A)","1.3.1 المعلومات والعلاقات (A)","","",""
+"rules","rules.listitem.title","Orphan list item","Élément de liste orphelin","عنصر قائمة يتيم","","",""
+"rules","rules.listitem.problem","An <li> is not inside a <ul> or <ol> list.","Un <li> n'est pas contenu dans une liste <ul> ou <ol>.","عنصر ⁅<li>⁆ ليس داخل قائمة ⁅<ul>⁆ أو ⁅<ol>⁆.","","",""
+"rules","rules.listitem.affected","Screen reader users.","Utilisateurs de lecteur d'écran.","مستعملو قارئات الشاشة.","","",""
+"rules","rules.listitem.fix","Put the <li> inside a <ul> or an <ol>.","Placer le <li> dans un <ul> ou un <ol>.","ضع ⁅<li>⁆ داخل ⁅<ul>⁆ أو ⁅<ol>⁆.","","",""
+"rules","rules.listitem.wcag[0]","1.3.1 Info and Relationships (A)","1.3.1 Information et relations (A)","1.3.1 المعلومات والعلاقات (A)","","",""
+"rules","rules.definition-list.title","Badly structured definition list","Liste de définitions mal structurée","قائمة تعريفات سيئة البنية","","",""
+"rules","rules.definition-list.problem","A <dl> list contains something other than <dt>/<dd> pairs.","Une liste <dl> contient autre chose que des paires <dt>/<dd>.","قائمة ⁅<dl>⁆ تحتوي على شيء آخر غير أزواج ⁅<dt>⁆/⁅<dd>⁆.","","",""
+"rules","rules.definition-list.affected","Screen reader users.","Utilisateurs de lecteur d'écran.","مستعملو قارئات الشاشة.","","",""
+"rules","rules.definition-list.fix","Only put <dt> and <dd> elements in a <dl> (optionally grouped in <div> elements).","Ne mettre dans <dl> que des <dt>, des <dd> (éventuellement groupés dans des <div>).","لا تضع في ⁅<dl>⁆ إلا عناصر ⁅<dt>⁆ و⁅<dd>⁆ (مع إمكانية تجميعها في عناصر ⁅<div>⁆).","","",""
+"rules","rules.definition-list.wcag[0]","1.3.1 Info and Relationships (A)","1.3.1 Information et relations (A)","1.3.1 المعلومات والعلاقات (A)","","",""
+"rules","rules.dlitem.title","Term or definition outside a list","Terme ou définition hors liste","مصطلح أو تعريف خارج القائمة","","",""
+"rules","rules.dlitem.problem","A <dt> or <dd> is not inside a <dl> list.","Un <dt> ou <dd> n'est pas contenu dans une liste <dl>.","عنصر ⁅<dt>⁆ أو ⁅<dd>⁆ ليس داخل قائمة ⁅<dl>⁆.","","",""
+"rules","rules.dlitem.affected","Screen reader users.","Utilisateurs de lecteur d'écran.","مستعملو قارئات الشاشة.","","",""
+"rules","rules.dlitem.fix","Put the <dt>/<dd> elements inside a <dl>.","Placer les <dt>/<dd> dans un <dl>.","ضع عناصر ⁅<dt>⁆/⁅<dd>⁆ داخل ⁅<dl>⁆.","","",""
+"rules","rules.dlitem.wcag[0]","1.3.1 Info and Relationships (A)","1.3.1 Information et relations (A)","1.3.1 المعلومات والعلاقات (A)","","",""
+"rules","rules.td-headers-attr.title","Table cell linked to a non-existent header","Cellule de tableau reliée à un en-tête inexistant","خلية جدول مرتبطة بعنوان غير موجود","","",""
+"rules","rules.td-headers-attr.problem","The headers attribute of a cell points to a header that does not exist in the table.","L'attribut headers d'une cellule pointe vers un en-tête qui n'existe pas dans le tableau.","السمة ⁅headers⁆ لخلية تشير إلى عنوان غير موجود في الجدول.","","",""
+"rules","rules.td-headers-attr.affected","Screen reader users: the cell is read without its header.","Utilisateurs de lecteur d'écran : la cellule est lue sans son en-tête.","مستعملو قارئات الشاشة: تُقرأ الخلية بدون عنوانها.","","",""
+"rules","rules.td-headers-attr.fix","Fix the identifiers in headers, or use <th scope=""col|row"">.","Corriger les identifiants dans headers, ou utiliser des <th scope=""col|row"">.","صحّح المعرّفات في ⁅headers⁆، أو استعمل ⁅<th scope=""col|row"">⁆.","","",""
+"rules","rules.td-headers-attr.wcag[0]","1.3.1 Info and Relationships (A)","1.3.1 Information et relations (A)","1.3.1 المعلومات والعلاقات (A)","","",""
+"rules","rules.th-has-data-cells.title","Table header without data","En-tête de tableau sans données","عنوان جدول بدون بيانات","","",""
+"rules","rules.th-has-data-cells.problem","A table header does not correspond to any data cell.","Un en-tête de tableau ne correspond à aucune cellule de données.","عنوان في الجدول لا يقابله أي خلية بيانات.","","",""
+"rules","rules.th-has-data-cells.affected","Screen reader users.","Utilisateurs de lecteur d'écran.","مستعملو قارئات الشاشة.","","",""
+"rules","rules.th-has-data-cells.fix","Remove the unnecessary header or revise the table structure.","Supprimer l'en-tête inutile ou revoir la structure du tableau.","احذف العنوان غير الضروري أو راجع بنية الجدول.","","",""
+"rules","rules.th-has-data-cells.wcag[0]","1.3.1 Info and Relationships (A)","1.3.1 Information et relations (A)","1.3.1 المعلومات والعلاقات (A)","","",""
+"rules","rules.aria-required-attr.title","Required ARIA attribute missing","Attribut ARIA obligatoire manquant","سمة ARIA إلزامية مفقودة","","",""
+"rules","rules.aria-required-attr.problem","An element has an ARIA role that requires an attribute which is missing (e.g. role=""checkbox"" without aria-checked).","Un élément a un rôle ARIA qui exige un attribut absent (ex. role=""checkbox"" sans aria-checked).","عنصر له دور ARIA يتطلّب سمة مفقودة (مثلًا ⁅role=""checkbox""⁆ بدون ⁅aria-checked⁆).","","",""
+"rules","rules.aria-required-attr.affected","Screen reader users: the state of the component is not announced.","Utilisateurs de lecteur d'écran : l'état du composant n'est pas annoncé.","مستعملو قارئات الشاشة: لا يُعلَن عن حالة المكوِّن.","","",""
+"rules","rules.aria-required-attr.fix","Add the required attribute, or use the equivalent native HTML element.","Ajouter l'attribut requis, ou utiliser l'élément HTML natif équivalent.","أضف السمة المطلوبة، أو استعمل عنصر HTML الأصلي المكافئ.","","",""
+"rules","rules.aria-required-attr.wcag[0]","4.1.2 Name, Role, Value (A)","4.1.2 Nom, rôle et valeur (A)","4.1.2 الاسم، الدور، القيمة (A)","","",""
+"rules","rules.aria-valid-attr.title","Non-existent ARIA attribute","Attribut ARIA inexistant","سمة ARIA غير موجودة","","",""
+"rules","rules.aria-valid-attr.problem","An aria-* attribute is misspelt or does not exist.","Un attribut aria-* est mal orthographié ou n'existe pas.","سمة ⁅aria-*⁆ مكتوبة بشكل خاطئ أو غير موجودة.","","",""
+"rules","rules.aria-valid-attr.affected","Screen reader users: the intended information is not conveyed.","Utilisateurs de lecteur d'écran : l'information voulue n'est pas transmise.","مستعملو قارئات الشاشة: لا تصل المعلومة المقصودة.","","",""
+"rules","rules.aria-valid-attr.fix","Fix the attribute name (e.g. aria-labelledby, not aria-labeledby).","Corriger le nom de l'attribut (ex. aria-labelledby, et non aria-labeledby).","صحّح اسم السمة (مثلًا ⁅aria-labelledby⁆ وليس ⁅aria-labeledby⁆).","","",""
+"rules","rules.aria-valid-attr.wcag[0]","4.1.2 Name, Role, Value (A)","4.1.2 Nom, rôle et valeur (A)","4.1.2 الاسم، الدور، القيمة (A)","","",""
+"rules","rules.aria-valid-attr-value.title","Invalid ARIA attribute value","Valeur d'attribut ARIA invalide","قيمة سمة ARIA غير صالحة","","",""
+"rules","rules.aria-valid-attr-value.problem","An aria-* attribute has a value that is not allowed (e.g. aria-describedby pointing to a non-existent id).","Un attribut aria-* a une valeur non autorisée (ex. aria-describedby vers un id inexistant).","سمة ⁅aria-*⁆ لها قيمة غير مسموح بها (مثلًا ⁅aria-describedby⁆ يشير إلى معرّف غير موجود).","","",""
+"rules","rules.aria-valid-attr-value.affected","Screen reader users.","Utilisateurs de lecteur d'écran.","مستعملو قارئات الشاشة.","","",""
+"rules","rules.aria-valid-attr-value.fix","Fix the value; check that the referenced ids exist in the page.","Corriger la valeur ; vérifier que les id référencés existent dans la page.","صحّح القيمة؛ وتحقّق من وجود المعرّفات المشار إليها في الصفحة.","","",""
+"rules","rules.aria-valid-attr-value.wcag[0]","4.1.2 Name, Role, Value (A)","4.1.2 Nom, rôle et valeur (A)","4.1.2 الاسم، الدور، القيمة (A)","","",""
+"rules","rules.aria-allowed-attr.title","ARIA attribute not allowed on this role","Attribut ARIA non autorisé sur ce rôle","سمة ARIA غير مسموح بها لهذا الدور","","",""
+"rules","rules.aria-allowed-attr.problem","An aria-* attribute is used on an element whose role does not allow it.","Un attribut aria-* est utilisé sur un élément dont le rôle ne le permet pas.","سمة ⁅aria-*⁆ مستعملة على عنصر لا يسمح دوره بها.","","",""
+"rules","rules.aria-allowed-attr.affected","Screen reader users: unpredictable behaviour depending on the software.","Utilisateurs de lecteur d'écran : comportement imprévisible selon le logiciel.","مستعملو قارئات الشاشة: سلوك غير متوقَّع يختلف حسب البرنامج.","","",""
+"rules","rules.aria-allowed-attr.fix","Remove the attribute, or give the element a role that accepts it.","Retirer l'attribut, ou donner à l'élément un rôle qui l'accepte.","احذف السمة، أو أعطِ العنصر دورًا يقبلها.","","",""
+"rules","rules.aria-allowed-attr.wcag[0]","4.1.2 Name, Role, Value (A)","4.1.2 Nom, rôle et valeur (A)","4.1.2 الاسم، الدور، القيمة (A)","","",""
+"rules","rules.aria-prohibited-attr.title","ARIA attribute prohibited on this element","Attribut ARIA interdit sur cet élément","سمة ARIA ممنوعة على هذا العنصر","","",""
+"rules","rules.aria-prohibited-attr.problem","An aria-label or aria-labelledby is set on an element without a role (e.g. a plain <div>): most screen readers ignore it.","Un aria-label ou aria-labelledby est posé sur un élément sans rôle (ex. un <div> simple) : la plupart des lecteurs d'écran l'ignorent.","سمة ⁅aria-label⁆ أو ⁅aria-labelledby⁆ موضوعة على عنصر بدون دور (مثلًا ⁅<div>⁆ عادي): تتجاهلها أغلب قارئات الشاشة.","","",""
+"rules","rules.aria-prohibited-attr.affected","Screen reader users: the intended name is not announced.","Utilisateurs de lecteur d'écran : le nom voulu n'est pas annoncé.","مستعملو قارئات الشاشة: لا يُعلَن عن الاسم المقصود.","","",""
+"rules","rules.aria-prohibited-attr.fix","Give the element a role (e.g. role=""region"" or role=""alert""), or put the text in a visible heading.","Donner un rôle à l'élément (ex. role=""region"" ou role=""alert""), ou placer le texte dans un titre visible.","أعطِ العنصر دورًا (مثلًا ⁅role=""region""⁆ أو ⁅role=""alert""⁆)، أو ضع النص في عنوان مرئي.","","",""
+"rules","rules.aria-prohibited-attr.wcag[0]","4.1.2 Name, Role, Value (A)","4.1.2 Nom, rôle et valeur (A)","4.1.2 الاسم، الدور، القيمة (A)","","",""
+"rules","rules.aria-hidden-focus.title","Hidden element reachable with the keyboard","Élément masqué mais atteignable au clavier","عنصر مخفي يمكن الوصول إليه بلوحة المفاتيح","","",""
+"rules","rules.aria-hidden-focus.problem","An element is hidden from assistive technologies (aria-hidden=""true"") but contains a focusable element.","Un élément est caché aux technologies d'assistance (aria-hidden=""true"") mais contient un élément focalisable.","عنصر مخفي عن التكنولوجيات المساعِدة (⁅aria-hidden=""true""⁆) لكنه يحتوي على عنصر قابل للتركيز.","","",""
+"rules","rules.aria-hidden-focus.affected","Screen reader users: the focus lands on an “invisible” element and nothing is announced.","Utilisateurs de lecteur d'écran : le focus arrive sur un élément « invisible », rien n'est annoncé.","مستعملو قارئات الشاشة: يقع التركيز على عنصر «غير مرئي» ولا يُعلَن عن أي شيء.","","",""
+"rules","rules.aria-hidden-focus.fix","Remove aria-hidden, or make the inner elements non-focusable (tabindex=""-1"", inert).","Retirer aria-hidden, ou rendre les éléments internes non focalisables (tabindex=""-1"", inert).","احذف ⁅aria-hidden⁆، أو اجعل العناصر الداخلية غير قابلة للتركيز (⁅tabindex=""-1""⁆، ⁅inert⁆).","","",""
+"rules","rules.aria-hidden-focus.wcag[0]","4.1.2 Name, Role, Value (A)","4.1.2 Nom, rôle et valeur (A)","4.1.2 الاسم، الدور، القيمة (A)","","",""
+"rules","rules.aria-hidden-focus.wcag[1]","1.3.1 Info and Relationships (A)","1.3.1 Information et relations (A)","1.3.1 المعلومات والعلاقات (A)","","",""
+"rules","rules.aria-required-children.title","Incomplete ARIA component","Composant ARIA incomplet","مكوِّن ARIA غير مكتمل","","",""
+"rules","rules.aria-required-children.problem","An ARIA role requires specific child elements (e.g. role=""tablist"" must contain role=""tab"") that are missing.","Un rôle ARIA exige des éléments enfants précis (ex. role=""tablist"" doit contenir des role=""tab"") qui sont absents.","دور ARIA يتطلّب عناصر فرعية محدّدة (مثلًا ⁅role=""tablist""⁆ يجب أن يحتوي على ⁅role=""tab""⁆) وهي مفقودة.","","",""
+"rules","rules.aria-required-children.affected","Screen reader users.","Utilisateurs de lecteur d'écran.","مستعملو قارئات الشاشة.","","",""
+"rules","rules.aria-required-children.fix","Add the required children with the right role.","Ajouter les enfants requis avec le bon rôle.","أضف العناصر الفرعية المطلوبة بالدور الصحيح.","","",""
+"rules","rules.aria-required-children.wcag[0]","1.3.1 Info and Relationships (A)","1.3.1 Information et relations (A)","1.3.1 المعلومات والعلاقات (A)","","",""
+"rules","rules.aria-required-parent.title","ARIA element outside its container","Élément ARIA hors de son conteneur","عنصر ARIA خارج حاويته","","",""
+"rules","rules.aria-required-parent.problem","An ARIA role must be inside a specific container (e.g. role=""tab"" inside role=""tablist"").","Un rôle ARIA doit être dans un conteneur précis (ex. role=""tab"" dans role=""tablist"").","دور ARIA يجب أن يكون داخل حاوية محدّدة (مثلًا ⁅role=""tab""⁆ داخل ⁅role=""tablist""⁆).","","",""
+"rules","rules.aria-required-parent.affected","Screen reader users.","Utilisateurs de lecteur d'écran.","مستعملو قارئات الشاشة.","","",""
+"rules","rules.aria-required-parent.fix","Place the element inside the container with the expected role.","Placer l'élément dans le conteneur au rôle attendu.","ضع العنصر داخل الحاوية ذات الدور المنتظَر.","","",""
+"rules","rules.aria-required-parent.wcag[0]","1.3.1 Info and Relationships (A)","1.3.1 Information et relations (A)","1.3.1 المعلومات والعلاقات (A)","","",""
+"rules","rules.aria-roles.title","Non-existent ARIA role","Rôle ARIA inexistant","دور ARIA غير موجود","","",""
+"rules","rules.aria-roles.problem","The role attribute contains a value that does not exist.","L'attribut role contient une valeur qui n'existe pas.","السمة ⁅role⁆ تحتوي على قيمة غير موجودة.","","",""
+"rules","rules.aria-roles.affected","Screen reader users.","Utilisateurs de lecteur d'écran.","مستعملو قارئات الشاشة.","","",""
+"rules","rules.aria-roles.fix","Use a valid role or, better, the native HTML element.","Utiliser un rôle valide, ou mieux, l'élément HTML natif.","استعمل دورًا صالحًا، والأفضل استعمال عنصر HTML الأصلي.","","",""
+"rules","rules.aria-roles.wcag[0]","4.1.2 Name, Role, Value (A)","4.1.2 Nom, rôle et valeur (A)","4.1.2 الاسم، الدور، القيمة (A)","","",""
+"rules","rules.aria-tab-name.title","Tab without a name","Onglet sans nom","تبويب بدون اسم","","",""
+"rules","rules.aria-tab-name.problem","A tab (role=""tab"") has no text.","Un onglet (role=""tab"") n'a pas de texte.","تبويب (⁅role=""tab""⁆) لا يحتوي على نص.","","",""
+"rules","rules.aria-tab-name.affected","Screen reader users.","Utilisateurs de lecteur d'écran.","مستعملو قارئات الشاشة.","","",""
+"rules","rules.aria-tab-name.fix","Give each tab visible text.","Donner un texte visible à chaque onglet.","أعطِ كل تبويب نصًا مرئيًا.","","",""
+"rules","rules.aria-tab-name.wcag[0]","4.1.2 Name, Role, Value (A)","4.1.2 Nom, rôle et valeur (A)","4.1.2 الاسم، الدور، القيمة (A)","","",""
+"rules","rules.nested-interactive.title","Nested clickable elements","Éléments cliquables imbriqués","عناصر قابلة للنقر متداخلة","","",""
+"rules","rules.nested-interactive.problem","An interactive element contains another one (e.g. a button inside a link).","Un élément interactif en contient un autre (ex. un bouton dans un lien).","عنصر تفاعلي يحتوي على عنصر تفاعلي آخر (مثلًا زر داخل رابط).","","",""
+"rules","rules.nested-interactive.affected","Screen reader and keyboard users: the inner element is often unreachable.","Utilisateurs de lecteur d'écran et du clavier : l'élément intérieur est souvent inaccessible.","مستعملو قارئات الشاشة ولوحة المفاتيح: غالبًا ما يتعذّر الوصول إلى العنصر الداخلي.","","",""
+"rules","rules.nested-interactive.fix","Separate the two elements.","Séparer les deux éléments.","افصل بين العنصرين.","","",""
+"rules","rules.nested-interactive.wcag[0]","4.1.2 Name, Role, Value (A)","4.1.2 Nom, rôle et valeur (A)","4.1.2 الاسم، الدور، القيمة (A)","","",""
+"rules","rules.duplicate-id-aria.title","Duplicate identifier used by ARIA","Identifiant dupliqué utilisé par ARIA","معرّف مكرَّر تستعمله ARIA","","",""
+"rules","rules.duplicate-id-aria.problem","The same id appears several times and is used to link a label or a description.","Un même id est présent plusieurs fois et sert à relier une étiquette ou une description.","المعرّف نفسه (⁅id⁆) يظهر عدة مرات ويُستعمل لربط تسمية أو وصف.","","",""
+"rules","rules.duplicate-id-aria.affected","Screen reader users: the wrong label may be announced.","Utilisateurs de lecteur d'écran : la mauvaise étiquette peut être annoncée.","مستعملو قارئات الشاشة: قد يُعلَن عن تسمية خاطئة.","","",""
+"rules","rules.duplicate-id-aria.fix","Make every id unique within the page.","Rendre chaque id unique dans la page.","اجعل كل معرّف فريدًا داخل الصفحة.","","",""
+"rules","rules.duplicate-id-aria.wcag[0]","4.1.2 Name, Role, Value (A)","4.1.2 Nom, rôle et valeur (A)","4.1.2 الاسم، الدور، القيمة (A)","","",""
+"rules","rules.scrollable-region-focusable.title","Scrollable area unreachable with the keyboard","Zone défilante inaccessible au clavier","منطقة قابلة للتمرير لا يمكن الوصول إليها بلوحة المفاتيح","","",""
+"rules","rules.scrollable-region-focusable.problem","An area with a scroll bar cannot receive focus: it cannot be scrolled with the keyboard.","Une zone avec barre de défilement ne peut pas recevoir le focus : impossible de la faire défiler au clavier.","منطقة بها شريط تمرير لا يمكنها تلقي التركيز: لا يمكن تمريرها بلوحة المفاتيح.","","",""
+"rules","rules.scrollable-region-focusable.affected","Keyboard-only users.","Utilisateurs du clavier seul.","مستعملو لوحة المفاتيح فقط.","","",""
+"rules","rules.scrollable-region-focusable.fix","Add tabindex=""0"" and a name (aria-label) to the area, or place a focusable element inside it.","Ajouter tabindex=""0"" et un nom (aria-label) à la zone, ou y placer un élément focalisable.","أضف ⁅tabindex=""0""⁆ واسمًا (⁅aria-label⁆) إلى المنطقة، أو ضع داخلها عنصرًا قابلًا للتركيز.","","",""
+"rules","rules.scrollable-region-focusable.wcag[0]","2.1.1 Keyboard (A)","2.1.1 Clavier (A)","2.1.1 لوحة المفاتيح (A)","","",""
+"rules","rules.meta-viewport.title","Zoom blocked on mobile","Zoom bloqué sur mobile","التكبير محظور على الهاتف","","",""
+"rules","rules.meta-viewport.problem","The meta viewport tag prevents or limits zooming (user-scalable=no or a low maximum-scale).","La balise meta viewport interdit ou limite le zoom (user-scalable=no ou maximum-scale trop bas).","الوسم ⁅meta viewport⁆ يمنع التكبير أو يحدّ منه (⁅user-scalable=no⁆ أو قيمة منخفضة لـ⁅maximum-scale⁆).","","",""
+"rules","rules.meta-viewport.affected","People with low vision on mobile.","Personnes malvoyantes sur mobile.","الأشخاص ضعاف البصر على الهاتف.","","",""
+"rules","rules.meta-viewport.fix","Remove user-scalable=no and maximum-scale.","Retirer user-scalable=no et maximum-scale.","احذف ⁅user-scalable=no⁆ و⁅maximum-scale⁆.","","",""
+"rules","rules.meta-viewport.wcag[0]","1.4.4 Resize Text (AA)","1.4.4 Redimensionnement du texte (AA)","1.4.4 تغيير حجم النص (AA)","","",""
+"rules","rules.target-size.title","Clickable target too small","Cible cliquable trop petite","هدف قابل للنقر صغير جدًا","","",""
+"rules","rules.target-size.problem","A clickable element is smaller than 24 × 24 px and too close to another one.","Un élément cliquable fait moins de 24 × 24 px et est trop proche d'un autre.","عنصر قابل للنقر أصغر من 24 × 24 px وقريب جدًا من عنصر آخر.","","",""
+"rules","rules.target-size.affected","People with tremors or motor impairments, touch screen users.","Personnes avec tremblements ou troubles moteurs, utilisateurs sur écran tactile.","الأشخاص المصابون بالرعاش أو بإعاقة حركية، ومستعملو الشاشات اللمسية.","","",""
+"rules","rules.target-size.fix","Enlarge the clickable area (padding) or space the targets apart.","Agrandir la zone cliquable (padding) ou espacer les cibles.","وسّع المنطقة القابلة للنقر (الحشوة) أو باعد بين الأهداف.","","",""
+"rules","rules.target-size.wcag[0]","2.5.8 Target Size (Minimum) (AA, WCAG 2.2)","2.5.8 Taille de la cible (minimum) (AA, WCAG 2.2)","2.5.8 حجم الهدف (الحد الأدنى) (AA، WCAG 2.2)","","",""
+"rules","rules.target-size.rgaa[0]","outside RGAA 4.1 (WCAG 2.2 criterion)","hors RGAA 4.1 (critère WCAG 2.2)","خارج RGAA 4.1 (معيار من WCAG 2.2)","","",""
+"rules","rules.meta-refresh.title","Automatic page refresh","Rechargement automatique de la page","تحديث تلقائي للصفحة","","",""
+"rules","rules.meta-refresh.problem","The page reloads or redirects automatically after a delay.","La page se recharge ou redirige automatiquement après un délai.","الصفحة تُعيد التحميل أو تُعيد التوجيه تلقائيًا بعد مدة.","","",""
+"rules","rules.meta-refresh.affected","Slow readers, screen reader users.","Personnes qui lisent lentement, utilisateurs de lecteur d'écran.","القرّاء البطيئون، ومستعملو قارئات الشاشة.","","",""
+"rules","rules.meta-refresh.fix","Remove the automatic refresh, or let the user trigger it.","Supprimer le rafraîchissement automatique, ou laisser l'utilisateur le déclencher.","احذف التحديث التلقائي، أو اترك للمستعمل أمر تشغيله.","","",""
+"rules","rules.meta-refresh.wcag[0]","2.2.1 Timing Adjustable (A)","2.2.1 Réglage du délai (A)","2.2.1 التوقيت القابل للتعديل (A)","","",""
+"deck","meta.title","Pilot — automated accessibility tests on user journeys","Pilote — tests d’accessibilité automatisés sur des parcours utilisateurs","مشروع تجريبي — اختبارات آلية لإمكانية الوصول على مسارات المستخدمين","","",""
+"deck","meta.footer","Accessibility pilot — fictitious citizen portal, simulated back end","Pilote accessibilité — portail citoyen fictif, back-end simulé","مشروع تجريبي لإمكانية الوصول — بوابة مواطن وهمية، واجهة خلفية مُحاكاة","","",""
+"deck","meta.filePrefix","accessibility-pilot-wcag","pilote-accessibilite-wcag","accessibility-pilot-wcag","","",""
+"deck","sections.intro","Introduction","Introduction","مقدمة","","",""
+"deck","sections.recap","Accessibility recap","Rappel accessibilité","تذكير بإمكانية الوصول","","",""
+"deck","sections.pilot","Pilot v0.1","Le pilote v0.1","المشروع التجريبي، الإصدار 0.1","","",""
+"deck","sections.proposal","Proposal v0.2","Proposition v0.2","مقترح الإصدار 0.2","","",""
+"deck","sections.next","Next steps","Suite","الخطوات المقبلة","","",""
+"deck","sections.languages","Languages","Langues","اللغات","","",""
+"deck","sections.evaluation","Manual evaluation","Évaluation manuelle","التقييم اليدوي","","",""
+"deck","labels.critHead[0]","WCAG criterion","Critère WCAG","معيار WCAG","","",""
+"deck","labels.critHead[1]","What it means, in practice","Ce que ça veut dire, concrètement","ما يعنيه عمليًا","","",""
+"deck","labels.critHead[2]","Checked by axe?","axe le vérifie ?","هل يفحصه axe؟","","",""
+"deck","labels.critHead[3]","In pilot v0.1","Dans le pilote v0.1","في الإصدار 0.1","","",""
+"deck","labels.axeValue.yes","yes","oui","نعم","","",""
+"deck","labels.axeValue.partial","partial","partiel","جزئيًا","","",""
+"deck","labels.axeValue.no","no","non","لا","","",""
+"deck","labels.pilot.axe","Designed · checked by axe","Conçu · vérifié par axe","مُصمَّم · يفحصه axe","","",""
+"deck","labels.pilot.pw","Designed · checked by a Playwright test","Conçu · vérifié par test Playwright","مُصمَّم · يفحصه اختبار Playwright","","",""
+"deck","labels.pilot.designed","Designed · not checked automatically","Conçu · non vérifié automatiquement","مُصمَّم · لا يُفحص آليًا","","",""
+"deck","labels.pilot.nc","Not covered","Non couvert","غير مشمول","","",""
+"deck","labels.ko.det"," · planted, detected"," · défaut provoqué, détecté"," · عيب مزروع ومُكتشَف","","",""
+"deck","labels.ko.nondet"," · planted, NOT detected"," · défaut provoqué, NON détecté"," · عيب مزروع وغير مُكتشَف","","",""
+"deck","labels.critFooterLead","Out of these 10 criteria: ","Sur ces 10 critères : ","من بين هذه المعايير العشرة: ","","",""
+"deck","labels.critFooter","axe touches {axe} · the pilot implements {designed} · verifies {verified} automatically · defects planted: {ko}{hasKo, select, yes { ({koDet} detected)} other {}}","axe en touche {axe} · le pilote en implémente {designed} · en vérifie automatiquement {verified} · défauts provoqués : {ko}{hasKo, select, yes { ({koDet, plural, one {# détecté} other {# détectés}})} other {}}","يلمس axe {axe} · يُنفِّذ المشروع {designed} · يتحقق آليًا من {verified} · العيوب المزروعة: {ko}{hasKo, select, yes { (اكتُشف منها {koDet})} other {}}","","",""
+"deck","crit.A[0].name","Non-text Content","Contenu non textuel","المحتوى غير النصي","","",""
+"deck","crit.A[0].ex","Every meaningful image has a text alternative","Toute image utile a une alternative textuelle","لكل صورة ذات معنى بديل نصي","","",""
+"deck","crit.A[1].name","Info and Relationships","Information et relations","المعلومات والعلاقات","","",""
+"deck","crit.A[1].ex","Headings, lists, tables, field groups marked up","Titres, listes, tableaux, groupes de champs balisés","العناوين والقوائم والجداول ومجموعات الحقول مُرمَّزة","","",""
+"deck","crit.A[2].name","Keyboard","Clavier","لوحة المفاتيح","","",""
+"deck","crit.A[2].ex","Everything can be used with the keyboard","Tout est utilisable au clavier","كل شيء قابل للاستعمال بلوحة المفاتيح","","",""
+"deck","crit.A[3].name","No Keyboard Trap","Pas de piège au clavier","عدم حبس لوحة المفاتيح","","",""
+"deck","crit.A[3].ex","You can always get out of a component","On peut toujours sortir d’un composant","يمكن دائمًا الخروج من أي مكوِّن","","",""
+"deck","crit.A[4].name","Bypass Blocks","Contourner des blocs","تجاوز الكتل","","",""
+"deck","crit.A[4].ex","“Skip to main content” link","Lien « Aller au contenu principal »","رابط «الانتقال إلى المحتوى الرئيسي»","","",""
+"deck","crit.A[5].name","Page Titled","Titre de page","عنوان الصفحة","","",""
+"deck","crit.A[5].ex","A unique, explicit title for each page","Un titre unique et explicite par page","عنوان فريد وصريح لكل صفحة","","",""
+"deck","crit.A[6].name","Focus Order","Parcours du focus","ترتيب التركيز","","",""
+"deck","crit.A[6].ex","Logical tab order","Ordre de tabulation logique","ترتيب منطقي للتنقل بمفتاح Tab","","",""
+"deck","crit.A[7].name","Error Identification","Identification des erreurs","تحديد الأخطاء","","",""
+"deck","crit.A[7].ex","The field in error is flagged in text","Le champ en erreur est signalé en texte","الحقل الخاطئ مُشار إليه نصيًا","","",""
+"deck","crit.A[8].name","Labels or Instructions","Étiquettes ou instructions","التسميات أو التعليمات","","",""
+"deck","crit.A[8].ex","Every field has a visible label","Chaque champ a une étiquette visible","لكل حقل تسمية مرئية","","",""
+"deck","crit.A[9].name","Name, Role, Value","Nom, rôle, valeur","الاسم، الدور، القيمة","","",""
+"deck","crit.A[9].ex","An icon button has an accessible name","Un bouton icône a un nom accessible","لزر الأيقونة اسم قابل للوصول","","",""
+"deck","crit.AA[0].name","Identify Input Purpose","Finalité des champs","تحديد غرض الإدخال","","",""
+"deck","crit.AA[0].ex","autocomplete=""email"" on the email field","autocomplete=""email"" sur le champ e-mail","autocomplete=""email"" على حقل البريد الإلكتروني","","",""
+"deck","crit.AA[1].name","Contrast (Minimum)","Contraste minimum","التباين (الحد الأدنى)","","",""
+"deck","crit.AA[1].ex","Text contrast of at least 4.5:1","Texte contrasté à 4,5:1 au moins","تباين النص 4.5:1 على الأقل","","",""
+"deck","crit.AA[2].name","Resize Text","Redimensionnement du texte","تغيير حجم النص","","",""
+"deck","crit.AA[2].ex","Text zoom to 200 % without loss","Zoom texte à 200 % sans perte","تكبير النص إلى 200 % دون فقدان","","",""
+"deck","crit.AA[3].name","Reflow","Redistribution","إعادة التدفق","","",""
+"deck","crit.AA[3].ex","Readable at 320 px without horizontal scrolling","Lisible à 320 px sans défilement horizontal","قابل للقراءة بعرض 320 px دون تمرير أفقي","","",""
+"deck","crit.AA[4].name","Non-text Contrast","Contraste non textuel","التباين غير النصي","","",""
+"deck","crit.AA[4].ex","Field borders and icons at 3:1","Bordures de champs, icônes à 3:1","حدود الحقول والأيقونات بتباين 3:1","","",""
+"deck","crit.AA[5].name","Text Spacing","Espacement du texte","تباعد النص","","",""
+"deck","crit.AA[5].ex","Nothing is cut off when text spacing is increased","Rien ne se coupe si on espace le texte","لا يُقتطع أي شيء عند زيادة تباعد النص","","",""
+"deck","crit.AA[6].name","Headings and Labels","En-têtes et étiquettes","العناوين والتسميات","","",""
+"deck","crit.AA[6].ex","Headings and labels that describe the content","Des intitulés qui décrivent le contenu","عناوين وتسميات تصف المحتوى","","",""
+"deck","crit.AA[7].name","Focus Visible","Visibilité du focus","ظهور التركيز","","",""
+"deck","crit.AA[7].ex","You can see where the keyboard focus is","On voit où est le focus clavier","يمكن رؤية موضع تركيز لوحة المفاتيح","","",""
+"deck","crit.AA[8].name","Error Suggestion","Suggestion après erreur","اقتراح تصحيح الخطأ","","",""
+"deck","crit.AA[8].ex","“Format: DD/MM/YYYY”","« Format : JJ/MM/AAAA »","«الصيغة: يوم/شهر/سنة»","","",""
+"deck","crit.AA[9].name","Status Messages","Messages d’état","رسائل الحالة","","",""
+"deck","crit.AA[9].ex","“1 result” announced without moving the focus","« 1 résultat » annoncé sans déplacer le focus","الإعلان عن «نتيجة واحدة» دون تحريك التركيز","","",""
+"deck","crit.AAA[0].name","Contrast (Enhanced)","Contraste renforcé","التباين (المُحسَّن)","","",""
+"deck","crit.AAA[0].ex","Text contrast of at least 7:1","Texte contrasté à 7:1 au moins","تباين النص 7:1 على الأقل","","",""
+"deck","crit.AAA[1].name","Visual Presentation","Présentation visuelle","العرض المرئي","","",""
+"deck","crit.AAA[1].ex","Short lines, line height of 1.5","Lignes courtes, interlignage 1,5","أسطر قصيرة وتباعد أسطر 1.5","","",""
+"deck","crit.AAA[2].name","Keyboard (No Exception)","Clavier, sans exception","لوحة المفاتيح (بدون استثناء)","","",""
+"deck","crit.AAA[2].ex","No function reserved for the mouse","Aucune fonction réservée à la souris","لا وظيفة حكرًا على الفأرة","","",""
+"deck","crit.AAA[3].name","No Timing","Pas de délai","بدون توقيت","","",""
+"deck","crit.AAA[3].ex","No time limit","Aucune limite de temps","لا حد زمني","","",""
+"deck","crit.AAA[4].name","Link Purpose (Link Only)","Fonction du lien (lien seul)","غرض الرابط (الرابط فقط)","","",""
+"deck","crit.AAA[4].ex","“Download the 2026 tax notice (PDF)”","« Télécharger l’avis d’imposition (PDF) »","«تنزيل الإشعار الضريبي لسنة 2026 (PDF)»","","",""
+"deck","crit.AAA[5].name","Section Headings","En-têtes de section","عناوين الأقسام","","",""
+"deck","crit.AAA[5].ex","Content divided by headings","Contenu découpé par des titres","محتوى مقسَّم بعناوين","","",""
+"deck","crit.AAA[6].name","Target Size (Enhanced)","Taille de cible renforcée","حجم الهدف (المُحسَّن)","","",""
+"deck","crit.AAA[6].ex","Clickable targets of 44 × 44 px","Cibles cliquables de 44 × 44 px","أهداف قابلة للنقر بحجم 44 × 44 px","","",""
+"deck","crit.AAA[7].name","Unusual Words","Mots rares","الكلمات غير المألوفة","","",""
+"deck","crit.AAA[7].ex","Administrative jargon is explained","Le jargon administratif est expliqué","شرح المصطلحات الإدارية","","",""
+"deck","crit.AAA[8].name","Abbreviations","Abréviations","الاختصارات","","",""
+"deck","crit.AAA[8].ex","“PDF” expanded","« PDF » développé","شرح «PDF»","","",""
+"deck","crit.AAA[9].name","Help","Aide","المساعدة","","",""
+"deck","crit.AAA[9].ex","Context-sensitive help available","Aide contextuelle disponible","مساعدة سياقية متاحة","","",""
+"deck","s01.title","Testing accessibility automatically: what is checked, and what is not","Tester automatiquement l’accessibilité : ce qui est vérifié, ce qui ne l’est pas","اختبار إمكانية الوصول آليًا: ما الذي يُفحص وما الذي لا يُفحص","","",""
+"deck","s01.body","Pilot on a fictitious citizen portal — WCAG/RGAA recap, actual coverage, and the target for what comes next","Pilote sur un portail citoyen fictif — rappel WCAG/RGAA, couverture réelle, et cible pour la suite","مشروع تجريبي على بوابة مواطن وهمية — تذكير بـ WCAG وRGAA، والتغطية الفعلية، والهدف للمرحلة المقبلة","","",""
+"deck","s01.notes","This presentation answers three simple questions.
+One: what accessibility is, and how many rules exist at each level.
+Two: which of these rules an automated tool such as axe-core can check, and what our pilot actually covers today.
+Three: how to organise the pilot to measure this properly, with compliant pages and deliberately faulty pages at each level.
+I will start with a recap, without jargon.","Cette présentation répond à trois questions simples.
+Un : qu'est-ce que l'accessibilité et combien de règles existent, par niveau.
+Deux : parmi ces règles, lesquelles un outil automatique comme axe-core sait vérifier, et ce que notre pilote couvre réellement aujourd'hui.
+Trois : comment organiser le pilote pour mesurer cela proprement, avec des pages conformes et des pages volontairement fautives à chaque niveau.
+Je vais commencer par un rappel, sans jargon.","يجيب هذا العرض عن ثلاثة أسئلة بسيطة.
+أولًا: ما هي إمكانية الوصول، وكم عدد القواعد في كل مستوى.
+ثانيًا: أي هذه القواعد يمكن لأداة آلية مثل axe-core أن تفحصها، وما الذي يغطيه مشروعنا التجريبي فعليًا اليوم.
+ثالثًا: كيف ننظّم المشروع التجريبي لقياس ذلك بشكل صحيح، بصفحات مطابقة وصفحات معيبة عن قصد في كل مستوى.
+سأبدأ بتذكير مبسَّط، دون مصطلحات تقنية.","","",""
+"deck","s02.title","Three messages to remember","Les trois messages à retenir","ثلاث رسائل يجب تذكّرها","","",""
+"deck","s02.messages[0].h","The obligation is level AA","L’obligation, c’est le niveau AA","الالتزام هو المستوى AA","","",""
+"deck","s02.messages[0].d","In France, the RGAA (106 criteria) turns the 50 WCAG 2.1 level A and AA criteria into checks. Level AAA is not required.","En France, le RGAA (106 critères) traduit les 50 critères A et AA des WCAG 2.1. Le niveau AAA n’est pas exigé.","في فرنسا، يحوّل المرجع RGAA (106 معايير) معايير WCAG 2.1 الخمسين من المستويين A وAA إلى فحوص. المستوى AAA غير مطلوب.","","",""
+"deck","s02.messages[1].h","The tool only sees part of it","L’automate ne voit qu’une partie","الأداة لا ترى إلا جزءًا","","",""
+"deck","s02.messages[1].d","axe-core touches 16 of the 31 A criteria, 7 of the 24 AA and 5 of the 31 AAA, often only partially. The higher the level, the less it helps.","axe-core touche 16 critères A sur 31, 7 AA sur 24 et 5 AAA sur 31, souvent partiellement. Plus le niveau monte, moins il aide.","يلمس axe-core ‏16 من 31 معيارًا في المستوى A، و7 من 24 في AA، و5 من 31 في AAA، وغالبًا بشكل جزئي. كلما ارتفع المستوى قلّت فائدته.","","",""
+"deck","s02.messages[2].h","Measure with known defects","Il faut mesurer avec des défauts connus","القياس بعيوب معروفة","","",""
+"deck","s02.messages[2].d","Compliant pages and trapped pages, with 5 defects per level, make it possible to measure what the test chain really detects.","Des pages conformes et des pages piégées, avec 5 défauts par niveau, permettent de mesurer ce que la chaîne détecte vraiment.","صفحات مطابقة وصفحات مُفخَّخة، بخمسة عيوب في كل مستوى، تتيح قياس ما تكتشفه سلسلة الاختبار فعليًا.","","",""
+"deck","s02.notes","If you only remember three things.
+One: the legal obligation is level AA. The RGAA, the French standard, has 106 criteria that check the 50 level A and AA criteria of WCAG 2.1.
+Two: the automated tool only sees part of the picture. At level A, axe touches about half of the criteria; at level AA, less than a third; at level AAA, almost nothing. And “touches” often means “partially”.
+Three: to know what our test chain really detects, we must challenge it with known defects, planted on purpose. Pilot v0.1 did this partially; I propose to do it systematically.","Si vous ne deviez retenir que trois choses.
+Un : l'obligation légale est le niveau AA. Le RGAA, référentiel français, contient 106 critères qui vérifient les 50 critères A et AA des WCAG 2.1.
+Deux : l'outil automatique ne voit qu'une partie. Au niveau A, axe touche environ la moitié des critères ; au niveau AA, moins d'un tiers ; au niveau AAA, presque rien. Et « touche » veut souvent dire « en partie ».
+Trois : pour savoir ce que notre chaîne de test détecte vraiment, il faut l'éprouver avec des défauts connus, placés exprès. Le pilote v0.1 l'a fait partiellement ; je propose de le faire systématiquement.","إن لم تتذكروا إلا ثلاثة أشياء.
+أولًا: الالتزام القانوني هو المستوى AA. المرجع RGAA، وهو المعيار الفرنسي، يضم 106 معايير تفحص معايير WCAG 2.1 الخمسين من المستويين A وAA.
+ثانيًا: الأداة الآلية لا ترى إلا جزءًا من الصورة. في المستوى A، يلمس axe حوالي نصف المعايير؛ وفي المستوى AA، أقل من الثلث؛ وفي المستوى AAA، شبه لا شيء. و«يلمس» تعني في الغالب «جزئيًا».
+ثالثًا: لمعرفة ما تكتشفه سلسلة الاختبار فعليًا، يجب أن نضعها أمام عيوب معروفة، مزروعة عن قصد. قام الإصدار 0.1 بذلك جزئيًا؛ وأقترح أن يصبح ذلك منهجيًا.","","",""
+"deck","s03.title","Digital accessibility in one minute","L’accessibilité numérique en une minute","إمكانية الوصول الرقمي في دقيقة","","",""
+"deck","s03.intro","Making sure everyone can use an online service, whatever their disability or situation: blind, partially sighted, deaf, with reduced mobility, with cognitive impairments… but also in bright sunlight, with an arm in plaster, or in old age.","Permettre à toute personne d’utiliser un service en ligne, quel que soit son handicap ou sa situation : aveugle, malvoyante, sourde, à mobilité réduite, avec des troubles cognitifs… mais aussi au soleil, avec un bras dans le plâtre, ou âgée.","ضمان أن يتمكن الجميع من استعمال خدمة إلكترونية، مهما كانت إعاقتهم أو وضعيتهم: مكفوفون، ضعاف بصر، صمّ، ذوو حركة محدودة، ذوو إعاقات معرفية… وأيضًا تحت ضوء الشمس القوي، أو بذراع مُجبَّرة، أو مع التقدم في السن.","","",""
+"deck","s03.principles[0].l","P","P","إ","","",""
+"deck","s03.principles[0].h","Perceivable","Perceptible","قابل للإدراك","","",""
+"deck","s03.principles[0].d","Information must be perceivable in another way: text for an image, captions for a video, sufficient contrast.","L’information doit pouvoir être perçue autrement : texte pour une image, sous-titres pour une vidéo, contraste suffisant.","يجب أن تكون المعلومة قابلة للإدراك بطريقة أخرى: نص لصورة، ترجمة نصية لفيديو، تباين كافٍ.","","",""
+"deck","s03.principles[1].l","O","U","ت","","",""
+"deck","s03.principles[1].h","Operable","Utilisable","قابل للتشغيل","","",""
+"deck","s03.principles[1].d","Everything must work with the keyboard, without traps, without imposed time limits, with a visible focus.","Tout doit fonctionner au clavier, sans piège, sans limite de temps imposée, avec un focus visible.","يجب أن يعمل كل شيء بلوحة المفاتيح، دون حبس، ودون حدود زمنية مفروضة، مع تركيز مرئي.","","",""
+"deck","s03.principles[2].l","U","C","ف","","",""
+"deck","s03.principles[2].h","Understandable","Compréhensible","قابل للفهم","","",""
+"deck","s03.principles[2].d","Clear text, predictable behaviour, errors explained and help to fix them.","Textes clairs, comportement prévisible, erreurs expliquées et aide pour les corriger.","نص واضح، وسلوك متوقَّع، وأخطاء مشروحة مع مساعدة على تصحيحها.","","",""
+"deck","s03.principles[3].l","R","R","م","","",""
+"deck","s03.principles[3].h","Robust","Robuste","متين","","",""
+"deck","s03.principles[3].d","The code must be readable by assistive technologies: right names, roles and states.","Le code doit être lisible par les technologies d’assistance : bons noms, rôles et états.","يجب أن تكون الشيفرة مقروءة للتكنولوجيات المساعِدة: أسماء وأدوار وحالات صحيحة.","","",""
+"deck","s03.legalLead","Legal framework in France: ","Cadre légal en France : ","الإطار القانوني في فرنسا: ","","",""
+"deck","s03.legal","law of 11 February 2005 (article 47), decree 2019-768 and RGAA 4.1.2 for public services. The European Accessibility Act has extended the obligation to many private services since 28 June 2025.","loi du 11 février 2005 (article 47), décret 2019-768 et RGAA 4.1.2 pour les services publics. L’Acte européen sur l’accessibilité étend l’obligation à de nombreux services privés depuis le 28 juin 2025.","قانون 11 فبراير 2005 (المادة 47)، والمرسوم 2019-768 والمرجع RGAA 4.1.2 للخدمات العمومية. وقد وسّع القانون الأوروبي لإمكانية الوصول الالتزام ليشمل العديد من الخدمات الخاصة منذ 28 يونيو 2025.","","",""
+"deck","s03.notes","Digital accessibility means that everyone can use an online service. Not only people with a permanent disability: also someone in a temporary or passing situation.
+The WCAG rules are organised around four principles, which are easy to remember with the acronym “POUR”.
+Perceivable: you must be able to perceive the information through another sense. Operable: you must be able to do everything with the keyboard, without traps. Understandable: the content and the errors must be clear. Robust: the code must be understood by assistive technologies, such as a screen reader.
+On the legal side in France: the 2005 law and the RGAA for the public sector; and since June 2025, the European Accessibility Act also covers many private services.","L'accessibilité numérique, c'est permettre à chacun d'utiliser un service en ligne. Pas seulement les personnes en situation de handicap permanent : aussi quelqu'un en situation temporaire ou passagère.
+Les règles WCAG s'organisent autour de quatre principes, qu'on peut retenir avec l'acronyme « POUR » en anglais.
+Perceptible : on doit pouvoir percevoir l'information par un autre sens. Utilisable : on doit pouvoir tout faire au clavier, sans piège. Compréhensible : le contenu et les erreurs doivent être clairs. Robuste : le code doit être compris par les technologies d'assistance, comme un lecteur d'écran.
+Côté légal en France : la loi de 2005 et le RGAA pour le secteur public ; et depuis juin 2025, l'Acte européen sur l'accessibilité concerne aussi de nombreux services privés.","إمكانية الوصول الرقمي تعني أن يتمكن الجميع من استعمال خدمة إلكترونية. ليس فقط الأشخاص ذوو الإعاقة الدائمة: بل أيضًا من يمرّ بوضعية مؤقتة أو عابرة.
+تنتظم قواعد WCAG حول أربعة مبادئ: قابل للإدراك، قابل للتشغيل، قابل للفهم، ومتين. وتُعرف بالإنجليزية باختصار «POUR».
+قابل للإدراك: يجب أن نتمكن من إدراك المعلومة عبر حاسة أخرى. قابل للتشغيل: يجب أن نتمكن من فعل كل شيء بلوحة المفاتيح، دون حبس. قابل للفهم: يجب أن يكون المحتوى والأخطاء واضحة. متين: يجب أن تفهم التكنولوجيات المساعِدة، مثل قارئ الشاشة، الشيفرة.
+من الناحية القانونية في فرنسا: قانون 2005 والمرجع RGAA للقطاع العام؛ ومنذ يونيو 2025، يغطي القانون الأوروبي لإمكانية الوصول أيضًا العديد من الخدمات الخاصة.","","",""
+"deck","s04.title","How many rules? WCAG 2.2 and RGAA 4.1.2","Combien de règles ? WCAG 2.2 et RGAA 4.1.2","كم عدد القواعد؟ WCAG 2.2 وRGAA 4.1.2","","",""
+"deck","s04.chartSeries","WCAG 2.2 criteria","Critères WCAG 2.2","معايير WCAG 2.2","","",""
+"deck","s04.chartLabels[0]","Level A","Niveau A","A","","",""
+"deck","s04.chartLabels[1]","Level AA","Niveau AA","AA","","",""
+"deck","s04.chartLabels[2]","Level AAA","Niveau AAA","AAA","","",""
+"deck","s04.chartTitle","WCAG 2.2: 86 success criteria","WCAG 2.2 : 86 critères de succès","معايير النجاح في WCAG 2.2: ‏86 معيارًا","","",""
+"deck","s04.note","Levels are cumulative: being AA means meeting the 31 A criteria and the 24 AA criteria, i.e. 55 criteria.","Les niveaux sont cumulatifs : être AA, c’est respecter les 31 critères A et les 24 critères AA, soit 55 critères.","المستويات تراكمية: أن تكون في المستوى AA يعني استيفاء معايير المستوى A الـ31 ومعايير المستوى AA الـ24، أي 55 معيارًا.","","",""
+"deck","s04.rgaaTitle","RGAA 4.1.2 (French standard)","RGAA 4.1.2 (référentiel français)","RGAA 4.1.2 (المعيار الفرنسي)","","",""
+"deck","s04.rgaa[0].l","audit criteria, about 2.5 tests each","critères de contrôle, environ 2,5 tests chacun","معيار تدقيق، بحوالي 2.5 اختبار لكل معيار","","",""
+"deck","s04.rgaa[1].l","themes: images, colours, forms, navigation…","thématiques : images, couleurs, formulaires, navigation…","محورًا: الصور، الألوان، الاستمارات، التنقل…","","",""
+"deck","s04.rgaa[2].l","WCAG 2.1 criteria covered: 30 at level A and 20 at level AA","critères WCAG 2.1 couverts : 30 de niveau A et 20 de niveau AA","معيارًا من WCAG 2.1 مشمولًا: 30 في المستوى A و20 في المستوى AA","","",""
+"deck","s04.rgaaNote","The RGAA is based on WCAG 2.1, not yet on 2.2.","Le RGAA s’appuie sur WCAG 2.1, pas encore sur 2.2.","يستند RGAA إلى WCAG 2.1، وليس بعد إلى 2.2.","","",""
+"deck","s04.notes","How many rules exactly?
+The international standard WCAG, version 2.2, has 86 success criteria: 31 at level A, 24 at level AA, 31 at level AAA.
+Levels stack up: targeting AA means meeting A and AA, so 55 criteria.
+The RGAA, the French standard, is built on the previous version, WCAG 2.1. It turns its 50 level A and AA criteria into 106 audit criteria, grouped in 13 themes, with two to three concrete tests per criterion on average. This is the grid an auditor uses.
+WCAG says what must be achieved; the RGAA says how to check it.","Combien de règles exactement ?
+La norme internationale WCAG, version 2.2, compte 86 critères de succès : 31 de niveau A, 24 de niveau AA, 31 de niveau AAA.
+Les niveaux s'empilent : viser AA, c'est respecter A et AA, donc 55 critères.
+Le RGAA, référentiel français, est construit sur la version précédente, WCAG 2.1. Il traduit ses 50 critères A et AA en 106 critères de contrôle, répartis en 13 thématiques, avec en moyenne deux à trois tests concrets par critère. C'est cette grille qu'utilise un auditeur.
+Les WCAG disent ce qu'il faut obtenir ; le RGAA dit comment le vérifier.","كم عدد القواعد بالضبط؟
+يضم المعيار الدولي WCAG، في إصداره 2.2، ‏86 معيار نجاح: 31 في المستوى A، و24 في المستوى AA، و31 في المستوى AAA.
+المستويات تتراكم: استهداف المستوى AA يعني استيفاء A وAA، أي 55 معيارًا.
+أما RGAA، المعيار الفرنسي، فهو مبني على الإصدار السابق، WCAG 2.1. يحوّل معاييره الخمسين من المستويين A وAA إلى 106 معايير تدقيق، موزعة على 13 محورًا، مع اختبارين إلى ثلاثة اختبارات ملموسة لكل معيار في المتوسط. هذه هي الشبكة التي يستعملها المدقق.
+يقول WCAG ما يجب تحقيقه؛ ويقول RGAA كيف نتحقق منه.","","",""
+"deck","s05.title","What must we comply with?","À quoi doit-on être conforme ?","بماذا يجب أن نلتزم؟","","",""
+"deck","s05.levels[0].st","Mandatory","Obligatoire","إلزامي","","",""
+"deck","s05.levels[0].d","The bare minimum. Without it, some people are simply blocked: an image without text, a form that cannot be used with the keyboard.","Le minimum vital. Sans lui, des personnes sont tout simplement bloquées : image sans texte, formulaire impossible au clavier.","الحد الأدنى. بدونه يُحجب بعض الأشخاص تمامًا: صورة بدون نص، استمارة لا تُستعمل بلوحة المفاتيح.","","",""
+"deck","s05.levels[1].st","Mandatory","Obligatoire","إلزامي","","",""
+"deck","s05.levels[1].d","The legal target (RGAA, European standard EN 301 549). It adds contrast, zoom, visible focus, helpful error messages.","La cible légale (RGAA, norme européenne EN 301 549). Elle ajoute contraste, zoom, focus visible, messages d’erreur utiles.","الهدف القانوني (RGAA، المعيار الأوروبي EN 301 549). يضيف التباين والتكبير والتركيز المرئي ورسائل الخطأ المفيدة.","","",""
+"deck","s05.levels[2].st","Not required","Non exigé","غير مطلوب","","",""
+"deck","s05.levels[2].d","Impossible to guarantee for all content. It can be targeted on specific zones, such as the personal account in the pilot.","Impossible à garantir sur tous les contenus. On peut le viser sur des zones précises, comme l’espace personnel dans le pilote.","يستحيل ضمانه لكل المحتويات. يمكن استهدافه في مناطق محددة، مثل الحساب الشخصي في المشروع التجريبي.","","",""
+"deck","s05.leadIn","Consequence for testing: ","Conséquence pour les tests : ","النتيجة بالنسبة للاختبار: ","","",""
+"deck","s05.text","everything at levels A and AA must be checked, automatically where possible, manually otherwise. AAA is a quality goal, not a compliance to demonstrate.","tout ce qui est A et AA doit être vérifié, automatiquement quand c’est possible, sinon manuellement. Le AAA est un objectif de qualité, pas une conformité à démontrer.","يجب فحص كل ما يتعلق بالمستويين A وAA، آليًا حيثما أمكن، ويدويًا في غير ذلك. المستوى AAA هدف للجودة، وليس مطابقة يجب إثباتها.","","",""
+"deck","s05.notes","In practice, what must we comply with?
+Levels A and AA: mandatory. That is what the RGAA and the European standard require.
+Level AAA: not required, because some criteria cannot be met for all content. For example, a 7:1 contrast everywhere, or explaining every unusual word. It can be targeted on one zone, as we did on the personal account.
+Direct consequence for the test strategy: everything at levels A and AA must be checked. Automatically when the tool allows it, and otherwise through a manual check. This split is exactly what the next slides make visible.","Concrètement, à quoi doit-on être conforme ?
+Niveaux A et AA : obligatoires. C'est ce que demandent le RGAA et la norme européenne.
+Niveau AAA : non exigé, parce que certains critères ne sont pas atteignables pour tous les contenus. Par exemple, un contraste de 7:1 partout, ou expliquer chaque mot rare. On peut le viser sur une zone, comme on l'a fait sur l'espace personnel.
+Conséquence directe pour la stratégie de test : tout ce qui relève de A et AA doit être vérifié. Automatiquement quand l'outil le permet, et sinon par une vérification manuelle. C'est précisément ce partage que les slides suivantes rendent visible.","عمليًا، بماذا يجب أن نلتزم؟
+المستويان A وAA: إلزاميان. هذا ما يشترطه RGAA والمعيار الأوروبي.
+المستوى AAA: غير مطلوب، لأن بعض المعايير لا يمكن استيفاؤها لكل المحتويات. مثلًا، تباين 7:1 في كل مكان، أو شرح كل كلمة غير مألوفة. يمكن استهدافه في منطقة واحدة، كما فعلنا في الحساب الشخصي.
+النتيجة المباشرة على استراتيجية الاختبار: يجب فحص كل ما يتعلق بالمستويين A وAA. آليًا حين تسمح الأداة بذلك، وإلا فعبر فحص يدوي. وهذا التقسيم بالضبط هو ما تُظهره الشرائح التالية.","","",""
+"deck","s06.title","Level A: 10 representative criteria (out of 31)","Niveau A : 10 critères représentatifs (sur 31)","المستوى A: ‏10 معايير تمثيلية (من أصل 31)","","",""
+"deck","s06.notes","Here are ten level A criteria, chosen from the 31 because they appear in almost every online service.
+The “Does axe check it?” column: yes if a rule of the tool checks it properly, partial if it only checks one aspect, no if it does not check it at all. An example of partial: for the page title, axe checks that it exists, not that it is meaningful.
+The pilot column: what the current version does. Nine criteria out of ten are implemented. Three defects were planted: two are detected, and one, the missing label replaced by placeholder text, is not detected by axe.
+Only the keyboard trap is not covered at all.","Voici dix critères du niveau A, choisis parmi les 31 parce qu'on les rencontre dans presque tout service en ligne.
+Colonne « axe le vérifie ? » : oui si une règle de l'outil le contrôle bien, partiel s'il ne contrôle qu'un aspect, non s'il ne le contrôle pas du tout. Exemple de partiel : pour le titre de page, axe vérifie qu'il existe, pas qu'il est pertinent.
+Colonne pilote : ce que la version actuelle fait. Neuf critères sur dix sont implémentés. Trois défauts ont été provoqués : deux sont détectés, et un, l'étiquette manquante remplacée par un texte indicatif, n'est pas détecté par axe.
+Seul le piège au clavier n'est pas couvert du tout.","هذه عشرة معايير من المستوى A، اخترناها من بين 31 لأنها تظهر في كل خدمة إلكترونية تقريبًا.
+عمود «هل يفحصه axe؟»: نعم إذا كانت إحدى قواعد الأداة تفحصه جيدًا، وجزئيًا إذا كانت تفحص جانبًا واحدًا فقط، ولا إذا لم تفحصه إطلاقًا. مثال على الجزئي: بالنسبة لعنوان الصفحة، يتحقق axe من وجوده، لا من أنه ذو معنى.
+عمود المشروع التجريبي: ما يفعله الإصدار الحالي. تسعة معايير من عشرة مُنفَّذة. زُرعت ثلاثة عيوب: اكتُشف اثنان، والثالث، أي التسمية الغائبة المعوَّضة بنص نائب، لا يكتشفه axe.
+وحده حبس لوحة المفاتيح غير مشمول إطلاقًا.","","",""
+"deck","s07.title","Level AA: 10 representative criteria (out of 24)","Niveau AA : 10 critères représentatifs (sur 24)","المستوى AA: ‏10 معايير تمثيلية (من أصل 24)","","",""
+"deck","s07.notes","Ten level AA criteria, out of 24.
+The difference with level A is immediately visible: axe only touches four out of ten. Contrast and autocomplete are properly checked. Zoom and text spacing only partially. Reflow at 320 pixels, meaningful headings, error suggestions and the announcement of status messages are not checked at all by the tool.
+In the pilot, eight are implemented, but only three are verified automatically. Visible focus is verified thanks to a hand-written Playwright test, not thanks to axe.
+Only one AA defect was planted: contrast, and it is detected.","Dix critères du niveau AA, sur 24.
+On voit tout de suite la différence avec le niveau A : axe n'en touche que quatre sur dix. Le contraste et l'autocomplétion sont bien vérifiés. Le zoom et l'espacement du texte, seulement en partie. La redistribution à 320 pixels, les intitulés pertinents, les suggestions après erreur ou l'annonce des messages d'état ne sont pas vérifiés du tout par l'outil.
+Dans le pilote, huit sont implémentés, mais seulement trois sont vérifiés automatiquement. Le focus visible l'est grâce à un test Playwright écrit à la main, pas grâce à axe.
+Un seul défaut AA a été provoqué : le contraste, et il est détecté.","عشرة معايير من المستوى AA، من أصل 24.
+الفرق مع المستوى A يظهر فورًا: لا يلمس axe إلا أربعة من عشرة. التباين والإكمال التلقائي يُفحصان جيدًا. التكبير وتباعد النص جزئيًا فقط. أما إعادة التدفق بعرض 320 بكسل، والعناوين ذات المعنى، واقتراحات تصحيح الأخطاء، والإعلان عن رسائل الحالة، فلا تفحصها الأداة إطلاقًا.
+في المشروع التجريبي، ثمانية منها مُنفَّذة، لكن ثلاثة فقط يُتحقَّق منها آليًا. ظهور التركيز يُتحقَّق منه بفضل اختبار Playwright مكتوب يدويًا، لا بفضل axe.
+زُرع عيب واحد فقط في المستوى AA: التباين، وقد اكتُشف.","","",""
+"deck","s08.title","Level AAA: 10 representative criteria (out of 31)","Niveau AAA : 10 critères représentatifs (sur 31)","المستوى AAA: ‏10 معايير تمثيلية (من أصل 31)","","",""
+"deck","s08.notes","Ten AAA criteria out of 31.
+Here, the tool hardly helps any more: enhanced contrast is checked, link purpose and keyboard without exception partially, and that is all.
+The pilot implements nine of these criteria in the personal account, but only verifies three of them automatically. The others, such as abbreviations, context-sensitive help or the absence of time limits, require a human.
+Only one AAA defect was planted: the contrast of the dates in the A zone, detected only when scanning at AAA.
+Message: for AAA, a green page proves almost nothing.","Dix critères AAA sur 31.
+Ici, l'automate n'aide presque plus : le contraste renforcé est vérifié, la fonction d'un lien et le clavier sans exception en partie, et c'est tout.
+Le pilote implémente neuf de ces critères dans l'espace personnel, mais n'en vérifie automatiquement que trois. Les autres, comme les abréviations, l'aide contextuelle ou l'absence de limite de temps, demandent un humain.
+Un seul défaut AAA a été provoqué : le contraste des dates dans la zone A, détecté uniquement quand on scanne en AAA.
+Message : pour le AAA, une page verte ne prouve à peu près rien.","عشرة معايير من المستوى AAA من أصل 31.
+هنا تكاد الأداة لا تساعد: التباين المُحسَّن يُفحص، وغرض الرابط ولوحة المفاتيح بدون استثناء جزئيًا، وهذا كل شيء.
+يُنفِّذ المشروع التجريبي تسعة من هذه المعايير في الحساب الشخصي، لكنه لا يتحقق آليًا إلا من ثلاثة منها. أما الباقي، مثل الاختصارات أو المساعدة السياقية أو غياب الحدود الزمنية، فيتطلب إنسانًا.
+زُرع عيب واحد فقط في المستوى AAA: تباين التواريخ في المنطقة A، ولا يُكتشف إلا عند الفحص في المستوى AAA.
+الرسالة: في المستوى AAA، صفحة خضراء لا تُثبت تقريبًا أي شيء.","","",""
+"deck","s09.title","The higher the level, the less the tool helps","Plus le niveau monte, moins l’automate aide","كلما ارتفع المستوى قلّت مساعدة الأداة","","",""
+"deck","s09.series[0]","Criteria touched by axe","Critères touchés par axe","معايير يلمسها axe","","",""
+"deck","s09.series[1]","Criteria not touched","Critères non touchés","معايير لا يلمسها","","",""
+"deck","s09.chartTitle","WCAG 2.2 criteria touched by at least one axe-core 4.14 rule","Critères WCAG 2.2 touchés par au moins une règle axe-core 4.14","معايير WCAG 2.2 التي تلمسها قاعدة واحدة على الأقل من axe-core 4.14","","",""
+"deck","s09.readTitle","How to read it","Comment le lire","كيف نقرأ الرسم","","",""
+"deck","s09.bullets[0].b","A: ","A : ","المستوى A: ","","",""
+"deck","s09.bullets[0].t","16 criteria out of 31, about half.","16 critères sur 31, environ la moitié.","16 معيارًا من 31، أي حوالي النصف.","","",""
+"deck","s09.bullets[1].b","AA: ","AA : ","المستوى AA: ","","",""
+"deck","s09.bullets[1].t","7 out of 24, less than a third.","7 sur 24, moins d’un tiers.","7 من 24، أقل من الثلث.","","",""
+"deck","s09.bullets[2].b","AAA: ","AAA : ","المستوى AAA: ","","",""
+"deck","s09.bullets[2].t","5 out of 31.","5 sur 31.","5 من 31.","","",""
+"deck","s09.bullets[3].b","“Touched” ≠ “checked”: ","« Touché » ≠ « vérifié » : ","«يلمس» ≠ «يفحص»: ","","",""
+"deck","s09.bullets[3].t","a rule often checks only one aspect of the criterion, such as the presence of a title but not its relevance.","souvent, une règle ne contrôle qu’un aspect du critère, comme la présence d’un titre mais pas sa pertinence.","كثيرًا ما تفحص القاعدة جانبًا واحدًا فقط من المعيار، مثل وجود عنوان لا مدى ملاءمته.","","",""
+"deck","s09.note","Count based on the WCAG tags of the 105 rules of axe-core 4.14.1.","Décompte établi à partir des étiquettes WCAG des 105 règles d’axe-core 4.14.1.","العدّ مبني على وسوم WCAG لقواعد axe-core 4.14.1 الـ105.","","",""
+"deck","s09.notes","This chart summarises the possible coverage of the tool, across the whole standard and not only on our examples.
+We took the 105 rules of axe-core, version 4.14, and looked at which WCAG criteria they are mapped to.
+At level A, the tool touches 16 criteria out of 31. At level AA, 7 out of 24. At level AAA, 5 out of 31.
+And beware: “touched” does not mean “fully checked”. A rule often checks a single aspect.
+This is what justifies the manual layer. It is not a weakness of axe: these criteria require human judgement.","Ce graphique résume la couverture possible de l'outil, sur l'ensemble de la norme et pas seulement sur nos exemples.
+On a pris les 105 règles d'axe-core, version 4.14, et regardé à quels critères WCAG elles sont rattachées.
+Au niveau A, l'outil touche 16 critères sur 31. Au niveau AA, 7 sur 24. Au niveau AAA, 5 sur 31.
+Et attention : « touché » ne veut pas dire « entièrement vérifié ». Une règle contrôle souvent un seul aspect.
+C'est ce qui justifie la couche manuelle. Ce n'est pas une faiblesse d'axe : ces critères demandent un jugement humain.","يلخّص هذا الرسم التغطية الممكنة للأداة، على المعيار كله وليس فقط على أمثلتنا.
+أخذنا قواعد axe-core الـ105، في إصداره 4.14، ونظرنا إلى معايير WCAG المرتبطة بها.
+في المستوى A، تلمس الأداة 16 معيارًا من 31. وفي المستوى AA، ‏7 من 24. وفي المستوى AAA، ‏5 من 31.
+وانتبهوا: «يلمس» لا تعني «يفحص بالكامل». كثيرًا ما تفحص القاعدة جانبًا واحدًا.
+هذا ما يبرّر الطبقة اليدوية. وليس ذلك ضعفًا في axe: هذه المعايير تتطلب حكمًا بشريًا.","","",""
+"deck","s10.title","Pilot v0.1 in one diagram","Le pilote v0.1 en un schéma","الإصدار 0.1 من المشروع التجريبي في رسم واحد","","",""
+"deck","s10.zones[0].h","Official information","Informations officielles","المعلومات الرسمية","","",""
+"deck","s10.zones[0].d","Pages compliant with A, with a deliberate AAA gap (contrast 5.3:1)","Pages conformes A, avec un écart AAA voulu (contraste 5,3:1)","صفحات مطابقة للمستوى A، مع فجوة متعمَّدة في AAA (تباين 5.3:1)","","",""
+"deck","s10.zones[1].h","Home, online service, sign-in","Accueil, démarche, connexion","الرئيسية، الخدمة الإلكترونية، تسجيل الدخول","","",""
+"deck","s10.zones[1].d","Pages compliant with AA","Pages conformes AA","صفحات مطابقة للمستوى AA","","",""
+"deck","s10.zones[2].h","My account","Mon espace","حسابي","","",""
+"deck","s10.zones[2].d","Pages compliant with AAA","Pages conformes AAA","صفحات مطابقة للمستوى AAA","","",""
+"deck","s10.zones[3].h","Contact (trapped page)","Contact (page piégée)","الاتصال (صفحة مُفخَّخة)","","",""
+"deck","s10.zones[3].d","5 defects planted, at levels A and AA","5 défauts provoqués, de niveau A et AA","5 عيوب مزروعة، في المستويين A وAA","","",""
+"deck","s10.steps[0]","Install","Installer","التثبيت","","",""
+"deck","s10.steps[1]","Chromium","Chromium","Chromium","","",""
+"deck","s10.steps[2]","Build","Construire","البناء","","",""
+"deck","s10.steps[3]","Start","Démarrer","التشغيل","","",""
+"deck","s10.steps[4]","Test","Tester","الاختبار","","",""
+"deck","s10.note","The same script runs in Codespaces, locally and in GitHub Actions.","Le même script tourne dans Codespaces, en local et dans GitHub Actions.","السكربت نفسه يعمل في Codespaces ومحليًا وفي GitHub Actions.","","",""
+"deck","s10.eachTitle","At each step of a journey","À chaque étape d’un parcours","في كل خطوة من المسار","","",""
+"deck","s10.each[0]","a user action (click, input)","une action utilisateur (clic, saisie)","إجراء من المستخدم (نقر، إدخال)","","",""
+"deck","s10.each[1]","a functional check","une vérification fonctionnelle","فحص وظيفي","","",""
+"deck","s10.each[2]","an axe scan at the zone's level","un scan axe au niveau de la zone","فحص axe بمستوى المنطقة","","",""
+"deck","s10.each[3]","a screenshot in the Allure report","une capture dans le rapport Allure","لقطة شاشة في تقرير Allure","","",""
+"deck","s10.notes","The current pilot, in a single diagram.
+On the left, the site: three compliant zones, one per level, and one trapped page, Contact, which contains defects planted on purpose.
+In the middle, the five steps of the chain, identical everywhere.
+On the right, what happens at each step of a journey: we act like a user, we check that the function works, we run axe at the zone's level, and we keep evidence in the report.
+This is already the “compliant pages / trapped pages” principle you described, but not yet in a systematic way: there is only one trapped page, and its defects do not cover the three levels.","Le pilote actuel, en un seul schéma.
+À gauche, le site : trois zones conformes, une par niveau, et une page piégée, Contact, qui contient des défauts placés exprès.
+Au centre, les cinq étapes de la chaîne, identiques partout.
+À droite, ce qui se passe à chaque étape d'un parcours : on agit comme un utilisateur, on vérifie que la fonction marche, on lance axe avec le niveau de la zone, et on garde une preuve dans le rapport.
+C'est déjà le principe « pages conformes / pages piégées » que vous décriviez, mais pas encore de façon systématique : une seule page piégée, et ses défauts ne couvrent pas les trois niveaux.","المشروع التجريبي الحالي، في رسم واحد.
+على اليمين، الموقع: ثلاث مناطق مطابقة، واحدة لكل مستوى، وصفحة مُفخَّخة واحدة، صفحة الاتصال، التي تحتوي على عيوب مزروعة عن قصد.
+في الوسط، الخطوات الخمس للسلسلة، وهي نفسها في كل مكان.
+على اليسار، ما يحدث في كل خطوة من المسار: نتصرف كمستخدم، ونتحقق من أن الوظيفة تعمل، ونشغّل axe بمستوى المنطقة، ونحتفظ بالدليل في التقرير.
+هذا هو مبدأ «الصفحات المطابقة / الصفحات المُفخَّخة» الذي وصفتموه، لكن ليس بعد بطريقة منهجية: هناك صفحة مُفخَّخة واحدة فقط، وعيوبها لا تغطي المستويات الثلاثة.","","",""
+"deck","s11.title","Do we cover 10 + 10 + 10? Not yet","Couvre-t-on les 10 + 10 + 10 ? Pas encore","هل نغطي 10 + 10 + 10؟ ليس بعد","","",""
+"deck","s11.series[0]","Implemented (designed)","Implémentés (conçus)","مُنفَّذ (مُصمَّم)","","",""
+"deck","s11.series[1]","Verified automatically","Vérifiés automatiquement","مُتحقَّق منه آليًا","","",""
+"deck","s11.series[2]","Defects planted","Défauts provoqués","عيوب مزروعة","","",""
+"deck","s11.chartTitle","Pilot v0.1, on the 10 criteria selected per level","Pilote v0.1, sur les 10 critères retenus par niveau","الإصدار 0.1، على المعايير العشرة المختارة لكل مستوى","","",""
+"deck","s11.answerTitle","A straight answer","Réponse franche","جواب صريح","","",""
+"deck","s11.bullets[0].b","Designed: ","Conçus : ","مُصمَّم: ","","",""
+"deck","s11.bullets[0].t","almost everything ({a}, {aa} and {aaa} out of 10).","presque tout ({a}, {aa} et {aaa} sur 10).","كل شيء تقريبًا ({a} و{aa} و{aaa} من 10).","","",""
+"deck","s11.bullets[1].b","Verified automatically: ","Vérifiés automatiquement : ","مُتحقَّق منه آليًا: ","","",""
+"deck","s11.bullets[1].t","{va} at A, but only {vaa} at AA and {vaaa} at AAA, some of them partially.","{va} en A, mais seulement {vaa} en AA et {vaaa} en AAA, dont certains en partie.","{va} في A، لكن {vaa} فقط في AA و{vaaa} في AAA، بعضها جزئيًا.","","",""
+"deck","s11.bullets[2].b","Defects planted: ","Défauts provoqués : ","عيوب مزروعة: ","","",""
+"deck","s11.bullets[2].t","{ka} at A, {kaa} at AA, {kaaa} at AAA, instead of 5 per level. {det} of {total} are detected.","{ka} en A, {kaa} en AA, {kaaa} en AAA, au lieu de 5 par niveau. {det} sont détectés sur {total}.","{ka} في A، و{kaa} في AA، و{kaaa} في AAA، بدل 5 لكل مستوى. اكتُشف منها {det} من {total}.","","",""
+"deck","s11.bullets[3].b","So: ","Donc : ","إذن: ","","",""
+"deck","s11.bullets[3].t","the pilot demonstrates the principle, not yet the coverage.","le pilote démontre le principe, pas encore la couverture.","يُثبت المشروع التجريبي المبدأ، وليس بعد التغطية.","","",""
+"deck","s11.notes","Your question: does the pilot really cover 10 A, 10 AA and 10 AAA criteria, compliant by design and verified by the tools? The straight answer is: not yet.
+On design, almost: the site implements nearly all the selected criteria.
+On automated verification, no: it is fine at A thanks to axe and the keyboard tests, but at AA and AAA only three criteria out of ten are verified automatically.
+On planted defects, we have five in total, not five per level.
+Conclusion: pilot v0.1 demonstrates that the chain works. It does not yet demonstrate the coverage. That is the purpose of the proposal that follows.","Votre question : est-ce que le pilote couvre bien 10 critères A, 10 AA et 10 AAA, conformes par conception et vérifiés par les outils ? La réponse franche est : pas encore.
+Côté conception, oui presque : le site implémente la quasi-totalité des critères retenus.
+Côté vérification automatique, non : c'est bon en A grâce à axe et aux tests clavier, mais en AA et en AAA seuls trois critères sur dix sont vérifiés automatiquement.
+Côté défauts provoqués, on en a cinq au total, et pas cinq par niveau.
+Conclusion : le pilote v0.1 démontre que la chaîne fonctionne. Il ne démontre pas encore la couverture. C'est l'objet de la proposition qui suit.","سؤالكم: هل يغطي المشروع التجريبي فعلًا 10 معايير A و10 AA و10 AAA، مطابقة بالتصميم ومُتحقَّق منها بالأدوات؟ الجواب الصريح هو: ليس بعد.
+من حيث التصميم، تقريبًا: يُنفِّذ الموقع جل المعايير المختارة.
+من حيث التحقق الآلي، لا: الأمر جيد في المستوى A بفضل axe واختبارات لوحة المفاتيح، لكن في المستويين AA وAAA لا يُتحقَّق آليًا إلا من ثلاثة معايير من عشرة.
+من حيث العيوب المزروعة، لدينا خمسة في المجموع، لا خمسة لكل مستوى.
+الخلاصة: يُثبت الإصدار 0.1 أن السلسلة تعمل. لكنه لا يُثبت بعد التغطية. وهذا هو هدف المقترح الذي يلي.","","",""
+"deck","s12.title","What pilot v0.1 has shown","Ce que le pilote v0.1 a montré","ما الذي أظهره الإصدار 0.1","","",""
+"deck","s12.head[0]","What we tested","Ce qu’on a testé","ما الذي اختبرناه","","",""
+"deck","s12.head[1]","Result","Résultat","النتيجة","","",""
+"deck","s12.head[2]","What it teaches us","Ce que ça nous apprend","ما الذي نتعلمه","","",""
+"deck","s12.rows[0][0]","12 steps on compliant pages","12 étapes de pages conformes","12 خطوة على صفحات مطابقة","","",""
+"deck","s12.rows[0][1]","0 violations","0 violation","0 مخالفة","","",""
+"deck","s12.rows[0][2]","The rules the tool can check are met, nothing more.","Les règles que l’outil sait vérifier sont respectées, rien de plus.","القواعد التي تستطيع الأداة فحصها مستوفاة، لا أكثر.","","",""
+"deck","s12.rows[1][0]","Trapped page: 5 defects","Page piégée : 5 défauts","صفحة مُفخَّخة: 5 عيوب","","",""
+"deck","s12.rows[1][1]","4 detected, 1 invisible","4 détectés, 1 invisible","4 مُكتشَفة، 1 غير مرئي","","",""
+"deck","s12.rows[1][2]","A field without a label slips past axe and the linter.","Un champ sans étiquette passe à travers axe et le lint.","حقل بدون تسمية يفلت من axe ومن المدقق اللغوي للشيفرة.","","",""
+"deck","s12.rows[2][0]","A zone scanned at AAA","Zone A scannée en AAA","منطقة فُحصت في المستوى AAA","","",""
+"deck","s12.rows[2][1]","1 gap detected","1 écart détecté","فجوة واحدة مُكتشَفة","","",""
+"deck","s12.rows[2][2]","The level requested from the tool really changes what is checked.","Le niveau demandé à l’outil change bien ce qui est contrôlé.","المستوى المطلوب من الأداة يغيّر فعلًا ما يُفحص.","","",""
+"deck","s12.rows[3][0]","Defect added on purpose (regression)","Défaut ajouté exprès (régression)","عيب أُضيف عن قصد (تراجع)","","",""
+"deck","s12.rows[3][1]","Red pipeline","Pipeline rouge","سلسلة حمراء","","",""
+"deck","s12.rows[3][2]","A new detectable defect is blocked before delivery.","Un nouveau défaut détectable est bloqué avant livraison.","عيب جديد قابل للاكتشاف يُمنع قبل التسليم.","","",""
+"deck","s12.rows[4][0]","Hand-written keyboard test","Test clavier écrit à la main","اختبار لوحة مفاتيح مكتوب يدويًا","","",""
+"deck","s12.rows[4][1]","1 real defect found","1 vrai défaut trouvé","عيب حقيقي واحد","","",""
+"deck","s12.rows[4][2]","The “Skip to main content” link was no longer the first stop. Fixed.","Le lien « Aller au contenu » n’était plus le premier arrêt. Corrigé.","لم يعد رابط «الانتقال إلى المحتوى الرئيسي» أول نقطة تركيز. صُحّح.","","",""
+"deck","s12.rows[5][0]","Readable errors (v0.1.1)","Lisibilité des erreurs (v0.1.1)","أخطاء مقروءة (الإصدار 0.1.1)","","",""
+"deck","s12.rows[5][1]","Plain-language sheets","Fiches en français","بطاقات بلغة بسيطة","","",""
+"deck","s12.rows[5][2]","A non-specialist understands the problem, its severity and the fix.","Un non-spécialiste comprend le problème, sa gravité et la correction.","يفهم غير المتخصص المشكلة وخطورتها وطريقة تصحيحها.","","",""
+"deck","s12.imageAlt","Screenshot of the trapped Contact page, with four elements outlined in red by the test","Capture de la page piégée Contact, avec quatre éléments encadrés en rouge par le test","لقطة شاشة لصفحة الاتصال المُفخَّخة، مع أربعة عناصر محاطة بإطار أحمر من طرف الاختبار","","",""
+"deck","s12.caption","On the trapped page, the detected elements are outlined in red in the report. The email field without a label is not.","Sur la page piégée, les éléments détectés sont encadrés en rouge dans le rapport. Le champ e-mail sans étiquette ne l’est pas.","في الصفحة المُفخَّخة، تُحاط العناصر المُكتشَفة بإطار أحمر في التقرير. أما حقل البريد الإلكتروني بدون تسمية فلا.","","",""
+"deck","s12.notes","The results of pilot v0.1, simplified.
+The compliant pages report no violations, which only means that the rules the tool knows are met.
+On the trapped page, four defects out of five are detected. The fifth, a field without a label, goes unnoticed.
+The AAA scan of the A zone finds the expected gap, and a defect added on purpose makes the pipeline fail.
+Finally, the most interesting result did not come from axe: a hand-written keyboard test found a real design defect. Dedicated tests therefore have their full place alongside the tool.
+Last line: since version 0.1.1, every defect is explained in plain language, so that the whole team understands it. That is the topic of the next slide.","Les résultats du pilote v0.1, simplifiés.
+Les pages conformes ne remontent aucune violation, ce qui veut seulement dire que les règles que l'outil connaît sont respectées.
+Sur la page piégée, quatre défauts sur cinq sont détectés. Le cinquième, un champ sans étiquette, passe inaperçu.
+Le scan AAA de la zone A trouve bien l'écart attendu, et un défaut ajouté exprès fait échouer le pipeline.
+Enfin, le résultat le plus intéressant n'est pas venu d'axe : c'est un test clavier écrit à la main qui a trouvé un vrai défaut de conception. Les tests dédiés ont donc toute leur place à côté de l'outil.
+Dernière ligne : depuis la version 0.1.1, chaque défaut est expliqué en français, pour que toute l'équipe le comprenne. C'est l'objet de la slide suivante.","نتائج الإصدار 0.1، بشكل مبسَّط.
+الصفحات المطابقة لا تُظهر أي مخالفة، وهذا يعني فقط أن القواعد التي تعرفها الأداة مستوفاة.
+في الصفحة المُفخَّخة، اكتُشفت أربعة عيوب من خمسة. الخامس، حقل بدون تسمية، مرّ دون أن يُلاحَظ.
+فحص المنطقة A في المستوى AAA وجد الفجوة المنتظرة، وعيب أُضيف عن قصد أفشل السلسلة.
+أخيرًا، النتيجة الأكثر إثارة لم تأتِ من axe: اختبار لوحة مفاتيح مكتوب يدويًا وجد عيبًا حقيقيًا في التصميم. للاختبارات المخصَّصة إذن مكانها الكامل إلى جانب الأداة.
+السطر الأخير: منذ الإصدار 0.1.1، كل عيب مشروح بلغة بسيطة، ليفهمه الفريق كله. وهذا موضوع الشريحة التالية.","","",""
+"deck","s13.title","Reading the report: four cases","Lire le rapport : quatre cas","قراءة التقرير: أربع حالات","","",""
+"deck","s13.cases[0].colour","Red","Rouge","أحمر","","",""
+"deck","s13.cases[0].h","New defect","Nouveau défaut","عيب جديد","","",""
+"deck","s13.cases[0].d","Not in the list of known defects. The pipeline fails: we fix it before delivering.","Absent de la liste des défauts connus. Le pipeline échoue : on corrige avant de livrer.","غير موجود في قائمة العيوب المعروفة. تفشل السلسلة: نصحّحه قبل التسليم.","","",""
+"deck","s13.cases[1].colour","Orange","Orange","برتقالي","","",""
+"deck","s13.cases[1].h","Known defect","Défaut connu","عيب معروف","","",""
+"deck","s13.cases[1].d","It already existed and is in the list of known defects. It does not block but stays visible, so that it gets fixed one day.","Il existait déjà et figure dans la liste des défauts connus. Il ne bloque pas mais reste affiché, pour qu’on le corrige un jour.","كان موجودًا من قبل وهو في قائمة العيوب المعروفة. لا يمنع لكنه يبقى مرئيًا، حتى يُصحَّح يومًا ما.","","",""
+"deck","s13.cases[2].colour","Purple","Violet","بنفسجي","","",""
+"deck","s13.cases[2].h","Justified exception","Exception justifiée","استثناء مُبرَّر","","",""
+"deck","s13.cases[2].d","A specific element we do not control (a vendor widget), with an owner and a deadline.","Un élément précis qu’on ne maîtrise pas (widget d’un fournisseur), avec un responsable et une date limite.","عنصر محدد لا نتحكم فيه (أداة من مورّد)، له مسؤول وأجل.","","",""
+"deck","s13.cases[3].colour","Grey","Gris","رمادي","","",""
+"deck","s13.cases[3].h","To be checked by a human","À vérifier par un humain","للتحقق من طرف شخص","","",""
+"deck","s13.cases[3].d","The tool could not decide. Example in the pilot: an ARIA attribute on the error summary.","L’outil n’a pas pu trancher. Exemple dans le pilote : un attribut ARIA sur le résumé d’erreurs.","لم تتمكن الأداة من الحسم. مثال في المشروع التجريبي: سمة ARIA على ملخص الأخطاء.","","",""
+"deck","s13.note","Each red defect and each grey item comes with a plain-language sheet (next slide). The list of known defects can only get shorter.","Chaque défaut rouge et chaque point gris est accompagné d’une fiche en français (slide suivante). La liste des défauts connus ne peut que raccourcir.","كل عيب أحمر وكل عنصر رمادي مصحوب ببطاقة بلغة بسيطة (الشريحة التالية). قائمة العيوب المعروفة لا يمكن إلا أن تتقلّص.","","",""
+"deck","s13.notes","To read the report, you only need to know four cases.
+Red: a new defect. It is the only one that blocks.
+Orange: a known defect. We do not block the team, but it remains visible on every run.
+Purple: a justified exception, for example a component from a vendor that we cannot modify. It always has an owner and a deadline; after that date, it blocks.
+Grey: the tool could not decide, a human must look at it.
+The list of known defects works like a ratchet: it can only go down.","Pour lire le rapport, il suffit de connaître quatre cas.
+Rouge : un défaut nouveau. C'est le seul qui bloque.
+Orange : un défaut déjà connu. On ne bloque pas l'équipe, mais il reste visible à chaque exécution.
+Violet : une exception justifiée, par exemple un composant d'un fournisseur qu'on ne peut pas modifier. Elle a toujours un responsable et une date limite ; passé cette date, elle bloque.
+Gris : l'outil n'a pas su trancher, un humain doit regarder.
+La liste des défauts connus fonctionne comme un cliquet : elle ne peut que diminuer.","لقراءة التقرير، يكفي أن تعرفوا أربع حالات.
+الأحمر: عيب جديد. وهو الوحيد الذي يمنع.
+البرتقالي: عيب معروف. لا نوقف الفريق، لكنه يبقى مرئيًا في كل تشغيل.
+البنفسجي: استثناء مُبرَّر، مثلًا مكوِّن من مورّد لا نستطيع تعديله. له دائمًا مسؤول وأجل؛ وبعد ذلك التاريخ يصبح مانعًا.
+الرمادي: لم تتمكن الأداة من الحسم، يجب أن ينظر فيه شخص.
+قائمة العيوب المعروفة تعمل كمسنَّن لا يدور إلا في اتجاه واحد: لا يمكن إلا أن تنخفض.","","",""
+"deck","s14.title","A defect explained for the whole team","Un défaut expliqué pour toute l’équipe","عيب مشروح للفريق كله","","",""
+"deck","s14.head[0]","Heading","Rubrique","العنوان","","",""
+"deck","s14.head[1]","1. BUTTON WITHOUT A NAME — Home (AA zone)","1. BOUTON SANS NOM — Accueil (zone AA)","1. زر بدون اسم — الرئيسية (منطقة AA)","","",""
+"deck","s14.rows[0][0]","Problem","Problème","المشكلة","","",""
+"deck","s14.rows[0][1]","A button has no text that assistive technologies can read (often: an icon on its own).","Un bouton n’a aucun texte lisible par les technologies d’assistance (souvent : une icône seule).","زر لا يحتوي على أي نص يمكن للتكنولوجيات المساعِدة قراءته (غالبًا: أيقونة وحدها).","","",""
+"deck","s14.rows[1][0]","Where","Où","الموضع","","",""
+"deck","s14.rows[1][1]","Button without readable text (only shows “⚙”), right after “Search”, section “Welcome to the citizen portal”","Bouton sans texte lisible (affiche seulement « ⚙ »), juste après « Rechercher », section « Bienvenue sur le portail citoyen »","زر بدون نص مقروء (يعرض فقط «⚙»)، مباشرة بعد «بحث»، القسم «مرحبًا بكم في بوابة المواطن»","","",""
+"deck","s14.rows[2][0]","Who is affected","Qui est gêné","الفئات المتضرّرة","","",""
+"deck","s14.rows[2][1]","Screen reader users: they hear “button” without knowing what it does. Voice control users: they cannot name it.","Utilisateurs de lecteur d’écran : ils entendent « bouton » sans savoir à quoi il sert. Utilisateurs de commande vocale : ils ne peuvent pas le nommer.","مستعملو قارئات الشاشة: يسمعون «زر» دون أن يعرفوا وظيفته. مستعملو التحكم الصوتي: لا يستطيعون تسميته.","","",""
+"deck","s14.rows[3][0]","Severity","Gravité","الخطورة","","",""
+"deck","s14.rows[3][1]","Blocking — some people cannot use this element","Bloquant — certaines personnes ne peuvent pas utiliser cet élément","مانع — بعض الأشخاص لا يستطيعون استعمال هذا العنصر","","",""
+"deck","s14.rows[4][0]","Fix","Correction","التصحيح","","",""
+"deck","s14.rows[4][1]","Add visible text inside the button, or failing that aria-label=""…"" describing the action.","Ajouter un texte visible dans le bouton, ou à défaut aria-label=""…"" décrivant l’action.","أضف نصًا مرئيًا داخل الزر، وإلا فأضف ⁅aria-label=""…""⁆ يصف الإجراء.","","",""
+"deck","s14.rows[5][0]","Standards","Référentiels","المعايير","","",""
+"deck","s14.rows[5][1]","WCAG 4.1.2 Name, Role, Value (A) · RGAA 7.1, 11.9","WCAG 4.1.2 Nom, rôle et valeur (A) · RGAA 7.1, 11.9","WCAG 4.1.2 الاسم، الدور، القيمة (A) · RGAA 7.1، 11.9","","",""
+"deck","s14.rows[6][0]","For the developer","Pour le développeur","للمطوّر","","",""
+"deck","s14.rows[6][1]","axe rule button-name, HTML of the element, axe diagnostic, link to the documentation","Règle axe button-name, HTML de l’élément, diagnostic d’axe, lien vers la documentation","قاعدة axe ‏button-name، شيفرة HTML للعنصر، تشخيص axe، رابط إلى التوثيق","","",""
+"deck","s14.imageAlt","Zoomed screenshot: the ⚙ icon button without a name, outlined in red, right next to the “Search” button","Capture zoomée : le bouton icône ⚙ sans nom, encadré en rouge, juste à droite du bouton « Rechercher »","لقطة شاشة مكبَّرة: زر الأيقونة ⚙ بدون اسم، محاط بإطار أحمر، بجوار زر «بحث» مباشرة","","",""
+"deck","s14.imageCaption","Zoomed screenshot attached to the report, one per new defect.","Capture zoomée jointe au rapport, une par nouveau défaut.","لقطة شاشة مكبَّرة مرفقة بالتقرير، واحدة لكل عيب جديد.","","",""
+"deck","s14.howTitle","How it is produced","Comment c’est produit","كيف تُنتَج","","",""
+"deck","s14.how[0]","A catalogue of 47 axe rules explained in English, French and Arabic, versioned in the repository","Un catalogue de 47 règles axe expliquées en anglais, en français et en arabe, versionné dans le dépôt","دليل يشرح 47 قاعدة من axe بالإنجليزية والفرنسية والعربية، مُدرَج في المستودع مع تاريخ إصداراته","","",""
+"deck","s14.how[1]","The “Where” is computed in the page: nature, text read, neighbour, section","Le « Où » est calculé dans la page : nature, texte lu, voisin, section","«الموضع» يُحسب داخل الصفحة: الطبيعة، النص المقروء، العنصر المجاور، القسم","","",""
+"deck","s14.how[2]","The same sheet in the failure message, in Allure and in the GitHub summary","La même fiche dans le message d’échec, Allure et le résumé GitHub","البطاقة نفسها في رسالة الفشل وفي Allure وفي ملخص GitHub","","",""
+"deck","s14.how[3].t","RGAA mappings to be reviewed by an expert","Correspondances RGAA à faire relire par un expert","مقابلات RGAA يجب أن يراجعها خبير","","",""
+"deck","s14.notes","Before, a defect was shown as “button-name, critical, WCAG 4.1.2, dot secondary”: understandable for a developer who knows the tool, opaque for everyone else.
+Since version 0.1.1, every new defect produces a plain-language sheet. It says what the problem is, where it is in terms you can find on screen, who is affected, the severity, how to fix it and the WCAG and RGAA criteria. The technical details remain available for the developer.
+On the right, the zoomed screenshot attached to the report: you immediately see the button at fault, next to “Search”.
+These explanations come from a catalogue of 47 rules, versioned in the repository and protected by tests. One point of attention: the mappings to the RGAA criteria are indicative and must be reviewed by an expert before any contractual use.","Avant, un défaut s'affichait sous la forme « button-name, critical, WCAG 4.1.2, point secondary » : compréhensible pour un développeur qui connaît l'outil, opaque pour tous les autres.
+Depuis la version 0.1.1, chaque nouveau défaut produit une fiche en français. Elle dit quel est le problème, où il se trouve en des termes qu'on retrouve à l'écran, qui est gêné, la gravité, comment corriger et les critères WCAG et RGAA. Les détails techniques restent disponibles pour le développeur.
+À droite, la capture zoomée jointe au rapport : on voit immédiatement le bouton en cause, à côté de « Rechercher ».
+Ces explications viennent d'un catalogue de 47 règles, versionné dans le dépôt et protégé par des tests. Un point d'attention : les correspondances avec les critères RGAA sont indicatives et doivent être relues par un expert avant tout usage contractuel.","في السابق، كان العيب يظهر بصيغة «button-name, critical, WCAG 4.1.2, نقطة secondary»: مفهوم لمطوّر يعرف الأداة، غامض لكل الآخرين.
+منذ الإصدار 0.1.1، كل عيب جديد يُنتج بطاقة بلغة بسيطة. تقول ما هي المشكلة، وأين توجد بعبارات يمكن العثور عليها في الشاشة، ومن المتضرّر، والخطورة، وكيف نصحّحها، ومعايير WCAG وRGAA. وتبقى التفاصيل التقنية متاحة للمطوّر.
+على اليسار، لقطة الشاشة المكبَّرة المرفقة بالتقرير: نرى فورًا الزر المعني، بجوار «بحث».
+تأتي هذه الشروح من دليل يضم 47 قاعدة، مُدرَج في المستودع ومحمي باختبارات، وهو متاح الآن بثلاث لغات. نقطة انتباه: المقابلات مع معايير RGAA إرشادية ويجب أن يراجعها خبير قبل أي استعمال تعاقدي.","","",""
+"deck","s15.title","Proposal: compliant and trapped pages, per level","Proposition : pages conformes et pages piégées, par niveau","مقترح: صفحات مطابقة وصفحات مُفخَّخة، لكل مستوى","","",""
+"deck","s15.compliant","Compliant pages","Pages conformes","صفحات مطابقة","","",""
+"deck","s15.trapped","Trapped pages (twins)","Pages piégées (jumelles)","صفحات مُفخَّخة (توائم)","","",""
+"deck","s15.ok","10 {level} criteria met","10 critères {level} respectés","10 معايير {level} مستوفاة","","",""
+"deck","s15.ko","5 {level} defects planted","5 défauts {level} provoqués","5 عيوب {level} مزروعة","","",""
+"deck","s15.leadIn","Principle: ","Principe : ","المبدأ: ","","",""
+"deck","s15.text","each trapped page is a copy of a compliant page, with 5 targeted defects. We decide in advance who must detect each defect: axe, a dedicated Playwright test, or only a human. The pilot then measures the gap between what was expected and what was observed.","chaque page piégée est la copie d’une page conforme, avec 5 défauts ciblés. On décide à l’avance qui doit détecter chaque défaut : axe, un test Playwright dédié, ou seulement un humain. Le pilote mesure ensuite l’écart entre l’attendu et l’observé.","كل صفحة مُفخَّخة نسخة من صفحة مطابقة، مع 5 عيوب مستهدفة. نقرر مسبقًا من يجب أن يكتشف كل عيب: axe، أو اختبار Playwright مخصَّص، أو شخص فقط. ثم يقيس المشروع التجريبي الفارق بين المنتظَر والمُلاحَظ.","","",""
+"deck","s15.notes","Here is the proposal, which takes up exactly your idea.
+For each level, two sets of pages. Compliant pages, which meet the ten selected criteria. And twin pages, identical but with five targeted defects of that level planted in them.
+The benefit of twins: we do not multiply pages. We start from the compliant page and break it in a controlled way, which allows a direct comparison.
+And above all, for each defect, we decide in advance who is supposed to detect it: axe, a Playwright test written for it, or only a human. The pilot then becomes a measurement: what we expected from the test chain, against what it actually found.","Voici la proposition, qui reprend exactement votre idée.
+Pour chaque niveau, deux jeux de pages. Des pages conformes, qui respectent les dix critères retenus. Et des pages jumelles, identiques mais dans lesquelles on provoque cinq défauts ciblés de ce niveau.
+L'intérêt des jumelles : on ne multiplie pas les pages. On part de la page conforme et on la casse de façon contrôlée, ce qui permet de comparer directement.
+Et surtout, pour chaque défaut, on décide à l'avance qui est censé le détecter : axe, un test Playwright écrit pour ça, ou seulement un humain. Le pilote devient alors une mesure : ce qu'on attendait de la chaîne de test, contre ce qu'elle a réellement trouvé.","هذا هو المقترح، وهو يتبنّى فكرتكم بالضبط.
+لكل مستوى، مجموعتان من الصفحات. صفحات مطابقة، تستوفي المعايير العشرة المختارة. وصفحات توائم، مماثلة لكن زُرعت فيها خمسة عيوب مستهدفة من ذلك المستوى.
+فائدة التوائم: لا نضاعف الصفحات. ننطلق من الصفحة المطابقة ونكسرها بطريقة مضبوطة، مما يتيح مقارنة مباشرة.
+والأهم، لكل عيب نقرر مسبقًا من يُفترض أن يكتشفه: axe، أو اختبار Playwright مكتوب لهذا الغرض، أو شخص فقط. يصبح المشروع التجريبي حينها أداة قياس: ما انتظرناه من سلسلة الاختبار، مقابل ما وجدته فعلًا.","","",""
+"deck","s16.title","The 15 targeted defects and who must detect them","Les 15 défauts ciblés et qui doit les détecter","العيوب الخمسة عشر المستهدفة ومن يجب أن يكتشفها","","",""
+"deck","s16.detector.axe","axe","axe","axe","","",""
+"deck","s16.detector.pw","Playwright test","test Playwright","اختبار Playwright","","",""
+"deck","s16.detector.man","human","humain","شخص","","",""
+"deck","s16.head[0]","Lvl","Niv.","مستوى","","",""
+"deck","s16.head[1]","WCAG","Critère","WCAG","","",""
+"deck","s16.head[2]","Defect planted","Défaut provoqué","العيب المزروع","","",""
+"deck","s16.head[3]","Expected detector","Détecteur attendu","المكتشِف المنتظَر","","",""
+"deck","s16.defects[0]","Informative image without an alternative","Image informative sans alternative","صورة ذات معلومة بدون بديل","","",""
+"deck","s16.defects[1]","Icon button without an accessible name","Bouton icône sans nom accessible","زر أيقونة بدون اسم قابل للوصول","","",""
+"deck","s16.defects[2]","Page without a title","Page sans titre","صفحة بدون عنوان","","",""
+"deck","s16.defects[3]","Modal window that traps the focus","Fenêtre modale qui piège le focus","نافذة منبثقة تحبس التركيز","","",""
+"deck","s16.defects[4]","Field with placeholder text only, no label","Champ avec texte indicatif seul, sans étiquette","حقل بنص نائب فقط، بدون تسمية","","",""
+"deck","s16.defects[5]","Grey text at 3:1","Texte gris à 3:1","نص رمادي بتباين 3:1","","",""
+"deck","s16.defects[6]","Invalid autocomplete on the email field","autocomplete invalide sur l’e-mail","إكمال تلقائي غير صالح على حقل البريد الإلكتروني","","",""
+"deck","s16.defects[7]","Horizontal scrolling at 320 px","Défilement horizontal à 320 px","تمرير أفقي بعرض 320 px","","",""
+"deck","s16.defects[8]","Hidden focus (outline: none)","Focus masqué (outline: none)","تركيز مخفي (outline: none)","","",""
+"deck","s16.defects[9]","Result message not announced","Message de résultat non annoncé","رسالة نتيجة غير مُعلَنة","","",""
+"deck","s16.defects[10]","Text at 5:1 (AA compliant, not AAA)","Texte à 5:1 (conforme AA, pas AAA)","نص بتباين 5:1 (مطابق لـ AA، لا لـ AAA)","","",""
+"deck","s16.defects[11]","Several “Read more” links to different pages","Plusieurs liens « En savoir plus » vers des pages différentes","عدة روابط «اقرأ المزيد» إلى صفحات مختلفة","","",""
+"deck","s16.defects[12]","Clickable targets of 30 px","Cibles cliquables de 30 px","أهداف قابلة للنقر بحجم 30 px","","",""
+"deck","s16.defects[13]","Unexplained abbreviation","Abréviation non expliquée","اختصار غير مشروح","","",""
+"deck","s16.defects[14]","Session limited to 5 minutes","Session limitée à 5 minutes","جلسة محدودة بخمس دقائق","","",""
+"deck","s16.note","Expected result: axe {axe} defects out of {total}, dedicated Playwright tests {pw}, human only {man}. Pilot v0.2 will confirm or correct these forecasts.","Résultat attendu : axe {axe} défauts sur {total}, tests Playwright dédiés {pw}, humain seul {man}. Le pilote v0.2 confirmera ou corrigera ces prévisions.","النتيجة المنتظَرة: axe ‏{axe} عيوب من {total}، واختبارات Playwright المخصَّصة {pw}، والإنسان وحده {man}. سيؤكد الإصدار 0.2 هذه التوقعات أو يصحّحها.","","",""
+"deck","s16.notes","Here are the fifteen defects I propose to plant, five per level.
+For each one, the right-hand column says who should detect it. This is deliberate: we mix defects that the tool sees, defects that a specific Playwright test can see, such as horizontal scrolling at 320 pixels or a hidden focus, and defects that only a human can judge, such as a result message that is not announced to the screen reader.
+Forecast: axe would find seven out of fifteen, dedicated tests four, and four would remain for the manual check.
+It is a forecast: pilot v0.2 will be used precisely to confirm or correct it.","Voici les quinze défauts que je propose de provoquer, cinq par niveau.
+Pour chacun, la colonne de droite dit qui devrait le détecter. Ce n'est pas un hasard : on mélange volontairement des défauts que l'outil voit, des défauts qu'un test Playwright spécifique peut voir, comme un défilement horizontal à 320 pixels ou un focus masqué, et des défauts que seul un humain peut juger, comme un message de résultat qui n'est pas annoncé au lecteur d'écran.
+Prévision : axe en trouverait sept sur quinze, les tests dédiés quatre, et quatre resteraient pour la vérification manuelle.
+C'est une prévision : le pilote v0.2 servira justement à la confirmer ou à la corriger.","هذه هي العيوب الخمسة عشر التي أقترح زرعها، خمسة لكل مستوى.
+لكل عيب، يقول العمود الأخير من يجب أن يكتشفه. وهذا مقصود: نمزج عيوبًا تراها الأداة، وعيوبًا يراها اختبار Playwright محدد، مثل التمرير الأفقي بعرض 320 بكسل أو التركيز المخفي، وعيوبًا لا يحكم عليها إلا إنسان، مثل رسالة نتيجة لا تُعلَن لقارئ الشاشة.
+التوقع: سيجد axe سبعة من خمسة عشر، والاختبارات المخصَّصة أربعة، وستبقى أربعة للفحص اليدوي.
+إنه توقع: سيُستعمل الإصدار 0.2 بالضبط لتأكيده أو تصحيحه.","","",""
+"deck","s17.title","What pilot v0.2 will measure","Ce que le pilote v0.2 mesurera","ما الذي سيقيسه الإصدار 0.2","","",""
+"deck","s17.series[0]","axe","axe","axe","","",""
+"deck","s17.series[1]","Dedicated Playwright test","Test Playwright dédié","اختبار Playwright مخصَّص","","",""
+"deck","s17.series[2]","Human only","Humain seul","الإنسان وحده","","",""
+"deck","s17.chartTitle","Expected detection of the 5 planted defects per level","Détection attendue des 5 défauts provoqués par niveau","الاكتشاف المنتظَر للعيوب الخمسة المزروعة في كل مستوى","","",""
+"deck","s17.indicatorsTitle","Indicators produced on every run","Indicateurs produits à chaque exécution","مؤشرات تُنتَج في كل تشغيل","","",""
+"deck","s17.bullets[0].b","False positives: ","Faux positifs : ","الإنذارات الكاذبة: ","","",""
+"deck","s17.bullets[0].t","alerts on compliant pages. Expected: 0.","alertes sur les pages conformes. Attendu : 0.","تنبيهات على الصفحات المطابقة. المنتظَر: 0.","","",""
+"deck","s17.bullets[1].b","Detection rate: ","Taux de détection : ","نسبة الاكتشاف: ","","",""
+"deck","s17.bullets[1].t","defects found out of defects planted, per level and per tool.","défauts trouvés sur défauts provoqués, par niveau et par outil.","العيوب المُكتشَفة من العيوب المزروعة، لكل مستوى ولكل أداة.","","",""
+"deck","s17.bullets[2].b","Gap with the forecast: ","Écart à la prévision : ","الفارق مع التوقع: ","","",""
+"deck","s17.bullets[2].t","an “axe” defect that is not detected is a surprise to analyse.","un défaut « axe » non détecté est une surprise à analyser.","عيب «axe» لم يُكتشف مفاجأة يجب تحليلها.","","",""
+"deck","s17.bullets[3].b","Remaining manual effort: ","Reste à charge manuel : ","الجهد اليدوي المتبقي: ","","",""
+"deck","s17.bullets[3].t","the list of criteria that only the human review covers, which serves as an audit grid.","la liste des critères que seule la revue humaine couvre, qui sert de grille d’audit.","قائمة المعايير التي لا تغطيها إلا المراجعة البشرية، وهي تصلح كشبكة تدقيق.","","",""
+"deck","s17.notes","What pilot v0.2 will produce, on every run.
+The chart shows the forecast per level: you can see that the human share grows as the level goes up.
+Four indicators. False positives: the tool must not report anything on compliant pages. Detection rate: how many planted defects are found, per level and per tool. Gap with the forecast: if a defect we thought axe could detect goes unnoticed, that is information. And the remaining manual effort: the exact list of what the human review must cover.
+This last point is the most useful for a real project: it says exactly where to put the manual effort.","Ce que le pilote v0.2 produira, à chaque exécution.
+Le graphique montre la prévision par niveau : on voit que la part de l'humain augmente quand le niveau monte.
+Quatre indicateurs. Les faux positifs : l'outil ne doit rien signaler sur les pages conformes. Le taux de détection : combien de défauts provoqués sont trouvés, par niveau et par outil. L'écart à la prévision : si un défaut qu'on pensait détectable par axe passe inaperçu, c'est une information. Et le reste à charge manuel : la liste exacte de ce que la revue humaine doit couvrir.
+Ce dernier point est le plus utile pour un projet réel : il dit précisément où mettre l'effort manuel.","ما الذي سيُنتجه الإصدار 0.2، في كل تشغيل.
+يُظهر الرسم التوقع لكل مستوى: نرى أن حصة الإنسان تكبر كلما ارتفع المستوى.
+أربعة مؤشرات. الإنذارات الكاذبة: يجب ألا تُبلغ الأداة عن أي شيء في الصفحات المطابقة. نسبة الاكتشاف: كم من العيوب المزروعة وُجد، لكل مستوى ولكل أداة. الفارق مع التوقع: إذا مرّ عيب ظننا أن axe يستطيع اكتشافه دون أن يُلاحَظ، فتلك معلومة. والجهد اليدوي المتبقي: القائمة الدقيقة لما يجب أن تغطيه المراجعة البشرية.
+هذه النقطة الأخيرة هي الأكثر فائدة لمشروع حقيقي: تقول بالضبط أين يجب وضع الجهد اليدوي.","","",""
+"deck","s18.title","The human part: assistive technologies","La part humaine : les technologies d’assistance","الجانب البشري: التكنولوجيات المساعِدة","","",""
+"deck","s18.head[0]","Assistive technology","Technologie d’assistance","التكنولوجيا المساعِدة","","",""
+"deck","s18.head[1]","Used by","Utilisée par","يستعملها","","",""
+"deck","s18.head[2]","What it helps to check","Ce qu’elle permet de vérifier","ما الذي تساعد على فحصه","","",""
+"deck","s18.rows[0][0]","Screen reader: NVDA, JAWS, VoiceOver, TalkBack","Lecteur d’écran : NVDA, JAWS, VoiceOver, TalkBack","قارئ الشاشة: NVDA، JAWS، VoiceOver، TalkBack","","",""
+"deck","s18.rows[0][1]","blind or severely sight-impaired people","personnes aveugles ou très malvoyantes","الأشخاص المكفوفون أو ضعاف البصر بشدة","","",""
+"deck","s18.rows[0][2]","reading order, element names, announcement of errors and results","ordre de lecture, noms des éléments, annonce des erreurs et des résultats","ترتيب القراءة، أسماء العناصر، الإعلان عن الأخطاء والنتائج","","",""
+"deck","s18.rows[1][0]","Braille display","Plage braille","جهاز برايل","","",""
+"deck","s18.rows[1][1]","blind and deafblind people","personnes aveugles, sourdaveugles","الأشخاص المكفوفون والصمّ المكفوفون","","",""
+"deck","s18.rows[1][2]","the same information, in braille","les mêmes informations, en braille","المعلومات نفسها، بطريقة برايل","","",""
+"deck","s18.rows[2][0]","Magnifier, zoom 200 to 400 %","Loupe, zoom 200 à 400 %","المكبِّر، تكبير من 200 إلى 400 %","","",""
+"deck","s18.rows[2][1]","partially sighted people","personnes malvoyantes","الأشخاص ضعاف البصر","","",""
+"deck","s18.rows[2][2]","lost or overlapping content","contenus perdus ou qui se chevauchent","محتوى مفقود أو متراكب","","",""
+"deck","s18.rows[3][0]","Keyboard only","Clavier seul","لوحة المفاتيح فقط","","",""
+"deck","s18.rows[3][1]","people with motor impairments","handicap moteur","الأشخاص ذوو الإعاقة الحركية","","",""
+"deck","s18.rows[3][2]","traps, focus order and visibility","pièges, ordre et visibilité du focus","الحبس، ترتيب التركيز وظهوره","","",""
+"deck","s18.rows[4][0]","Voice control","Commande vocale","التحكم الصوتي","","",""
+"deck","s18.rows[4][1]","people with motor impairments","handicap moteur","الأشخاص ذوو الإعاقة الحركية","","",""
+"deck","s18.rows[4][2]","buttons that cannot be named by voice","boutons impossibles à nommer à la voix","أزرار لا يمكن تسميتها بالصوت","","",""
+"deck","s18.leadIn","Proposal: ","Proposition : ","المقترح: ","","",""
+"deck","s18.text","about 30 minutes per critical journey, with the grid in the repository (docs/manual-verification.md). These tests are run on a Windows PC or a Mac: Codespaces cannot run a screen reader.","environ 30 minutes par parcours critique, avec la grille du dépôt (docs/manual-verification.fr.md). Ces essais se font sur un poste Windows ou un Mac : Codespaces ne peut pas faire tourner un lecteur d’écran.","حوالي 30 دقيقة لكل مسار حرج، باستعمال الشبكة الموجودة في المستودع (docs/manual-verification.md). تُجرى هذه الاختبارات على حاسوب بنظام Windows أو Mac: لا يمكن تشغيل قارئ شاشة في Codespaces.","","",""
+"deck","s18.notes","The human part, with assistive technologies. These are the tools that people with disabilities use to browse.
+The screen reader reads the page aloud; it is the most revealing test: you immediately hear whether an error is announced or not.
+The magnifier and zoom show what breaks when you enlarge. Keyboard only reveals traps. Voice control shows the buttons that cannot be named.
+Proposal: half an hour per critical journey, with the grid in the repository. And these tests are run on a real computer, not in Codespaces.","La part humaine, avec les technologies d'assistance. Ce sont les outils qu'utilisent les personnes en situation de handicap pour naviguer.
+Le lecteur d'écran lit la page à voix haute ; c'est le test le plus révélateur : on entend tout de suite si une erreur est annoncée ou non.
+La loupe et le zoom montrent ce qui se casse quand on agrandit. Le clavier seul révèle les pièges. La commande vocale montre les boutons qu'on ne peut pas nommer.
+Proposition : une demi-heure par parcours critique, avec la grille du dépôt. Et ces essais se font sur un vrai poste, pas dans Codespaces.","الجانب البشري، مع التكنولوجيات المساعِدة. هذه هي الأدوات التي يستعملها الأشخاص ذوو الإعاقة للتصفح.
+قارئ الشاشة يقرأ الصفحة بصوت عالٍ؛ وهو الاختبار الأكثر كشفًا: نسمع فورًا هل أُعلن عن الخطأ أم لا.
+المكبِّر والتكبير يُظهران ما ينكسر عند التكبير. لوحة المفاتيح وحدها تكشف حالات الحبس. والتحكم الصوتي يُظهر الأزرار التي لا يمكن تسميتها.
+المقترح: نصف ساعة لكل مسار حرج، باستعمال الشبكة الموجودة في المستودع. وتُجرى هذه الاختبارات على حاسوب حقيقي، لا في Codespaces.","","",""
+"deck","s19.title","Proposed next steps","Suites proposées","الخطوات المقبلة المقترحة","","",""
+"deck","s19.body","Decision expected: launch v0.2 of the pilot","Décision attendue : lancer la v0.2 du pilote","القرار المنتظَر: إطلاق الإصدار 0.2 من المشروع التجريبي","","",""
+"deck","s19.next[0].h","Trapped pages","Pages piégées","صفحات مُفخَّخة","","",""
+"deck","s19.next[0].d","Create the twin pages with the 15 targeted defects and the 4 dedicated Playwright tests","Créer les pages jumelles avec les 15 défauts ciblés et les 4 tests Playwright dédiés","إنشاء الصفحات التوائم بالعيوب الخمسة عشر المستهدفة واختبارات Playwright الأربعة المخصَّصة","","",""
+"deck","s19.next[1].h","Measure","Mesurer","القياس","","",""
+"deck","s19.next[1].d","Compare expected and observed detection, per level and per tool","Comparer la détection attendue et la détection observée, par niveau et par outil","مقارنة الاكتشاف المنتظَر بالاكتشاف المُلاحَظ، لكل مستوى ولكل أداة","","",""
+"deck","s19.next[2].h","CX evaluation","Évaluation CX","تقييم CX","","",""
+"deck","s19.next[2].d","Manual pass on the same build, record filled in, gaps classified","Passage manuel sur le même build, fiche remplie, écarts classés","مرور يدوي على البناء نفسه، مع ملء البطاقة وتصنيف الفوارق","","",""
+"deck","s19.next[3].h","Arabic review","Relecture de l'arabe","مراجعة العربية","","",""
+"deck","s19.next[3].d","Native review of the Arabic tables by colleagues in Morocco","Relecture native des tables arabes par les collègues au Maroc","مراجعة الجداول العربية من طرف متحدثين أصليين، زملاء في المغرب","","",""
+"deck","s19.next[4].h","Expert review","Revue d'expert","مراجعة خبير","","",""
+"deck","s19.next[4].d","Have the RGAA mappings reviewed, then run the manual grid","Faire relire les correspondances RGAA, puis dérouler la grille manuelle","مراجعة مقابلات RGAA، ثم تطبيق الشبكة اليدوية","","",""
+"deck","s19.notes","To conclude, the decision expected is to launch version 0.2 of the pilot.
+Five steps. One: create the trapped pages, twins of the compliant pages, with the fifteen defects, and write the four Playwright tests dedicated to what axe does not see but a script can measure. Two: measure the gap between the forecast detection and the actual detection. Three: have the Customer Experience team run its manual evaluation on the same build, with the environment record, and classify every gap. Four: have the Arabic tables reviewed by our colleagues in Morocco. Five: have an expert review the RGAA mappings of the explanation catalogue, then run the human review on what remains.
+In the end, we will know precisely, level by level and language by language, what automation covers and where the manual effort must go. That is exactly the information missing today to size accessibility on a real project.","Pour conclure, la décision attendue est de lancer la version 0.2 du pilote.
+Cinq étapes. Un : créer les pages piégées, jumelles des pages conformes, avec les quinze défauts, et écrire les quatre tests Playwright dédiés à ce qu'axe ne voit pas mais qu'un script peut mesurer. Deux : mesurer l'écart entre la détection prévue et la détection réelle. Trois : faire dérouler par l'équipe Customer Experience son évaluation manuelle sur le même build, avec la fiche d'environnement, et classer chaque écart. Quatre : faire relire les tables arabes par nos collègues au Maroc. Cinq : faire relire par un expert les correspondances RGAA du catalogue d'explications, puis dérouler la revue humaine sur ce qui reste.
+Au final, nous saurons précisément, niveau par niveau et langue par langue, ce que l'automatisation couvre et où doit porter l'effort manuel. C'est exactement l'information qui manque aujourd'hui pour dimensionner l'accessibilité sur un vrai projet.","في الختام، القرار المنتظَر هو إطلاق الإصدار 0.2 من المشروع التجريبي.
+خمس خطوات. أولًا: إنشاء الصفحات المُفخَّخة، توائم الصفحات المطابقة، بالعيوب الخمسة عشر، وكتابة اختبارات Playwright الأربعة المخصَّصة لما لا يراه axe لكن يستطيع سكربت قياسه. ثانيًا: قياس الفارق بين الاكتشاف المتوقَّع والاكتشاف الفعلي. ثالثًا: أن يُجري فريق تجربة العملاء تقييمه اليدوي على البناء نفسه، مع بطاقة البيئة، وأن يصنّف كل فارق. رابعًا: مراجعة الجداول العربية من طرف زملائنا في المغرب. خامسًا: أن يراجع خبير مقابلات RGAA في دليل الشروح، ثم إجراء المراجعة البشرية على ما تبقّى.
+في النهاية، سنعرف بدقة، مستوى بمستوى ولغة بلغة، ما الذي تغطيه الأتمتة وأين يجب أن يتجه الجهد اليدوي. وهذه بالضبط المعلومة التي تنقصنا اليوم لتقدير حجم عمل إمكانية الوصول في مشروع حقيقي.","","",""
+"deck","s20.title","Third language: Arabic, written right to left","Troisième langue : l'arabe, écrit de droite à gauche","لغة ثالثة: العربية، تُكتب من اليمين إلى اليسار","","",""
+"deck","s20.changesTitle","What right to left changes","Ce que change le sens de droite à gauche","ما الذي يغيّره الاتجاه من اليمين إلى اليسار","","",""
+"deck","s20.changes[0].b","Direction set by the server: ","Sens fixé par le serveur : ","اتجاه يحدّده الخادم: ","","",""
+"deck","s20.changes[0].t","lang=""ar"" and dir=""rtl"" on the page before any script runs (WCAG 3.1.1).","lang=""ar"" et dir=""rtl"" sur la page avant tout script (WCAG 3.1.1).","⁅lang=""ar""⁆ و⁅dir=""rtl""⁆ على الصفحة قبل تنفيذ أي سكربت (WCAG 3.1.1).","","",""
+"deck","s20.changes[1].b","Mirrored layout: ","Mise en page inversée : ","تخطيط معكوس: ","","",""
+"deck","s20.changes[1].t","header, menus, forms and tables start on the right, thanks to CSS logical properties.","en-tête, menus, formulaires et tableaux commencent à droite, grâce aux propriétés CSS logiques.","الترويسة والقوائم والاستمارات والجداول تبدأ من اليمين، بفضل خصائص CSS المنطقية.","","",""
+"deck","s20.changes[2].b","Isolated values: ","Valeurs isolées : ","قيم معزولة: ","","",""
+"deck","s20.changes[2].t","tracking numbers, email addresses and search terms keep their left-to-right order.","numéros de suivi, adresses e-mail et termes recherchés gardent leur ordre de gauche à droite.","أرقام التتبع وعناوين البريد الإلكتروني وعبارات البحث تحافظ على ترتيبها من اليسار إلى اليمين.","","",""
+"deck","s20.changes[3].b","Six plural forms: ","Six formes de pluriel : ","ست صيغ للجمع: ","","",""
+"deck","s20.changes[3].t","Arabic distinguishes zero, one, two, a few, many and other; every message covers them.","l'arabe distingue zéro, un, deux, quelques, beaucoup et autre ; chaque message les couvre.","تميّز العربية بين الصفر والمفرد والمثنى والقليل والكثير والباقي؛ وكل رسالة تغطيها.","","",""
+"deck","s20.changes[4].b","Moroccan conventions (ar-MA): ","Conventions marocaines (ar-MA) : ","أعراف مغربية (ar-MA): ","","",""
+"deck","s20.changes[4].t","Latin digits and Maghreb month names, chosen for the reviewers in Morocco.","chiffres latins et noms de mois du Maghreb, choisis pour les relecteurs au Maroc.","أرقام لاتينية وأسماء أشهر مغاربية، اختيرت من أجل المراجعين في المغرب.","","",""
+"deck","s20.resultsTitle","What the tests show","Ce que montrent les tests","ما الذي تُظهره الاختبارات","","",""
+"deck","s20.results[0].b","Same defects: ","Mêmes défauts : ","العيوب نفسها: ","","",""
+"deck","s20.results[0].t","the 13 journey steps give the same rules, elements and severities as in English and French.","les 13 étapes des parcours donnent les mêmes règles, éléments et gravités qu'en anglais et en français.","تعطي خطوات المسارات الـ13 القواعد والعناصر ودرجات الخطورة نفسها كما في الإنجليزية والفرنسية.","","",""
+"deck","s20.results[1].b","6 new checks: ","6 nouvelles vérifications : ","6 فحوص جديدة: ","","",""
+"deck","s20.results[1].t","direction, mirroring, no horizontal scrolling, arrow keys in the tabs, isolation, tool gap.","sens, inversion, absence de défilement horizontal, flèches dans les onglets, isolation, limite de l'outil.","الاتجاه، الانعكاس، غياب التمرير الأفقي، الأسهم في التبويبات، العزل، قصور الأداة.","","",""
+"deck","s20.results[2].t","Finding: axe-core skipped the contrast of Arabic text, taken for icons. The pilot now checks it.","Constat : axe-core ignorait le contraste du texte arabe, pris pour des icônes. Le pilote le vérifie désormais.","ملاحظة: كان axe-core يتجاهل تباين النص العربي، ظانًّا أنه أيقونات. صار المشروع التجريبي يفحصه.","","",""
+"deck","s20.results[3].b","Translations: ","Traductions : ","الترجمات: ","","",""
+"deck","s20.results[3].t","draft, to be reviewed by native speakers in Morocco.","version de travail, à relire par des locuteurs natifs au Maroc.","مسودة، تنتظر المراجعة من متحدثين أصليين في المغرب.","","",""
+"deck","s20.notes","The portal, the tests, the reports and this presentation now exist in a third language: Arabic, which is written from right to left.
+Right to left is not only a translation. The server declares the language and the direction before any script runs. The whole layout is mirrored: the logo, the menus and the form labels start on the right. Values that are always written left to right, such as a tracking number or an email address, are isolated so that they keep their order. And Arabic has six plural forms, against two in English: every message covers them.
+We chose Moroccan conventions, Latin digits and Maghreb month names, because the native review will be done by colleagues in Morocco. It is a one-line setting if another audience is targeted.
+The result: on the 13 steps of the journeys, the Arabic site has exactly the same defects as the English and French sites. Six checks specific to right to left were added.
+And one real finding: axe-core did not check the contrast of Arabic text. Its heuristic for icon fonts takes joined Arabic letters for icons and skips them. Without a complement, a contrast defect in Arabic would go unnoticed. The pilot now checks these texts with axe's own colour functions, and a diagnostic test will tell us if a future version of axe fixes it.
+The translations are a draft: they will be reviewed by native speakers before any use.","Le portail, les tests, les rapports et cette présentation existent maintenant dans une troisième langue : l'arabe, qui s'écrit de droite à gauche.
+Le sens de droite à gauche n'est pas qu'une traduction. Le serveur déclare la langue et le sens avant tout script. Toute la mise en page est inversée : le logo, les menus et les libellés des formulaires commencent à droite. Les valeurs qui s'écrivent toujours de gauche à droite, comme un numéro de suivi ou une adresse e-mail, sont isolées pour garder leur ordre. Et l'arabe a six formes de pluriel, contre deux en français : chaque message les couvre.
+Nous avons choisi les conventions marocaines, chiffres latins et noms de mois du Maghreb, parce que la relecture native sera faite par des collègues au Maroc. C'est un réglage d'une ligne si un autre public est visé.
+Résultat : sur les 13 étapes des parcours, le site arabe a exactement les mêmes défauts que les sites anglais et français. Six vérifications propres au sens de droite à gauche ont été ajoutées.
+Et un vrai constat : axe-core ne vérifiait pas le contraste du texte arabe. Son heuristique de détection des polices d'icônes prend les lettres arabes liées pour des icônes et les ignore. Sans complément, un défaut de contraste en arabe passerait inaperçu. Le pilote vérifie désormais ces textes avec les fonctions de couleur d'axe lui-même, et un test de diagnostic nous dira si une future version d'axe corrige ce point.
+Les traductions sont une version de travail : elles seront relues par des locuteurs natifs avant tout usage.","أصبحت البوابة والاختبارات والتقارير وهذا العرض متاحة الآن بلغة ثالثة: العربية، التي تُكتب من اليمين إلى اليسار.
+الاتجاه من اليمين إلى اليسار ليس مجرد ترجمة. يُعلن الخادم اللغة والاتجاه قبل تنفيذ أي سكربت. والتخطيط كله معكوس: الشعار والقوائم وتسميات الاستمارات تبدأ من اليمين. والقيم التي تُكتب دائمًا من اليسار إلى اليمين، مثل رقم التتبع أو عنوان البريد الإلكتروني، معزولة حتى تحافظ على ترتيبها. وللعربية ست صيغ للجمع، مقابل اثنتين في الإنجليزية: وكل رسالة تغطيها.
+اخترنا الأعراف المغربية، أرقامًا لاتينية وأسماء أشهر مغاربية، لأن المراجعة سيُجريها زملاء في المغرب. وهو إعداد من سطر واحد إذا استُهدف جمهور آخر.
+النتيجة: في خطوات المسارات الـ13، يحتوي الموقع العربي على العيوب نفسها بالضبط التي يحتوي عليها الموقعان الإنجليزي والفرنسي. وأُضيفت ستة فحوص خاصة بالاتجاه من اليمين إلى اليسار.
+وملاحظة حقيقية: لم يكن axe-core يفحص تباين النص العربي. فطريقته في رصد خطوط الأيقونات تظن أن الحروف العربية المتصلة أيقونات فتتجاهلها. وبدون مُكمِّل، كان عيب تباين في العربية سيمرّ دون أن يُلاحَظ. صار المشروع التجريبي يفحص هذه النصوص بدوال الألوان الخاصة بـ axe نفسه، وسيُخبرنا اختبار تشخيصي إذا صحّح إصدار مستقبلي من axe هذه النقطة.
+الترجمات مسودة: ستُراجَع من طرف متحدثين أصليين قبل أي استعمال.","","",""
+"deck","s21.title","Comparing with a manual evaluation (CX team)","Confronter à une évaluation manuelle (équipe CX)","المقارنة مع تقييم يدوي (فريق تجربة العملاء CX)","","",""
+"deck","s21.steps[0].h","Same build","Même build","البناء نفسه","","",""
+"deck","s21.steps[0].d","The site runs in a GitHub Codespace whose port is made public. The footer shows “Version · commit”, and the Allure report shows the same value.","Le site tourne dans un Codespace GitHub dont le port est rendu public. Le pied de page affiche « Version · commit », et le rapport Allure la même valeur.","يعمل الموقع في GitHub Codespace جُعل منفذه عامًا. يعرض تذييل الصفحة «الإصدار · الإيداع»، ويعرض تقرير Allure القيمة نفسها.","","",""
+"deck","s21.steps[1].h","Known conditions","Conditions connues","ظروف معروفة","","",""
+"deck","s21.steps[1].d","The evaluator fills in a record per session: browser and exact version, system, extensions, zoom, fonts, forced colours, window size, assistive technology.","L'évaluateur remplit une fiche par séance : navigateur et version exacte, système, extensions, zoom, polices, couleurs forcées, taille de fenêtre, technologie d'assistance.","يملأ المقيِّم بطاقة لكل جلسة: المتصفح وإصداره الدقيق، النظام، الإضافات، التكبير، الخطوط، الألوان المفروضة، حجم النافذة، التكنولوجيا المساعِدة.","","",""
+"deck","s21.steps[2].h","Gaps classified","Écarts classés","فوارق مصنَّفة","","",""
+"deck","s21.steps[2].d","Each difference with the automated report is one of three kinds: outside what a tool can check, difference of environment, or tool error.","Chaque différence avec le rapport automatisé relève de l'un de trois cas : hors de ce qu'un outil peut vérifier, différence d'environnement, ou erreur de l'outil.","كل فارق مع التقرير الآلي يندرج في إحدى ثلاث حالات: خارج ما تستطيع الأداة فحصه، أو اختلاف في البيئة، أو خطأ من الأداة.","","",""
+"deck","s21.leadIn","Recorded automatically by every run (Allure, Environment): ","Enregistré automatiquement à chaque exécution (Allure, Environment) : ","يُسجَّل آليًا في كل تشغيل (Allure، Environment): ","","",""
+"deck","s21.text","site version and commit, exact Chromium version, window 1280 × 900, zoom 100 %, display preferences (colour scheme, reduced motion, forced colours), browser language, time zone, extensions (none), operating system, Node.js and the exact version of 14 libraries.","version du site et commit, version exacte de Chromium, fenêtre 1280 × 900, zoom 100 %, préférences d'affichage (thème, réduction des animations, couleurs forcées), langue du navigateur, fuseau horaire, extensions (aucune), système d'exploitation, Node.js et la version exacte de 14 bibliothèques.","إصدار الموقع والإيداع، الإصدار الدقيق لـ Chromium، نافذة 1280 × 900، تكبير 100 %، تفضيلات العرض (المظهر، تقليل الحركة، الألوان المفروضة)، لغة المتصفح، المنطقة الزمنية، الإضافات (لا شيء)، نظام التشغيل، Node.js والإصدار الدقيق لـ 14 مكتبة.","","",""
+"deck","s21.notes","The next step is to confront the automated results with a manual WCAG evaluation, done by someone from the Customer Experience team.
+For the comparison to mean something, three conditions.
+One: the same build. The site stays dynamic, in a Codespace whose port is made public. The footer of every page shows the version and the commit, and the Allure report shows the same value. If they differ, we are not comparing the same thing. One limit to know: the Codespace stops after thirty minutes of inactivity, and only its owner can restart it.
+Two: known conditions. The evaluator fills in a record for each session: the browser and its exact version, the system, the extensions, the zoom, the fonts, the forced colours, the window size and the assistive technology. The record and its reference values are in the guide, in the repository.
+Three: every gap is classified. Either the tool cannot check it, or the environment differs, or the tool made a mistake.
+On the automated side, everything is now recorded on every run, down to the exact version of each library.","L'étape suivante consiste à confronter les résultats automatisés à une évaluation WCAG manuelle, faite par une personne de l'équipe Customer Experience.
+Pour que la comparaison ait un sens, trois conditions.
+Un : le même build. Le site reste dynamique, dans un Codespace dont le port est rendu public. Le pied de chaque page affiche la version et le commit, et le rapport Allure la même valeur. S'ils diffèrent, on ne compare pas la même chose. Une limite à connaître : le Codespace s'arrête après trente minutes d'inactivité, et seul son propriétaire peut le relancer.
+Deux : des conditions connues. L'évaluateur remplit une fiche à chaque séance : le navigateur et sa version exacte, le système, les extensions, le zoom, les polices, les couleurs forcées, la taille de fenêtre et la technologie d'assistance. La fiche et ses valeurs de référence sont dans le guide, dans le dépôt.
+Trois : chaque écart est classé. Soit l'outil ne peut pas le vérifier, soit l'environnement diffère, soit l'outil s'est trompé.
+Côté automatisé, tout est désormais enregistré à chaque exécution, jusqu'à la version exacte de chaque bibliothèque.","الخطوة التالية هي مقارنة النتائج الآلية بتقييم يدوي وفق WCAG، يُجريه شخص من فريق تجربة العملاء.
+لكي يكون للمقارنة معنى، ثلاثة شروط.
+أولًا: البناء نفسه. يبقى الموقع ديناميكيًا، في Codespace جُعل منفذه عامًا. يعرض تذييل كل صفحة الإصدار والإيداع، ويعرض تقرير Allure القيمة نفسها. وإذا اختلفتا، فنحن لا نقارن الشيء نفسه. حدّ يجب معرفته: يتوقف الـ Codespace بعد ثلاثين دقيقة من عدم النشاط، ولا يستطيع إعادة تشغيله إلا مالكه.
+ثانيًا: ظروف معروفة. يملأ المقيِّم بطاقة في كل جلسة: المتصفح وإصداره الدقيق، والنظام، والإضافات، والتكبير، والخطوط، والألوان المفروضة، وحجم النافذة، والتكنولوجيا المساعِدة. البطاقة وقيمها المرجعية موجودة في الدليل، داخل المستودع.
+ثالثًا: كل فارق يُصنَّف. إما أن الأداة لا تستطيع فحصه، أو أن البيئة مختلفة، أو أن الأداة أخطأت.
+من الجانب الآلي، صار كل شيء يُسجَّل في كل تشغيل، حتى الإصدار الدقيق لكل مكتبة.","","",""
+"deck","s22.title","Does the browser change the results?","Le navigateur change-t-il les résultats ?","هل يغيّر المتصفح النتائج؟","","",""
+"deck","s22.head[0]","What is tested","Ce qui est testé","ما الذي يُختبر","","",""
+"deck","s22.head[1]","Does the browser matter?","Le navigateur compte-t-il ?","هل للمتصفح أثر؟","","",""
+"deck","s22.head[2]","What we do","Ce que nous faisons","ما الذي نفعله","","",""
+"deck","s22.rows[0][0]","Rules checked by axe: names, ARIA, labels","Règles vérifiées par axe : noms, ARIA, libellés","القواعد التي يفحصها axe: الأسماء، ARIA، التسميات","","",""
+"deck","s22.rows[0][1]","Rarely: same results from one engine to another","Rarement : mêmes résultats d'un moteur à l'autre","نادرًا: النتائج نفسها من محرّك إلى آخر","","",""
+"deck","s22.rows[0][2]","Chromium on every pull request, blocking","Chromium à chaque pull request, bloquant","Chromium في كل طلب دمج، مانع للدمج","","",""
+"deck","s22.rows[1][0]","Rendering rules, such as colour contrast","Règles de rendu, comme le contraste des couleurs","قواعد العرض، مثل تباين الألوان","","",""
+"deck","s22.rows[1][1]","Sometimes: a result can move between “violation” and “to review”","Parfois : un résultat peut passer de « violation » à « à revoir »","أحيانًا: قد تنتقل النتيجة بين «مخالفة» و«للمراجعة»","","",""
+"deck","s22.rows[1][2]","Proposal: Firefox and WebKit every night, not blocking, reading the items to review","Proposition : Firefox et WebKit chaque nuit, non bloquants, en lisant les éléments à revoir","مقترح: Firefox وWebKit كل ليلة، غير مانعَين، مع قراءة العناصر التي تنتظر المراجعة","","",""
+"deck","s22.rows[2][0]","What the screen reader announces","Ce qu'annonce le lecteur d'écran","ما يُعلنه قارئ الشاشة","","",""
+"deck","s22.rows[2][1]","A lot: each browser and screen reader pair behaves differently","Beaucoup : chaque couple navigateur et lecteur d'écran se comporte différemment","كثيرًا: كل زوج من متصفح وقارئ شاشة يتصرّف بشكل مختلف","","",""
+"deck","s22.rows[2][2]","Manual passes: NVDA + Firefox (RGAA reference), NVDA or JAWS + Chrome or Edge, VoiceOver + Safari","Passages manuels : NVDA + Firefox (référence RGAA), NVDA ou JAWS + Chrome ou Edge, VoiceOver + Safari","مرور يدوي: NVDA + Firefox (مرجع RGAA)، NVDA أو JAWS + Chrome أو Edge، VoiceOver + Safari","","",""
+"deck","s22.rows[3][0]","Zoom, fonts, forced colours","Zoom, polices, couleurs forcées","التكبير، الخطوط، الألوان المفروضة","","",""
+"deck","s22.rows[3][1]","Yes: user settings change the page","Oui : les réglages de l'utilisateur changent la page","نعم: إعدادات المستعمل تغيّر الصفحة","","",""
+"deck","s22.rows[3][2]","Settings recorded, and reset to default for the evaluation","Réglages consignés, et remis par défaut pour l'évaluation","تُسجَّل الإعدادات، وتُعاد إلى قيمها الافتراضية أثناء التقييم","","",""
+"deck","s22.leadIn","No golden rule says “run axe in every browser”. ","Aucune règle d'or ne dit « lancez axe dans tous les navigateurs ». ","لا توجد قاعدة ذهبية تقول «شغّلوا axe في كل المتصفحات». ","","",""
+"deck","s22.text","The recognised practice (W3C WCAG-EM, RGAA, GOV.UK) is to define a reference set of browsers and assistive technologies, to test manually with it, and to record the environment. Playwright's WebKit is not Safari.","La pratique reconnue (WCAG-EM du W3C, RGAA, GOV.UK) consiste à définir un ensemble de référence de navigateurs et de technologies d'assistance, à tester manuellement avec, et à consigner l'environnement. Le WebKit de Playwright n'est pas Safari.","الممارسة المعترف بها (WCAG-EM من W3C، وRGAA، وGOV.UK) هي تحديد مجموعة مرجعية من المتصفحات والتكنولوجيات المساعِدة، والاختبار اليدوي بها، وتسجيل البيئة. محرّك WebKit في Playwright ليس Safari.","","",""
+"deck","s22.notes","Does the browser change the results? Yes, but not everywhere in the same way.
+For the rules that axe checks, names, ARIA attributes, labels, the results are almost the same from one engine to another. Chromium, which is the engine of Chrome and Edge, remains our reference on every pull request.
+Rendering rules are the exception, colour contrast first. Depending on the engine, the same element can be reported as a violation or as an item to review. Hence the proposal: also run Firefox and WebKit every night, without blocking, and read the items to review.
+Where the browser really matters is with assistive technologies. Each browser exposes the page through a different interface, and each browser and screen reader pair behaves differently. That can only be seen manually: NVDA with Firefox, which is the RGAA reference, then NVDA or JAWS with Chrome or Edge, the most common pairs, and VoiceOver with Safari if Apple devices are available.
+Finally, the user's own settings, zoom, fonts, forced colours, change the page: they are recorded, and reset to default for the evaluation.
+So there is no golden rule saying “run axe in every browser”. The recognised practice is to define a reference set, test manually with it, and record the environment. And one detail that matters: Playwright's WebKit is not Safari.","Le navigateur change-t-il les résultats ? Oui, mais pas partout de la même façon.
+Pour les règles que vérifie axe, noms, attributs ARIA, libellés, les résultats sont presque identiques d'un moteur à l'autre. Chromium, le moteur de Chrome et d'Edge, reste notre référence à chaque pull request.
+Les règles de rendu font exception, le contraste des couleurs en premier. Selon le moteur, un même élément peut être signalé comme violation ou comme élément à revoir. D'où la proposition : lancer aussi Firefox et WebKit chaque nuit, sans bloquer, et lire les éléments à revoir.
+Là où le navigateur compte vraiment, c'est avec les technologies d'assistance. Chaque navigateur expose la page par une interface différente, et chaque couple navigateur et lecteur d'écran se comporte différemment. Cela ne se voit que manuellement : NVDA avec Firefox, la référence du RGAA, puis NVDA ou JAWS avec Chrome ou Edge, les couples les plus courants, et VoiceOver avec Safari si du matériel Apple est disponible.
+Enfin, les réglages propres à l'utilisateur, zoom, polices, couleurs forcées, changent la page : on les consigne, et on les remet par défaut pour l'évaluation.
+Il n'y a donc pas de règle d'or disant « lancez axe dans tous les navigateurs ». La pratique reconnue est de définir un ensemble de référence, de tester manuellement avec, et de consigner l'environnement. Et un détail qui compte : le WebKit de Playwright n'est pas Safari.","هل يغيّر المتصفح النتائج؟ نعم، لكن ليس في كل مكان بالطريقة نفسها.
+بالنسبة للقواعد التي يفحصها axe، أي الأسماء وسمات ARIA والتسميات، تكاد النتائج تكون متطابقة من محرّك إلى آخر. ويبقى Chromium، محرّك Chrome وEdge، مرجعنا في كل طلب دمج.
+قواعد العرض هي الاستثناء، وفي مقدمتها تباين الألوان. حسب المحرّك، قد يُبلَّغ عن العنصر نفسه كمخالفة أو كعنصر للمراجعة. ومن هنا المقترح: تشغيل Firefox وWebKit أيضًا كل ليلة، دون منع الدمج، وقراءة العناصر التي تنتظر المراجعة.
+حيث يكون للمتصفح أثر حقيقي هو مع التكنولوجيات المساعِدة. كل متصفح يعرض الصفحة عبر واجهة مختلفة، وكل زوج من متصفح وقارئ شاشة يتصرّف بشكل مختلف. وهذا لا يظهر إلا يدويًا: NVDA مع Firefox، وهو مرجع RGAA، ثم NVDA أو JAWS مع Chrome أو Edge، وهي الأزواج الأكثر شيوعًا، وVoiceOver مع Safari إذا توفّرت أجهزة Apple.
+أخيرًا، إعدادات المستعمل الخاصة، أي التكبير والخطوط والألوان المفروضة، تغيّر الصفحة: نسجّلها، ونعيدها إلى قيمها الافتراضية أثناء التقييم.
+لا توجد إذن قاعدة ذهبية تقول «شغّلوا axe في كل المتصفحات». الممارسة المعترف بها هي تحديد مجموعة مرجعية، والاختبار اليدوي بها، وتسجيل البيئة. وتفصيل مهم: محرّك WebKit في Playwright ليس Safari.","","",""
+"fixtures/me.json","firstName","Camille","Camille","كاميل","","",""
+"fixtures/me.json","lastName","Martin","Martin","مارتان","","",""
+"fixtures/me.json","address","12 rue des Lilas, 75011 Paris","12 rue des Lilas, 75011 Paris","12 زنقة الليلك، 75011 باريس","","",""
+"fixtures/me.json","requests[0].label","Birth certificate — full copy","Acte de naissance — copie intégrale","عقد الازدياد — نسخة كاملة","","",""
+"fixtures/me.json","requests[0].status","Sent by post","Envoyé par courrier","أُرسل عبر البريد","","",""
+"fixtures/me.json","requests[1].label","Change of address","Changement d'adresse","تغيير العنوان","","",""
+"fixtures/me.json","requests[1].status","Completed","Terminé","منجز","","",""
+"fixtures/me.json","documents[0].label","2026 tax notice","Avis d'imposition 2026","الإشعار الضريبي لسنة 2026","","",""
+"fixtures/me.json","documents[0].size","212 KB","212 Ko","212 ك.ب","","",""
+"fixtures/me.json","documents[1].label","Benefits certificate","Attestation de droits","شهادة الاستفادة من الحقوق","","",""
+"fixtures/me.json","documents[1].size","98 KB","98 Ko","98 ك.ب","","",""
+"fixtures/news.json","[0].title","2027 tax calendar: key dates","Calendrier fiscal 2027 : les dates clés","الجدولة الضريبية لسنة 2027: التواريخ الرئيسية","","",""
+"fixtures/news.json","[0].summary","Filing and payment deadlines for the year 2027.","Les échéances de déclaration et de paiement pour l'année 2027.","آجال التصريح والأداء برسم سنة 2027.","","",""
+"fixtures/news.json","[0].body[0]","Online income tax filing will open in the spring.","La déclaration de revenus en ligne ouvrira au printemps.","سيُفتح التصريح بالدخل عبر الإنترنت في فصل الربيع.","","",""
+"fixtures/news.json","[0].body[1]","Deadlines depend on your area of residence.","Les dates limites dépendent de votre département de résidence.","تختلف الآجال حسب منطقة السكن.","","",""
+"fixtures/news.json","[0].body[2]","You can turn on reminders from your personal account.","Vous pouvez activer des rappels depuis votre espace personnel.","يمكنك تفعيل التذكيرات من حسابك الشخصي.","","",""
+"fixtures/news.json","[1].title","Identity card: town hall appointment times","Carte d'identité : délais de rendez-vous en mairie","البطاقة الوطنية: آجال المواعيد بالجماعة","","",""
+"fixtures/news.json","[1].summary","Where and how to book an appointment for a national identity card.","Où et comment prendre rendez-vous pour une carte nationale d'identité.","أين وكيف تحجز موعدًا للحصول على البطاقة الوطنية للتعريف.","","",""
+"fixtures/news.json","[1].body[0]","Applications are made at the town hall, by appointment.","La demande se fait en mairie, sur rendez-vous.","تُقدَّم الطلبات بمقر الجماعة، بناءً على موعد.","","",""
+"fixtures/news.json","[1].body[1]","An online pre-application reduces the time spent at the counter.","Une pré-demande en ligne réduit le temps passé au guichet.","يقلّص الطلب المسبق عبر الإنترنت مدة الانتظار عند الشباك.","","",""
+"fixtures/news.json","[1].body[2]","The average production time is shown on your town hall's website.","Le délai moyen de fabrication est indiqué sur le site de votre mairie.","يُنشر متوسط مدة الإنجاز على الموقع الإلكتروني لجماعتك.","","",""
+"fixtures/news.json","[2].title","Energy support for the winter","Aides à l'énergie pour l'hiver","دعم الطاقة لفصل الشتاء","","",""
+"fixtures/news.json","[2].summary","Eligibility conditions for the energy voucher and related procedures.","Conditions d'éligibilité au chèque énergie et démarches associées.","شروط الاستفادة من شيك الطاقة والإجراءات المرتبطة به.","","",""
+"fixtures/news.json","[2].body[0]","The energy voucher is sent automatically to eligible households.","Le chèque énergie est envoyé automatiquement aux foyers éligibles.","يُرسَل شيك الطاقة تلقائيًا إلى الأسر المستحِقة.","","",""
+"fixtures/news.json","[2].body[1]","No action is needed if your situation has not changed.","Aucune démarche n'est nécessaire si votre situation n'a pas changé.","لا يلزمك أي إجراء إذا لم تتغير وضعيتك.","","",""
+"fixtures/news.json","[2].body[2]","If your situation changes, update your tax return.","En cas de changement, mettez à jour votre déclaration.","إذا تغيّرت وضعيتك، قم بتحيين تصريحك الضريبي.","","",""
+"fixtures/services.json","[0].title","Request a birth certificate","Demander un acte de naissance","طلب عقد الازدياد","","",""
+"fixtures/services.json","[0].description","Full copy or extract, sent by post.","Copie intégrale ou extrait, envoyé par courrier.","نسخة كاملة أو موجزة، تُرسل عبر البريد.","","",""
+"fixtures/services.json","[1].title","Read official information","Consulter les informations officielles","الاطلاع على المعلومات الرسمية","","",""
+"fixtures/services.json","[1].description","News and announcements from public administrations.","Actualités et annonces des administrations.","أخبار وإعلانات الإدارات العمومية.","","",""
+"fixtures/services.json","[2].title","Access my account","Accéder à mon espace","الدخول إلى حسابي","","",""
+"fixtures/services.json","[2].description","Your information, your requests and your documents.","Vos informations, vos démarches et vos documents.","معلوماتك وطلباتك ووثائقك.","","",""
+"fixtures/services.json","[3].title","Contact an advisor","Contacter un conseiller","التواصل مع مستشار","","",""
+"fixtures/services.json","[3].description","Contact form (former version).","Formulaire de contact (ancienne version).","استمارة الاتصال (النسخة السابقة).","","",""
