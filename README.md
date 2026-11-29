@@ -20,7 +20,7 @@ A **fictitious**, multilingual citizen portal (fully mocked back end) used as a 
 
 ### In GitHub Codespaces (recommended)
 
-1. **Code → Codespaces → Create codespace on main.** The container (`.devcontainer/`) installs Node 22, the dependencies and Chromium.
+1. **Code → Codespaces → Create codespace on main.** The container (`.devcontainer/`) installs Node 22.23.5, the dependencies and Chromium.
 2. In the terminal:
    ```bash
    npm run pilot                    # replays the 5 steps end to end (English report)
@@ -30,7 +30,7 @@ A **fictitious**, multilingual citizen portal (fully mocked back end) used as a 
 3. To see the application: `npm start`, then open port **4173** in the *Ports* tab (`/en/` or `/fr/`).
 4. To let someone else evaluate it manually (for example the CX team), make port 4173 public and give them the record of [docs/manual-verification.md](docs/manual-verification.md#before-you-start-access-version-and-test-environment). The footer shows the version and commit of the build.
 
-### Locally (Node 22)
+### Locally (Node 22.18 or later, 22.23.5 recommended)
 
 ```bash
 npm run pilot
@@ -52,7 +52,7 @@ The workflow `.github/workflows/a11y.yml` runs on every push and pull request. I
 
 ### Reproducibility
 
-- **Pinned versions**: exact dependency versions (`.npmrc save-exact`) + `package-lock.json`, Node 22 (`.nvmrc`, `engines`), Chromium tied to the Playwright version, explicit devcontainer image and runner (`ubuntu-24.04`).
+- **Pinned versions**: exact dependency versions (`.npmrc save-exact`) + `package-lock.json`, Node 22.23.5 (`.nvmrc`, devcontainer feature; `engines` requires ≥ 22.18, the minimum of Allure 3), Chromium tied to the Playwright version, explicit devcontainer image and runner (`ubuntu-24.04`).
 - **Deterministic data**: the mocked back end (`server/fixtures/<language>/`) always returns the same answers (fixed request references, no "now" dates).
 - **Deterministic execution**: a single worker, fixed order, no retries, locale and time zone set per project.
 - **Checked**: regenerating the baseline twice in a row produces identical files.

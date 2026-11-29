@@ -20,7 +20,7 @@ Portail citoyen **fictif** et multilingue (back-end entièrement simulé), qui s
 
 ### Dans GitHub Codespaces (recommandé)
 
-1. **Code → Codespaces → Create codespace on main.** Le conteneur (`.devcontainer/`) installe Node 22, les dépendances et Chromium.
+1. **Code → Codespaces → Create codespace on main.** Le conteneur (`.devcontainer/`) installe Node 22.23.5, les dépendances et Chromium.
 2. Dans le terminal :
    ```bash
    npm run pilot                    # rejoue les 5 étapes de bout en bout (rapport en anglais)
@@ -30,7 +30,7 @@ Portail citoyen **fictif** et multilingue (back-end entièrement simulé), qui s
 3. Pour voir l'application : `npm start`, puis ouvrir le port **4173** dans l'onglet *Ports* (`/en/` ou `/fr/`).
 4. Pour faire évaluer le site manuellement par une autre personne (par exemple l'équipe CX), rendre le port 4173 public et lui remettre la fiche de [docs/manual-verification.fr.md](docs/manual-verification.fr.md#avant-de-commencer--accès-version-et-environnement-de-test). Le pied de page affiche la version et le commit du build.
 
-### En local (Node 22)
+### En local (Node 22.18 ou plus, 22.23.5 recommandé)
 
 ```bash
 npm run pilot
@@ -52,7 +52,7 @@ Le workflow `.github/workflows/a11y.yml` s'exécute à chaque push et chaque pul
 
 ### Reproductibilité
 
-- **Versions figées** : dépendances en version exacte (`.npmrc save-exact`) + `package-lock.json`, Node 22 (`.nvmrc`, `engines`), Chromium lié à la version de Playwright, image de devcontainer et runner (`ubuntu-24.04`) explicites.
+- **Versions figées** : dépendances en version exacte (`.npmrc save-exact`) + `package-lock.json`, Node 22.23.5 (`.nvmrc`, feature du devcontainer ; `engines` exige ≥ 22.18, le minimum d'Allure 3), Chromium lié à la version de Playwright, image de devcontainer et runner (`ubuntu-24.04`) explicites.
 - **Données déterministes** : le back-end simulé (`server/fixtures/<langue>/`) répond toujours la même chose (références de dossier fixes, aucune date « maintenant »).
 - **Exécution déterministe** : un seul worker, ordre fixe, aucun retry, locale et fuseau imposés par projet.
 - **Vérifié** : régénérer la référence deux fois de suite produit des fichiers identiques.
