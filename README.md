@@ -94,10 +94,34 @@ Les états dynamiques (erreurs affichées, onglet changé, confirmation) sont sc
 
 **Limite connue** : l'empreinte repose sur le sélecteur CSS calculé par axe. Une refonte du DOM peut faire apparaître une violation connue comme « nouvelle ». Dans ce cas, on la revoit et on régénère la référence en revue de code.
 
+## Des défauts compréhensibles par toute l'équipe
+
+Chaque nouveau défaut produit une **fiche en français**, identique dans le message d'échec du test, dans la synthèse Allure et (pour la dette connue) dans le résumé GitHub Actions :
+
+```
+1. BOUTON SANS NOM
+   Problème     : Un bouton n'a aucun texte lisible par les technologies d'assistance (souvent : une icône seule).
+   Où           : bouton sans texte lisible (affiche seulement « ⚙ »), juste après « Rechercher », section « Bienvenue sur le portail citoyen »
+   Élément      : <button type="button" class="secondary"><span aria-hidden="true">⚙</span></button>
+   Qui est gêné : Utilisateurs de lecteur d'écran : ils entendent « bouton » sans savoir à quoi il sert. …
+   Gravité      : Bloquant — certaines personnes ne peuvent pas utiliser cet élément
+   Correction   : Ajouter un texte visible dans le bouton, ou à défaut aria-label="…" décrivant l'action.
+   Référentiels : WCAG 4.1.2 Nom, rôle et valeur (A) · RGAA 7.1, 11.9
+   Règle axe    : button-name — lien vers la documentation
+```
+
+- Les explications viennent de `a11y/catalogue-fr.json` (47 règles axe : problème, qui est gêné, correction, critères WCAG et RGAA). Une règle absente du catalogue reste signalée, avec le texte anglais d'axe et la mention « explication à rédiger ».
+- **Les correspondances RGAA sont indicatives et doivent être relues par un expert accessibilité** avant tout usage contractuel.
+- Le « Où » est calculé dans la page : nature de l'élément, texte réellement exposé aux lecteurs d'écran, libellé voisin, titre de section.
+- Chaque nouveau défaut a sa **capture zoomée**, avec l'élément encadré en rouge (`a11y-<étape>-defaut-N-<règle>.png`).
+- Les points « à vérifier par un humain » (résultats `incomplete` d'axe) sont expliqués avec le même catalogue.
+- Des tests de garde-fou (`tests/unit/catalogue.spec.js`) vérifient que le catalogue correspond aux règles d'axe-core installées, que chaque entrée est complète et que chaque défaut connu est expliqué.
+
 ## Le rapport Allure
 
 Pour chaque étape de parcours, le rapport fournit :
-- une **synthèse** (Markdown) : règles réussies, nouvelles violations, violations tolérées, corrigées, exclusions, et éléments **« à vérifier manuellement »** (résultats `incomplete` d'axe) ;
+- une **synthèse** (Markdown) : règles réussies, **fiche détaillée de chaque nouveau défaut**, défauts tolérés, corrigés, exceptions, et points **« à vérifier par un humain »** ;
+- une **capture zoomée** par nouveau défaut ;
 - une **capture** de la page avec les éléments en échec encadrés ;
 - le **JSON brut** d'axe : règle, impact, critère WCAG, sélecteur, HTML, lien vers la documentation de la règle.
 

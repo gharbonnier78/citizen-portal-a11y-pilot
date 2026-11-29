@@ -1,0 +1,388 @@
+{
+  "$comment": "Explications en français des règles axe-core, pour des rapports lisibles par toute l'équipe (pas seulement les développeurs). Correspondances RGAA 4.1.2 indicatives : À FAIRE RELIRE par un expert accessibilité avant tout usage contractuel. Une règle absente du catalogue reste signalée, avec le texte anglais d'axe et la mention « explication à rédiger ».",
+  "version": "0.1",
+  "gravite": {
+    "critical": "Bloquant — certaines personnes ne peuvent pas utiliser cet élément",
+    "serious": "Majeur — usage très difficile pour certaines personnes",
+    "moderate": "Modéré — gêne réelle, contournable",
+    "minor": "Mineur — gêne légère"
+  },
+  "regles": {
+    "image-alt": {
+      "titre": "Image sans alternative textuelle",
+      "probleme": "Une image n'a pas d'attribut alt. Si elle porte une information, celle-ci est perdue pour qui ne voit pas l'image.",
+      "gene": "Utilisateurs de lecteur d'écran ou de plage braille ; aussi quand l'image ne se charge pas.",
+      "correction": "Ajouter alt=\"…\" décrivant l'information portée par l'image. Si l'image est purement décorative : alt=\"\".",
+      "wcag": ["1.1.1 Contenu non textuel (A)"],
+      "rgaa": ["1.1", "1.2"]
+    },
+    "input-image-alt": {
+      "titre": "Bouton image sans alternative",
+      "probleme": "Un bouton de type image (<input type=\"image\">) n'a pas de texte alternatif : sa fonction n'est pas annoncée.",
+      "gene": "Utilisateurs de lecteur d'écran.",
+      "correction": "Ajouter alt=\"…\" décrivant l'action du bouton (ex. « Rechercher »).",
+      "wcag": ["1.1.1 Contenu non textuel (A)", "4.1.2 Nom, rôle et valeur (A)"],
+      "rgaa": ["1.1", "11.9"]
+    },
+    "svg-img-alt": {
+      "titre": "Image SVG sans alternative",
+      "probleme": "Une image SVG déclarée comme image (role=\"img\") n'a pas de texte alternatif.",
+      "gene": "Utilisateurs de lecteur d'écran.",
+      "correction": "Ajouter un <title> dans le SVG, ou aria-label / aria-labelledby. Si décoratif : aria-hidden=\"true\".",
+      "wcag": ["1.1.1 Contenu non textuel (A)"],
+      "rgaa": ["1.1"]
+    },
+    "role-img-alt": {
+      "titre": "Élément « image » sans alternative",
+      "probleme": "Un élément déclaré comme image (role=\"img\") n'a pas de nom accessible.",
+      "gene": "Utilisateurs de lecteur d'écran.",
+      "correction": "Ajouter aria-label ou aria-labelledby décrivant l'information.",
+      "wcag": ["1.1.1 Contenu non textuel (A)"],
+      "rgaa": ["1.1"]
+    },
+    "button-name": {
+      "titre": "Bouton sans nom",
+      "probleme": "Un bouton n'a aucun texte lisible par les technologies d'assistance (souvent : une icône seule).",
+      "gene": "Utilisateurs de lecteur d'écran : ils entendent « bouton » sans savoir à quoi il sert. Utilisateurs de commande vocale : ils ne peuvent pas le nommer.",
+      "correction": "Ajouter un texte visible dans le bouton, ou à défaut aria-label=\"…\" décrivant l'action (ex. « Envoyer par e-mail »).",
+      "wcag": ["4.1.2 Nom, rôle et valeur (A)"],
+      "rgaa": ["7.1", "11.9"]
+    },
+    "input-button-name": {
+      "titre": "Bouton de formulaire sans intitulé",
+      "probleme": "Un <input type=\"button|submit|reset\"> n'a pas d'intitulé (attribut value vide ou absent).",
+      "gene": "Utilisateurs de lecteur d'écran et de commande vocale.",
+      "correction": "Renseigner l'attribut value avec l'action (ex. value=\"Valider\").",
+      "wcag": ["4.1.2 Nom, rôle et valeur (A)"],
+      "rgaa": ["11.9"]
+    },
+    "aria-command-name": {
+      "titre": "Élément cliquable sans nom",
+      "probleme": "Un élément qui se comporte comme un bouton ou un lien (role=\"button\", \"link\", \"menuitem\") n'a pas de nom accessible.",
+      "gene": "Utilisateurs de lecteur d'écran et de commande vocale.",
+      "correction": "Utiliser de préférence un vrai <button> avec un texte. Sinon, ajouter aria-label=\"…\".",
+      "wcag": ["4.1.2 Nom, rôle et valeur (A)"],
+      "rgaa": ["7.1"]
+    },
+    "link-name": {
+      "titre": "Lien sans intitulé",
+      "probleme": "Un lien n'a aucun texte (souvent : une image ou une icône seule, sans alternative).",
+      "gene": "Utilisateurs de lecteur d'écran : le lien est annoncé sans destination.",
+      "correction": "Ajouter un texte au lien, ou une alternative à l'image qu'il contient, décrivant la destination.",
+      "wcag": ["2.4.4 Fonction du lien (selon le contexte) (A)", "4.1.2 Nom, rôle et valeur (A)"],
+      "rgaa": ["6.2"]
+    },
+    "identical-links-same-purpose": {
+      "titre": "Liens de même intitulé vers des destinations différentes",
+      "probleme": "Plusieurs liens ont le même texte (ex. « En savoir plus ») mais mènent à des pages différentes.",
+      "gene": "Utilisateurs de lecteur d'écran qui parcourent la liste des liens : impossible de les distinguer.",
+      "correction": "Rendre chaque intitulé unique et explicite (ex. « En savoir plus sur le chèque énergie »).",
+      "wcag": ["2.4.9 Fonction du lien (lien uniquement) (AAA)"],
+      "rgaa": ["6.1"]
+    },
+    "link-in-text-block": {
+      "titre": "Lien distingué uniquement par la couleur",
+      "probleme": "Un lien dans un paragraphe ne se distingue du texte que par sa couleur.",
+      "gene": "Personnes daltoniennes ou malvoyantes.",
+      "correction": "Souligner le lien, ou garantir un contraste de 3:1 avec le texte et un indicateur au survol et au focus.",
+      "wcag": ["1.4.1 Utilisation de la couleur (A)"],
+      "rgaa": ["3.1", "10.6"]
+    },
+    "label": {
+      "titre": "Champ de formulaire sans étiquette",
+      "probleme": "Un champ de saisie n'a pas d'étiquette associée.",
+      "gene": "Utilisateurs de lecteur d'écran : ils ne savent pas quoi saisir. Utilisateurs de commande vocale : ils ne peuvent pas désigner le champ.",
+      "correction": "Ajouter un <label for=\"id-du-champ\"> visible. Attention : un placeholder seul ne suffit pas, il disparaît à la saisie (axe l'accepte pourtant).",
+      "wcag": ["4.1.2 Nom, rôle et valeur (A)", "3.3.2 Étiquettes ou instructions (A)"],
+      "rgaa": ["11.1"]
+    },
+    "form-field-multiple-labels": {
+      "titre": "Champ avec plusieurs étiquettes",
+      "probleme": "Un champ est associé à plusieurs <label> : les technologies d'assistance n'annoncent pas toutes la même chose.",
+      "gene": "Utilisateurs de lecteur d'écran.",
+      "correction": "Ne garder qu'une étiquette ; les compléments passent par aria-describedby.",
+      "wcag": ["3.3.2 Étiquettes ou instructions (A)"],
+      "rgaa": ["11.2"]
+    },
+    "select-name": {
+      "titre": "Liste déroulante sans étiquette",
+      "probleme": "Une liste de choix (<select>) n'a pas d'étiquette associée.",
+      "gene": "Utilisateurs de lecteur d'écran et de commande vocale.",
+      "correction": "Ajouter un <label for=\"…\"> visible.",
+      "wcag": ["4.1.2 Nom, rôle et valeur (A)"],
+      "rgaa": ["11.1"]
+    },
+    "aria-input-field-name": {
+      "titre": "Champ personnalisé sans nom",
+      "probleme": "Un champ construit en ARIA (role=\"combobox\", \"textbox\", \"searchbox\"…) n'a pas de nom accessible.",
+      "gene": "Utilisateurs de lecteur d'écran.",
+      "correction": "Ajouter aria-labelledby pointant vers l'étiquette visible, ou aria-label.",
+      "wcag": ["4.1.2 Nom, rôle et valeur (A)"],
+      "rgaa": ["11.1"]
+    },
+    "aria-toggle-field-name": {
+      "titre": "Case ou interrupteur personnalisé sans nom",
+      "probleme": "Un élément de type case à cocher, bouton radio ou interrupteur construit en ARIA n'a pas de nom.",
+      "gene": "Utilisateurs de lecteur d'écran.",
+      "correction": "Ajouter aria-labelledby ou aria-label ; mieux, utiliser un <input type=\"checkbox\"> natif avec <label>.",
+      "wcag": ["4.1.2 Nom, rôle et valeur (A)"],
+      "rgaa": ["11.1"]
+    },
+    "label-content-name-mismatch": {
+      "titre": "Nom accessible différent du texte visible",
+      "probleme": "Le nom lu par les technologies d'assistance ne contient pas le texte affiché à l'écran.",
+      "gene": "Utilisateurs de commande vocale : ils prononcent le texte visible, et rien ne se passe.",
+      "correction": "Faire commencer le aria-label par le texte visible, ou supprimer le aria-label.",
+      "wcag": ["2.5.3 Étiquette dans le nom (A)"],
+      "rgaa": ["6.1", "11.2"]
+    },
+    "autocomplete-valid": {
+      "titre": "Attribut autocomplete invalide",
+      "probleme": "La valeur de l'attribut autocomplete n'est pas reconnue : le navigateur ne peut pas proposer le remplissage automatique.",
+      "gene": "Personnes avec troubles moteurs ou cognitifs, pour qui chaque saisie est coûteuse.",
+      "correction": "Utiliser une valeur normalisée : email, given-name, family-name, bday, street-address…",
+      "wcag": ["1.3.5 Identifier la finalité de la saisie (AA)"],
+      "rgaa": ["11.13"]
+    },
+    "color-contrast": {
+      "titre": "Contraste du texte insuffisant",
+      "probleme": "Le texte n'est pas assez contrasté avec son fond : moins de 4,5:1 (ou 3:1 pour un grand texte).",
+      "gene": "Personnes malvoyantes, âgées, ou tout utilisateur en plein soleil.",
+      "correction": "Foncer le texte ou éclaircir le fond pour atteindre au moins 4,5:1. Vérifier avec un outil de mesure de contraste.",
+      "wcag": ["1.4.3 Contraste (minimum) (AA)"],
+      "rgaa": ["3.2"]
+    },
+    "color-contrast-enhanced": {
+      "titre": "Contraste renforcé insuffisant (niveau AAA)",
+      "probleme": "Le texte est contrasté à moins de 7:1 (4,5:1 pour un grand texte). Suffisant pour AA, pas pour AAA.",
+      "gene": "Personnes malvoyantes.",
+      "correction": "Foncer le texte pour atteindre 7:1. Ne s'applique qu'aux zones visant le niveau AAA.",
+      "wcag": ["1.4.6 Contraste (amélioré) (AAA)"],
+      "rgaa": ["hors RGAA (niveau AAA)"]
+    },
+    "document-title": {
+      "titre": "Page sans titre",
+      "probleme": "La page n'a pas de <title> : l'onglet et l'annonce vocale ne disent pas où l'on est.",
+      "gene": "Utilisateurs de lecteur d'écran, et toute personne avec plusieurs onglets ouverts.",
+      "correction": "Donner à chaque page un titre unique : « Étape 2 sur 3 — Demande d'acte de naissance — Portail citoyen ».",
+      "wcag": ["2.4.2 Titre de page (A)"],
+      "rgaa": ["8.5", "8.6"]
+    },
+    "html-has-lang": {
+      "titre": "Langue de la page non déclarée",
+      "probleme": "La balise <html> n'a pas d'attribut lang : la synthèse vocale risque de lire le français avec un accent anglais.",
+      "gene": "Utilisateurs de lecteur d'écran.",
+      "correction": "Ajouter <html lang=\"fr\">.",
+      "wcag": ["3.1.1 Langue de la page (A)"],
+      "rgaa": ["8.3"]
+    },
+    "html-lang-valid": {
+      "titre": "Langue de la page invalide",
+      "probleme": "L'attribut lang de <html> contient un code de langue non reconnu.",
+      "gene": "Utilisateurs de lecteur d'écran.",
+      "correction": "Utiliser un code valide : lang=\"fr\", lang=\"fr-FR\".",
+      "wcag": ["3.1.1 Langue de la page (A)"],
+      "rgaa": ["8.4"]
+    },
+    "valid-lang": {
+      "titre": "Changement de langue mal déclaré",
+      "probleme": "Un passage déclare une langue avec un code non reconnu.",
+      "gene": "Utilisateurs de lecteur d'écran.",
+      "correction": "Corriger le code (ex. lang=\"en\" pour un passage en anglais).",
+      "wcag": ["3.1.2 Langue d'un passage (AA)"],
+      "rgaa": ["8.8"]
+    },
+    "bypass": {
+      "titre": "Aucun moyen de passer les blocs répétés",
+      "probleme": "La page n'offre ni lien d'évitement, ni titres, ni zones (landmarks) pour aller directement au contenu.",
+      "gene": "Utilisateurs du clavier et de lecteur d'écran : ils doivent traverser tout le menu à chaque page.",
+      "correction": "Ajouter un lien « Aller au contenu principal » en tout début de page, et une balise <main>.",
+      "wcag": ["2.4.1 Contourner des blocs (A)"],
+      "rgaa": ["12.7"]
+    },
+    "frame-title": {
+      "titre": "Cadre (iframe) sans titre",
+      "probleme": "Une iframe n'a pas d'attribut title : son contenu n'est pas annoncé.",
+      "gene": "Utilisateurs de lecteur d'écran.",
+      "correction": "Ajouter title=\"…\" décrivant le contenu (ex. « Carte des mairies »).",
+      "wcag": ["4.1.2 Nom, rôle et valeur (A)"],
+      "rgaa": ["2.1", "2.2"]
+    },
+    "list": {
+      "titre": "Liste mal structurée",
+      "probleme": "Une liste <ul> ou <ol> contient autre chose que des éléments <li>.",
+      "gene": "Utilisateurs de lecteur d'écran : le nombre d'éléments annoncé est faux.",
+      "correction": "Placer chaque élément de la liste dans un <li>.",
+      "wcag": ["1.3.1 Information et relations (A)"],
+      "rgaa": ["9.3"]
+    },
+    "listitem": {
+      "titre": "Élément de liste orphelin",
+      "probleme": "Un <li> n'est pas contenu dans une liste <ul> ou <ol>.",
+      "gene": "Utilisateurs de lecteur d'écran.",
+      "correction": "Placer le <li> dans un <ul> ou un <ol>.",
+      "wcag": ["1.3.1 Information et relations (A)"],
+      "rgaa": ["9.3"]
+    },
+    "definition-list": {
+      "titre": "Liste de définitions mal structurée",
+      "probleme": "Une liste <dl> contient autre chose que des paires <dt>/<dd>.",
+      "gene": "Utilisateurs de lecteur d'écran.",
+      "correction": "Ne mettre dans <dl> que des <dt>, des <dd> (éventuellement groupés dans des <div>).",
+      "wcag": ["1.3.1 Information et relations (A)"],
+      "rgaa": ["9.3"]
+    },
+    "dlitem": {
+      "titre": "Terme ou définition hors liste",
+      "probleme": "Un <dt> ou <dd> n'est pas contenu dans une liste <dl>.",
+      "gene": "Utilisateurs de lecteur d'écran.",
+      "correction": "Placer les <dt>/<dd> dans un <dl>.",
+      "wcag": ["1.3.1 Information et relations (A)"],
+      "rgaa": ["9.3"]
+    },
+    "td-headers-attr": {
+      "titre": "Cellule de tableau reliée à un en-tête inexistant",
+      "probleme": "L'attribut headers d'une cellule pointe vers un en-tête qui n'existe pas dans le tableau.",
+      "gene": "Utilisateurs de lecteur d'écran : la cellule est lue sans son en-tête.",
+      "correction": "Corriger les identifiants dans headers, ou utiliser des <th scope=\"col|row\">.",
+      "wcag": ["1.3.1 Information et relations (A)"],
+      "rgaa": ["5.7"]
+    },
+    "th-has-data-cells": {
+      "titre": "En-tête de tableau sans données",
+      "probleme": "Un en-tête de tableau ne correspond à aucune cellule de données.",
+      "gene": "Utilisateurs de lecteur d'écran.",
+      "correction": "Supprimer l'en-tête inutile ou revoir la structure du tableau.",
+      "wcag": ["1.3.1 Information et relations (A)"],
+      "rgaa": ["5.6", "5.7"]
+    },
+    "aria-required-attr": {
+      "titre": "Attribut ARIA obligatoire manquant",
+      "probleme": "Un élément a un rôle ARIA qui exige un attribut absent (ex. role=\"checkbox\" sans aria-checked).",
+      "gene": "Utilisateurs de lecteur d'écran : l'état du composant n'est pas annoncé.",
+      "correction": "Ajouter l'attribut requis, ou utiliser l'élément HTML natif équivalent.",
+      "wcag": ["4.1.2 Nom, rôle et valeur (A)"],
+      "rgaa": ["7.1"]
+    },
+    "aria-valid-attr": {
+      "titre": "Attribut ARIA inexistant",
+      "probleme": "Un attribut aria-* est mal orthographié ou n'existe pas.",
+      "gene": "Utilisateurs de lecteur d'écran : l'information voulue n'est pas transmise.",
+      "correction": "Corriger le nom de l'attribut (ex. aria-labelledby, et non aria-labeledby).",
+      "wcag": ["4.1.2 Nom, rôle et valeur (A)"],
+      "rgaa": ["7.1"]
+    },
+    "aria-valid-attr-value": {
+      "titre": "Valeur d'attribut ARIA invalide",
+      "probleme": "Un attribut aria-* a une valeur non autorisée (ex. aria-describedby vers un id inexistant).",
+      "gene": "Utilisateurs de lecteur d'écran.",
+      "correction": "Corriger la valeur ; vérifier que les id référencés existent dans la page.",
+      "wcag": ["4.1.2 Nom, rôle et valeur (A)"],
+      "rgaa": ["7.1"]
+    },
+    "aria-allowed-attr": {
+      "titre": "Attribut ARIA non autorisé sur ce rôle",
+      "probleme": "Un attribut aria-* est utilisé sur un élément dont le rôle ne le permet pas.",
+      "gene": "Utilisateurs de lecteur d'écran : comportement imprévisible selon le logiciel.",
+      "correction": "Retirer l'attribut, ou donner à l'élément un rôle qui l'accepte.",
+      "wcag": ["4.1.2 Nom, rôle et valeur (A)"],
+      "rgaa": ["7.1"]
+    },
+    "aria-prohibited-attr": {
+      "titre": "Attribut ARIA interdit sur cet élément",
+      "probleme": "Un aria-label ou aria-labelledby est posé sur un élément sans rôle (ex. un <div> simple) : la plupart des lecteurs d'écran l'ignorent.",
+      "gene": "Utilisateurs de lecteur d'écran : le nom voulu n'est pas annoncé.",
+      "correction": "Donner un rôle à l'élément (ex. role=\"region\" ou role=\"alert\"), ou placer le texte dans un titre visible.",
+      "wcag": ["4.1.2 Nom, rôle et valeur (A)"],
+      "rgaa": ["7.1"]
+    },
+    "aria-hidden-focus": {
+      "titre": "Élément masqué mais atteignable au clavier",
+      "probleme": "Un élément est caché aux technologies d'assistance (aria-hidden=\"true\") mais contient un élément focalisable.",
+      "gene": "Utilisateurs de lecteur d'écran : le focus arrive sur un élément « invisible », rien n'est annoncé.",
+      "correction": "Retirer aria-hidden, ou rendre les éléments internes non focalisables (tabindex=\"-1\", inert).",
+      "wcag": ["4.1.2 Nom, rôle et valeur (A)", "1.3.1 Information et relations (A)"],
+      "rgaa": ["10.8"]
+    },
+    "aria-required-children": {
+      "titre": "Composant ARIA incomplet",
+      "probleme": "Un rôle ARIA exige des éléments enfants précis (ex. role=\"tablist\" doit contenir des role=\"tab\") qui sont absents.",
+      "gene": "Utilisateurs de lecteur d'écran.",
+      "correction": "Ajouter les enfants requis avec le bon rôle.",
+      "wcag": ["1.3.1 Information et relations (A)"],
+      "rgaa": ["7.1"]
+    },
+    "aria-required-parent": {
+      "titre": "Élément ARIA hors de son conteneur",
+      "probleme": "Un rôle ARIA doit être dans un conteneur précis (ex. role=\"tab\" dans role=\"tablist\").",
+      "gene": "Utilisateurs de lecteur d'écran.",
+      "correction": "Placer l'élément dans le conteneur au rôle attendu.",
+      "wcag": ["1.3.1 Information et relations (A)"],
+      "rgaa": ["7.1"]
+    },
+    "aria-roles": {
+      "titre": "Rôle ARIA inexistant",
+      "probleme": "L'attribut role contient une valeur qui n'existe pas.",
+      "gene": "Utilisateurs de lecteur d'écran.",
+      "correction": "Utiliser un rôle valide, ou mieux, l'élément HTML natif.",
+      "wcag": ["4.1.2 Nom, rôle et valeur (A)"],
+      "rgaa": ["7.1"]
+    },
+    "aria-tab-name": {
+      "titre": "Onglet sans nom",
+      "probleme": "Un onglet (role=\"tab\") n'a pas de texte.",
+      "gene": "Utilisateurs de lecteur d'écran.",
+      "correction": "Donner un texte visible à chaque onglet.",
+      "wcag": ["4.1.2 Nom, rôle et valeur (A)"],
+      "rgaa": ["7.1"]
+    },
+    "nested-interactive": {
+      "titre": "Éléments cliquables imbriqués",
+      "probleme": "Un élément interactif en contient un autre (ex. un bouton dans un lien).",
+      "gene": "Utilisateurs de lecteur d'écran et du clavier : l'élément intérieur est souvent inaccessible.",
+      "correction": "Séparer les deux éléments.",
+      "wcag": ["4.1.2 Nom, rôle et valeur (A)"],
+      "rgaa": ["7.1"]
+    },
+    "duplicate-id-aria": {
+      "titre": "Identifiant dupliqué utilisé par ARIA",
+      "probleme": "Un même id est présent plusieurs fois et sert à relier une étiquette ou une description.",
+      "gene": "Utilisateurs de lecteur d'écran : la mauvaise étiquette peut être annoncée.",
+      "correction": "Rendre chaque id unique dans la page.",
+      "wcag": ["4.1.2 Nom, rôle et valeur (A)"],
+      "rgaa": ["8.2"]
+    },
+    "scrollable-region-focusable": {
+      "titre": "Zone défilante inaccessible au clavier",
+      "probleme": "Une zone avec barre de défilement ne peut pas recevoir le focus : impossible de la faire défiler au clavier.",
+      "gene": "Utilisateurs du clavier seul.",
+      "correction": "Ajouter tabindex=\"0\" et un nom (aria-label) à la zone, ou y placer un élément focalisable.",
+      "wcag": ["2.1.1 Clavier (A)"],
+      "rgaa": ["7.3"]
+    },
+    "meta-viewport": {
+      "titre": "Zoom bloqué sur mobile",
+      "probleme": "La balise meta viewport interdit ou limite le zoom (user-scalable=no ou maximum-scale trop bas).",
+      "gene": "Personnes malvoyantes sur mobile.",
+      "correction": "Retirer user-scalable=no et maximum-scale.",
+      "wcag": ["1.4.4 Redimensionnement du texte (AA)"],
+      "rgaa": ["10.4"]
+    },
+    "target-size": {
+      "titre": "Cible cliquable trop petite",
+      "probleme": "Un élément cliquable fait moins de 24 × 24 px et est trop proche d'un autre.",
+      "gene": "Personnes avec tremblements ou troubles moteurs, utilisateurs sur écran tactile.",
+      "correction": "Agrandir la zone cliquable (padding) ou espacer les cibles.",
+      "wcag": ["2.5.8 Taille de la cible (minimum) (AA, WCAG 2.2)"],
+      "rgaa": ["hors RGAA 4.1 (critère WCAG 2.2)"]
+    },
+    "meta-refresh": {
+      "titre": "Rechargement automatique de la page",
+      "probleme": "La page se recharge ou redirige automatiquement après un délai.",
+      "gene": "Personnes qui lisent lentement, utilisateurs de lecteur d'écran.",
+      "correction": "Supprimer le rafraîchissement automatique, ou laisser l'utilisateur le déclencher.",
+      "wcag": ["2.2.1 Réglage du délai (A)"],
+      "rgaa": ["13.1"]
+    }
+  }
+}
