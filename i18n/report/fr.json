@@ -99,6 +99,7 @@
   "md.header": "# {name} — WCAG {level}",
   "md.meta": "URL : `{url}` · axe-core {version} · tags : {tags}",
   "md.counts": "Règles réussies : **{passes}** · non applicables : {inapplicable} · à vérifier manuellement : **{review}**",
+  "md.cursive": "Contraste des textes en écriture liée, ignorés par axe-core et vérifiés par le complément du pilote : {checked} {checked, plural, one {élément} other {éléments}}, {failed} sous le seuil.",
   "md.new": "## Nouveaux défauts (bloquants) : {count}",
   "md.tolerated": "## Défauts connus tolérés (référence initiale) : {count}",
   "md.fixed": "## Corrigés depuis la référence (à retirer avec `npm run a11y:baseline`) : {count}",
@@ -152,5 +153,15 @@
   "summary.counts": "Étapes de parcours couvertes : **{steps}** · violations tolérées : **{violations}** · exclusions justifiées : **{exclusions}**",
   "summary.tableHead": "| Étape | Niveau | URL | Défauts tolérés | Problèmes |",
   "summary.exception": "- Exception **{id}** — {title} : {reason} (expire le {expires})",
-  "summary.untranslated": "{rule} (explication à rédiger)"
+  "summary.untranslated": "{rule} (explication à rédiger)",
+  "rtl.describe": "Mise en page de droite à gauche (vérifications automatisables)",
+  "rtl.feature": "Langues écrites de droite à gauche",
+  "rtl.t.served": "Chaque page est servie avec sa langue et le sens de droite à gauche, avant tout script",
+  "rtl.t.mirrored": "La mise en page est inversée : en-tête, lien d'évitement et libellés commencent à droite",
+  "rtl.t.noOverflow": "Aucune page ne défile horizontalement de droite à gauche",
+  "rtl.t.tabs": "Les onglets suivent le sens de lecture : Flèche gauche passe à l'onglet suivant",
+  "rtl.t.isolation": "Les valeurs de gauche à droite sont isolées, les adresses e-mail se saisissent de gauche à droite, les dates suivent la langue",
+  "rtl.t.axeGap": "axe-core ignore le contraste du texte arabe (limite de l'outil, compensée par le pilote)",
+  "list.sep": ", ",
+  "summary.sep": " ; "
 }

@@ -11,9 +11,9 @@ on:
         type: boolean
         default: false
       report_locale:
-        description: "Language of the reports (en, fr)"
+        description: "Language of the reports (en, fr, ar)"
         type: choice
-        options: [en, fr]
+        options: [en, fr, ar]
         default: en
 
 permissions:
@@ -100,7 +100,7 @@ jobs:
         with: { name: lighthouse, path: lighthouse-report/, retention-days: 30 }
 
   deck:
-    name: Presentation — EN and FR decks generated from the tables
+    name: Presentation — EN, FR and AR decks generated from the tables
     runs-on: ubuntu-24.04
     needs: lint
     steps:

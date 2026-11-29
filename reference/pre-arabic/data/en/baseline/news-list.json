@@ -1,0 +1,8 @@
+{
+  "step": "news-list",
+  "locale": "en",
+  "level": "A",
+  "url": "/en/news",
+  "axe": "4.14.1",
+  "findings": []
+}

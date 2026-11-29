@@ -22,7 +22,7 @@ for (const locale of locales) {
     r('summary.counts', { steps: steps.length, violations: total, exclusions: exclusions.length }), '',
     r('summary.tableHead'), '|---|---|---|---|---|',
     ...steps.sort((a, b) => b.findings.length - a.findings.length || a.step.localeCompare(b.step)).map((s) =>
-      `| ${s.step} | ${s.level} | \`${s.url}\` | ${s.findings.length} | ${[...new Set(s.findings.map((f) => title(f.rule)))].join(' ; ') || '—'} |`),
+      `| ${s.step} | ${s.level} | \`${s.url}\` | ${s.findings.length} | ${[...new Set(s.findings.map((f) => title(f.rule)))].join(r('summary.sep')) || '—'} |`),
     '',
   );
 }

@@ -10,7 +10,9 @@
     "recap": "Accessibility recap",
     "pilot": "Pilot v0.1",
     "proposal": "Proposal v0.2",
-    "next": "Next steps"
+    "next": "Next steps",
+    "languages": "Languages",
+    "evaluation": "Manual evaluation"
   },
   "labels": {
     "critHead": [
@@ -482,7 +484,7 @@
     "imageCaption": "Zoomed screenshot attached to the report, one per new defect.",
     "howTitle": "How it is produced",
     "how": [
-      "A catalogue of 47 axe rules explained in English and French, versioned in the repository",
+      "A catalogue of 47 axe rules explained in English, French and Arabic, versioned in the repository",
       "The “Where” is computed in the page: nature, text read, neighbour, section",
       "The same sheet in the failure message, in Allure and in the GitHub summary",
       {
@@ -608,21 +610,124 @@
     "next": [
       {
         "h": "Trapped pages",
-        "d": "Create the twin pages with the 15 targeted defects"
-      },
-      {
-        "h": "Dedicated tests",
-        "d": "Add the 4 Playwright tests: trap, reflow, focus, target size"
+        "d": "Create the twin pages with the 15 targeted defects and the 4 dedicated Playwright tests"
       },
       {
         "h": "Measure",
         "d": "Compare expected and observed detection, per level and per tool"
       },
       {
+        "h": "CX evaluation",
+        "d": "Manual pass on the same build, record filled in, gaps classified"
+      },
+      {
+        "h": "Arabic review",
+        "d": "Native review of the Arabic tables by colleagues in Morocco"
+      },
+      {
         "h": "Expert review",
-        "d": "Have the RGAA mappings of the catalogue reviewed, then run the manual grid"
+        "d": "Have the RGAA mappings reviewed, then run the manual grid"
       }
     ],
-    "notes": "To conclude, the decision expected is to launch version 0.2 of the pilot.\nFour steps. One: create the trapped pages, twins of the compliant pages, with the fifteen defects. Two: write the four Playwright tests dedicated to what axe does not see but a script can measure. Three: measure the gap between the forecast detection and the actual detection. Four: have an expert review the RGAA mappings of the explanation catalogue, then run the human review on what remains.\nIn the end, we will know precisely, level by level, what automation covers and where the manual effort must go. That is exactly the information missing today to size accessibility on a real project."
+    "notes": "To conclude, the decision expected is to launch version 0.2 of the pilot.\nFive steps. One: create the trapped pages, twins of the compliant pages, with the fifteen defects, and write the four Playwright tests dedicated to what axe does not see but a script can measure. Two: measure the gap between the forecast detection and the actual detection. Three: have the Customer Experience team run its manual evaluation on the same build, with the environment record, and classify every gap. Four: have the Arabic tables reviewed by our colleagues in Morocco. Five: have an expert review the RGAA mappings of the explanation catalogue, then run the human review on what remains.\nIn the end, we will know precisely, level by level and language by language, what automation covers and where the manual effort must go. That is exactly the information missing today to size accessibility on a real project."
+  },
+  "s20": {
+    "title": "Third language: Arabic, written right to left",
+    "changesTitle": "What right to left changes",
+    "changes": [
+      {
+        "b": "Direction set by the server: ",
+        "t": "lang=\"ar\" and dir=\"rtl\" on the page before any script runs (WCAG 3.1.1)."
+      },
+      {
+        "b": "Mirrored layout: ",
+        "t": "header, menus, forms and tables start on the right, thanks to CSS logical properties."
+      },
+      {
+        "b": "Isolated values: ",
+        "t": "tracking numbers, email addresses and search terms keep their left-to-right order."
+      },
+      {
+        "b": "Six plural forms: ",
+        "t": "Arabic distinguishes zero, one, two, a few, many and other; every message covers them."
+      },
+      {
+        "b": "Moroccan conventions (ar-MA): ",
+        "t": "Latin digits and Maghreb month names, chosen for the reviewers in Morocco."
+      }
+    ],
+    "resultsTitle": "What the tests show",
+    "results": [
+      {
+        "b": "Same defects: ",
+        "t": "the 13 journey steps give the same rules, elements and severities as in English and French."
+      },
+      {
+        "b": "6 new checks: ",
+        "t": "direction, mirroring, no horizontal scrolling, arrow keys in the tabs, isolation, tool gap."
+      },
+      {
+        "em": true,
+        "t": "Finding: axe-core skipped the contrast of Arabic text, taken for icons. The pilot now checks it."
+      },
+      {
+        "b": "Translations: ",
+        "t": "draft, to be reviewed by native speakers in Morocco."
+      }
+    ],
+    "notes": "The portal, the tests, the reports and this presentation now exist in a third language: Arabic, which is written from right to left.\nRight to left is not only a translation. The server declares the language and the direction before any script runs. The whole layout is mirrored: the logo, the menus and the form labels start on the right. Values that are always written left to right, such as a tracking number or an email address, are isolated so that they keep their order. And Arabic has six plural forms, against two in English: every message covers them.\nWe chose Moroccan conventions, Latin digits and Maghreb month names, because the native review will be done by colleagues in Morocco. It is a one-line setting if another audience is targeted.\nThe result: on the 13 steps of the journeys, the Arabic site has exactly the same defects as the English and French sites. Six checks specific to right to left were added.\nAnd one real finding: axe-core did not check the contrast of Arabic text. Its heuristic for icon fonts takes joined Arabic letters for icons and skips them. Without a complement, a contrast defect in Arabic would go unnoticed. The pilot now checks these texts with axe's own colour functions, and a diagnostic test will tell us if a future version of axe fixes it.\nThe translations are a draft: they will be reviewed by native speakers before any use."
+  },
+  "s21": {
+    "title": "Comparing with a manual evaluation (CX team)",
+    "steps": [
+      {
+        "h": "Same build",
+        "d": "The site runs in a GitHub Codespace whose port is made public. The footer shows “Version · commit”, and the Allure report shows the same value."
+      },
+      {
+        "h": "Known conditions",
+        "d": "The evaluator fills in a record per session: browser and exact version, system, extensions, zoom, fonts, forced colours, window size, assistive technology."
+      },
+      {
+        "h": "Gaps classified",
+        "d": "Each difference with the automated report is one of three kinds: outside what a tool can check, difference of environment, or tool error."
+      }
+    ],
+    "leadIn": "Recorded automatically by every run (Allure, Environment): ",
+    "text": "site version and commit, exact Chromium version, window 1280 × 900, zoom 100 %, display preferences (colour scheme, reduced motion, forced colours), browser language, time zone, extensions (none), operating system, Node.js and the exact version of 14 libraries.",
+    "notes": "The next step is to confront the automated results with a manual WCAG evaluation, done by someone from the Customer Experience team.\nFor the comparison to mean something, three conditions.\nOne: the same build. The site stays dynamic, in a Codespace whose port is made public. The footer of every page shows the version and the commit, and the Allure report shows the same value. If they differ, we are not comparing the same thing. One limit to know: the Codespace stops after thirty minutes of inactivity, and only its owner can restart it.\nTwo: known conditions. The evaluator fills in a record for each session: the browser and its exact version, the system, the extensions, the zoom, the fonts, the forced colours, the window size and the assistive technology. The record and its reference values are in the guide, in the repository.\nThree: every gap is classified. Either the tool cannot check it, or the environment differs, or the tool made a mistake.\nOn the automated side, everything is now recorded on every run, down to the exact version of each library."
+  },
+  "s22": {
+    "title": "Does the browser change the results?",
+    "head": [
+      "What is tested",
+      "Does the browser matter?",
+      "What we do"
+    ],
+    "rows": [
+      [
+        "Rules checked by axe: names, ARIA, labels",
+        "Rarely: same results from one engine to another",
+        "Chromium on every pull request, blocking"
+      ],
+      [
+        "Rendering rules, such as colour contrast",
+        "Sometimes: a result can move between “violation” and “to review”",
+        "Proposal: Firefox and WebKit every night, not blocking, reading the items to review"
+      ],
+      [
+        "What the screen reader announces",
+        "A lot: each browser and screen reader pair behaves differently",
+        "Manual passes: NVDA + Firefox (RGAA reference), NVDA or JAWS + Chrome or Edge, VoiceOver + Safari"
+      ],
+      [
+        "Zoom, fonts, forced colours",
+        "Yes: user settings change the page",
+        "Settings recorded, and reset to default for the evaluation"
+      ]
+    ],
+    "leadIn": "No golden rule says “run axe in every browser”. ",
+    "text": "The recognised practice (W3C WCAG-EM, RGAA, GOV.UK) is to define a reference set of browsers and assistive technologies, to test manually with it, and to record the environment. Playwright's WebKit is not Safari.",
+    "notes": "Does the browser change the results? Yes, but not everywhere in the same way.\nFor the rules that axe checks, names, ARIA attributes, labels, the results are almost the same from one engine to another. Chromium, which is the engine of Chrome and Edge, remains our reference on every pull request.\nRendering rules are the exception, colour contrast first. Depending on the engine, the same element can be reported as a violation or as an item to review. Hence the proposal: also run Firefox and WebKit every night, without blocking, and read the items to review.\nWhere the browser really matters is with assistive technologies. Each browser exposes the page through a different interface, and each browser and screen reader pair behaves differently. That can only be seen manually: NVDA with Firefox, which is the RGAA reference, then NVDA or JAWS with Chrome or Edge, the most common pairs, and VoiceOver with Safari if Apple devices are available.\nFinally, the user's own settings, zoom, fonts, forced colours, change the page: they are recorded, and reset to default for the evaluation.\nSo there is no golden rule saying “run axe in every browser”. The recognised practice is to define a reference set, test manually with it, and record the environment. And one detail that matters: Playwright's WebKit is not Safari."
   }
 }

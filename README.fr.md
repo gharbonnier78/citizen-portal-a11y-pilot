@@ -76,19 +76,21 @@ i18n/
 
 | Couche | Comment la langue est choisie |
 |---|---|
-| Site | Préfixe d'URL : `/en/…`, `/fr/…`. Le serveur fixe `<html lang dir>`, le titre et la description avant tout script. Un sélecteur de langue accessible est dans l'en-tête (chaque langue écrite dans sa propre langue, avec son propre `lang`). |
+| Site | Préfixe d'URL : `/en/…`, `/fr/…`, `/ar/…` (arabe, de droite à gauche). Le serveur fixe `<html lang dir>`, le titre et la description avant tout script. Un sélecteur de langue accessible est dans l'en-tête (chaque langue écrite dans sa propre langue, avec son propre `lang`). |
 | Back-end simulé | `?lang=` sur chaque appel ; données dans `server/fixtures/<langue>/`. |
-| Tests | Un projet Playwright par langue du site (`site-en`, `site-fr`) ; les parcours trouvent les éléments par leur libellé **traduit**. `SITE_LOCALES=fr` restreint l'exécution. |
+| Tests | Un projet Playwright par langue du site (`site-en`, `site-fr`, `site-ar`) ; les parcours trouvent les éléments par leur libellé **traduit**. Les langues de droite à gauche ont aussi `rtl-<langue>` : sens servi avant tout script, mise en page inversée, absence de défilement horizontal, flèches dans les onglets, valeurs isolées. `SITE_LOCALES=fr` restreint l'exécution. |
 | Rapports | `REPORT_LOCALE` (`en` par défaut), **indépendante de la langue du site** : on peut tester le site français avec un rapport en anglais. L'interface Allure suit `REPORT_LOCALE`. Le diagnostic brut d'axe reste en anglais et est signalé comme tel. |
 | Références initiales | Une par langue du site : `a11y/baseline/<langue>/<étape>.json`. Elles ne contiennent que des faits indépendants de la langue. |
-| Présentation | `npm run deck` produit `presentation/accessibility-pilot-wcag_<version>_en.pptx` et `presentation/pilote-accessibilite-wcag_<version>_fr.pptx` avec le même générateur ; captures par langue avec `npm run deck:images`. |
+| Présentation | `npm run deck` produit `presentation/accessibility-pilot-wcag_<version>_en.pptx` et `presentation/pilote-accessibilite-wcag_<version>_fr.pptx` et `…_ar.pptx` avec le même générateur (le deck arabe est inversé : positions, colonnes des tableaux, graphiques) ; captures par langue avec `npm run deck:images`. |
 
 Contrôles qualité :
 - **Lint** : `formatjs/no-literal-string-in-jsx` interdit tout texte écrit directement dans le JSX.
 - **Pseudo-langue `en-XA`** : chaque texte est accentué, allongé d'environ 30 % et encadré par ⟦ ⟧ ; le projet `pseudo-en-XA` échoue si un texte visible n'est pas traduit (en dur) ou si une page défile horizontalement.
 - **Tests unitaires** (`tests/unit/catalogue.spec.js`) : parité des clés, mêmes arguments ICU, catégories de pluriel CLDR, mêmes longueurs de listes, explications de règles dans toutes les langues, chaque défaut connu expliqué.
 
-Ajouter une langue : la déclarer dans `i18n/locales.json`, créer les tables `site`, `report`, `rules`, `deck` et le dossier `server/fixtures/<langue>/`, puis lancer `npm run a11y:baseline`. Les tests unitaires listent tout ce qui manque. L'arabe (de droite à gauche) est prévu en phase 2 : la CSS utilise déjà des propriétés logiques, et les contrôles de pluriel exigeront les six formes CLDR de l'arabe.
+Ajouter une langue : la déclarer dans `i18n/locales.json`, créer les tables `site`, `report`, `rules`, `deck` et le dossier `server/fixtures/<langue>/`, puis lancer `npm run a11y:baseline`. Les tests unitaires listent tout ce qui manque. **L'arabe** (phase 2) est en place en **version de travail** : conventions marocaines (`ar-MA`), six formes de pluriel, valeurs isolées par des marques Unicode, mise en page inversée grâce aux propriétés CSS logiques. Il attend une relecture native : voir [i18n/review/ar.md](i18n/review/ar.md) et la grille de relecture produite par `npm run i18n:review ar`.
+
+Non-régression des autres langues : `npm run compare:fr-reference` (le français face à la version d'avant l'internationalisation) et `npm run compare:pre-arabic` (l'anglais et le français face à la version juste avant l'arabe). Les deux échouent à tout écart inattendu.
 
 ---
 
@@ -182,6 +184,8 @@ D'une manière générale, l'automatisation ne juge pas :
 - la **logique** de navigation et la compréhension du contenu ;
 - l'**expérience réelle** au clavier, avec un lecteur d'écran, en zoom 200 % ou en commande vocale ;
 - les vidéos (sous-titres, audiodescription), les animations et les contenus complexes.
+
+**Limite de l'outil découverte avec l'arabe.** axe-core 4.14 ignore le contraste de nombreux textes arabes : son heuristique de détection des polices d'icônes (« ligatures d'icônes ») compare une lettre dessinée seule avec le mot entier, et les lettres arabes liées lui paraissent être une icône. Les règles de contraste classent alors le texte *non applicable*, et un vrai défaut passe inaperçu. Le pilote ajoute un complément pour les écritures liées (`tests/support/cursive-contrast.js`) : il calcule le contraste des textes ignorés par axe, avec les fonctions de couleur et les seuils d'axe lui-même, et ses constats passent par la même référence et les mêmes rapports, marqués `pilotComplement`. Le test de diagnostic `rtl-ar › axe-core ignore le contraste du texte arabe` échouera le jour où axe-core évaluera lui-même ce texte.
 
 → Compléter par une revue manuelle et des essais avec des technologies d'assistance : [docs/manual-verification.fr.md](docs/manual-verification.fr.md).
 

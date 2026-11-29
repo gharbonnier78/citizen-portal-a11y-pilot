@@ -1,0 +1,144 @@
+{
+ "tests": {
+  "Accueil → recherche → informations officielles → article @a11y": {
+   "status": "failed",
+   "steps": [
+    "Before Hooks [passed]",
+    "  Fixture \"browser\" [passed]",
+    "    Launch browser [passed]",
+    "  Fixture \"_localeParam\" [passed]",
+    "  Fixture \"context\" [passed]",
+    "    Create context [passed]",
+    "  Fixture \"page\" [passed]",
+    "    Create page [passed]",
+    "  Fixture \"t\" [passed]",
+    "Ouvrir la page d'accueil [passed]",
+    "  Navigate [passed]",
+    "  Expect \"toBeVisible\" [passed]",
+    "  Expect \"toBeVisible\" [passed]",
+    "Accessibilité WCAG AA — Accueil [failed]",
+    "  Wait for load state [passed]",
+    "  [A11Y-LEVEL] La page déclare AA, l'étape « home » teste AA [passed]",
+    "  Evaluate [passed]",
+    "  Evaluate [passed]",
+    "  Evaluate [passed]",
+    "  Evaluate [passed]",
+    "  Create page [passed]",
+    "  Evaluate [passed]",
+    "  Evaluate [passed]",
+    "  Evaluate [passed]",
+    "  Evaluate [passed]",
+    "  Evaluate [passed]",
+    "  Close page [passed]",
+    "  Evaluate [passed]",
+    "  Evaluate [passed]",
+    "  Evaluate [passed]",
+    "  Evaluate [passed]",
+    "  Screenshot [passed]",
+    "  Evaluate [passed]",
+    "  a11y-home-defect-1-button-name.png [?]",
+    "  a11y-home-summary.md [?]",
+    "  Evaluate [passed]",
+    "  Screenshot [passed]",
+    "  Evaluate [passed]",
+    "  a11y-home-screenshot.png [?]",
+    "  a11y-home-axe.json [?]",
+    "  [A11Y-EXCLUSION] Exclusion expirée sur « home » [passed]",
+    "  [A11Y-NEW] 1 nouveau défaut d'accessibilité — Accueil (zone AA, /fr/)\nCes défauts ne figurent pas dans la référence initiale : ils doivent être corrigés avant fusion.\n\n1. BOUTON SANS NOM\n   Problème     : Un bouton n'a aucun texte lisible par les technologies d'assistance (souvent : une icône seule).\n   Où           : bouton sans texte lisible (affiche seulement « ⚙ »), juste après « Rechercher », section « Bienvenue sur le portail citoyen »\n   Élément      : <button type=\"button\" class=\"secondary\"><span aria-hidden=\"true\">⚙</span></button>\n   Qui est gêné : Utilisateurs de lecteur d'écran : ils entendent « bouton » sans savoir à quoi il sert. Utilisateurs de commande vocale : ils ne peuvent pas le nommer.\n   Gravité      : Bloquant — certaines personnes ne peuvent pas utiliser cet élément\n   Correction   : Ajouter un texte visible dans le bouton, ou à défaut aria-label=\"…\" décrivant l'action (ex. « Envoyer par e-mail »).\n   Référentiels : WCAG 4.1.2 Nom, rôle et valeur (A) · RGAA 7.1, 11.9\n   Règle axe    : button-name — https://dequeuniversity.com/rules/axe/4.14/button-name?application=playwright\n\nCapture zoomée de chaque défaut : pièces jointes « a11y-…-defect-N-….png » du rapport Allure. [failed]",
+    "screenshot [?]",
+    "error-context [?]",
+    "trace [?]",
+    "After Hooks [passed]",
+    "  Fixture \"t\" [passed]",
+    "  Fixture \"page\" [passed]",
+    "  Fixture \"context\" [passed]",
+    "    Close context [passed]",
+    "  Fixture \"_localeParam\" [passed]",
+    "  Fixture \"siteLocale\" [passed]"
+   ],
+   "labels": [
+    [
+     "epic",
+     "Portail citoyen"
+    ],
+    [
+     "feature",
+     "Information du citoyen"
+    ],
+    [
+     "severity",
+     "critical"
+    ],
+    [
+     "story",
+     "Consulter une information officielle"
+    ],
+    [
+     "tag",
+     "WCAG-AA"
+    ],
+    [
+     "tag",
+     "a11y"
+    ],
+    [
+     "wcag_level",
+     "AA"
+    ]
+   ]
+  }
+ },
+ "axe": {
+  "home": {
+   "passes": [
+    "aria-allowed-attr",
+    "aria-conditional-attr",
+    "aria-deprecated-role",
+    "aria-hidden-body",
+    "aria-hidden-focus",
+    "aria-prohibited-attr",
+    "aria-required-attr",
+    "aria-roles",
+    "aria-valid-attr",
+    "aria-valid-attr-value",
+    "button-name",
+    "bypass",
+    "color-contrast",
+    "document-title",
+    "duplicate-id-aria",
+    "form-field-multiple-labels",
+    "html-has-lang",
+    "html-lang-valid",
+    "label",
+    "link-name",
+    "list",
+    "listitem",
+    "meta-viewport",
+    "nested-interactive",
+    "target-size",
+    "valid-lang"
+   ],
+   "violations": [
+    [
+     "button-name",
+     ".secondary"
+    ]
+   ],
+   "incomplete": []
+  }
+ },
+ "synth": {
+  "a11y-home-summary.md": "# Accueil — WCAG AA\nURL : `/fr/` · axe-core 4.14.1 · tags : wcag2a, wcag21a, wcag22a, wcag2aa, wcag21aa, wcag22aa\nRègles réussies : **26** · non applicables : 38 · à vérifier manuellement : **0**\n\n## Nouveaux défauts (bloquants) : 1\n\n### 1. Bouton sans nom\n\n| | |\n|---|---|\n| **Problème** | Un bouton n'a aucun texte lisible par les technologies d'assistance (souvent : une icône seule). |\n| **Où** | bouton sans texte lisible (affiche seulement « ⚙ »), juste après « Rechercher », section « Bienvenue sur le portail citoyen » |\n| **Élément** | `<button type=\"button\" class=\"secondary\"><span aria-hidden=\"true\">⚙</span></button>` |\n| **Qui est gêné** | Utilisateurs de lecteur d'écran : ils entendent « bouton » sans savoir à quoi il sert. Utilisateurs de commande vocale : ils ne peuvent pas le nommer. |\n| **Gravité** | Bloquant — certaines personnes ne peuvent pas utiliser cet élément |\n| **Correction** | Ajouter un texte visible dans le bouton, ou à défaut aria-label=\"…\" décrivant l'action (ex. « Envoyer par e-mail »). |\n| **Référentiels** | WCAG 4.1.2 Nom, rôle et valeur (A) · RGAA 7.1, 11.9 |\n| **Règle axe** | [button-name](https://dequeuniversity.com/rules/axe/4.14/button-name?application=playwright) — sélecteur `.secondary` |\n\n<details><summary>Diagnostic technique d'axe (anglais)</summary>\n\n```\nFix any of the following:\n  Element does not have inner text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element does not have an implicit (wrapped) <label>\n  Element does not have an explicit <label>\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"\n```\n</details>\n\n\n## Défauts connus tolérés (référence initiale) : 0\n\n_Aucune._\n\n\n## Corrigés depuis la référence (à retirer avec `npm run a11y:baseline`) : 0\n\n_Aucune._\n\n\n## Exceptions justifiées appliquées : 0\n\n\n## À vérifier par un humain (axe n'a pas pu conclure) : 0\n\n_Aucun._\n"
+ },
+ "attachments": {
+  "Accueil → recherche → informations officielles → article @a11y": [
+   "a11y-home-defect-1-button-name.png",
+   "a11y-home-summary.md",
+   "a11y-home-screenshot.png",
+   "a11y-home-axe.json",
+   "screenshot",
+   "error-context",
+   "trace"
+  ]
+ }
+}

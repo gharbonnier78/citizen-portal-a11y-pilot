@@ -3,13 +3,16 @@
 //   node scripts/snapshot-site.mjs <locale> <output.json> [screenshotDir]
 // Interactions use the translation tables, never hard-coded labels.
 import { chromium } from '@playwright/test';
-import { writeFileSync, mkdirSync } from 'node:fs';
-import { translator } from '../i18n/lib/catalog.js';
+import { writeFileSync, mkdirSync, readFileSync } from 'node:fs';
+import { translator, localeInfo } from '../i18n/lib/catalog.js';
 
 const [locale = 'en', output = `snapshot-${locale}.json`, shots] = process.argv.slice(2);
 const t = translator('site', locale);
 const BASE = `http://localhost:${process.env.PORT ?? 4173}/${locale}`;
-const SEARCH = { en: 'birth', fr: 'naissance' }[locale] ?? 'birth';
+const SEARCH = { en: 'birth', fr: 'naissance', ar: 'الازدياد' }[locale] ?? 'birth';
+const me = JSON.parse(readFileSync(new URL(`../server/fixtures/${localeInfo(locale).from ?? locale}/me.json`, import.meta.url), 'utf8'));
+// "Next tab" key: ArrowRight in left-to-right languages, ArrowLeft in right-to-left ones (ARIA APG).
+const NEXT = localeInfo(locale).dir === 'rtl' ? 'ArrowLeft' : 'ArrowRight';
 
 const browser = await chromium.launch(process.env.CHROMIUM_EXECUTABLE_PATH ? { executablePath: process.env.CHROMIUM_EXECUTABLE_PATH } : {});
 const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, locale: t.intl, timezoneId: 'Europe/Paris' });
@@ -43,8 +46,8 @@ await page.getByRole('button', { name: t('bc.action.continue') }).click(); await
 await page.getByRole('button', { name: t('bc.action.submit') }).click(); await page.getByTestId('reference').waitFor(); await snap('bc-confirmation');
 await page.goto(`${BASE}/sign-in`); await snap('sign-in');
 await page.getByLabel(t('login.identifier')).fill('camille'); await page.getByLabel(t('login.password')).fill('demo');
-await page.getByRole('button', { name: t('login.submit') }).click(); await page.getByText('Camille Martin').waitFor(); await snap('my-account');
-await page.getByRole('tab', { name: t('account.tabs.requests') }).focus(); await page.keyboard.press('ArrowRight'); await snap('my-account-documents');
+await page.getByRole('button', { name: t('login.submit') }).click(); await page.getByText(`${me.firstName} ${me.lastName}`).waitFor(); await snap('my-account');
+await page.getByRole('tab', { name: t('account.tabs.requests') }).focus(); await page.keyboard.press(NEXT); await snap('my-account-documents');
 await page.goto(`${BASE}/contact`); await snap('contact');
 await page.goto(`${BASE}/accessibility`); await snap('accessibility');
 await page.goto(`${BASE}/does-not-exist`); await snap('not-found');

@@ -1,0 +1,11 @@
+{
+  "firstName":"كاميل","lastName":"مارتان","birthDate":"1984-03-12","address":"12 زنقة الليلك، 75011 باريس",
+  "requests":[
+    {"reference":"DEM-2026-000142","label":"عقد الازدياد — نسخة كاملة","status":"أُرسل عبر البريد","updated":"2026-11-14"},
+    {"reference":"DEM-2026-000097","label":"تغيير العنوان","status":"منجز","updated":"2026-09-30"}
+  ],
+  "documents":[
+    {"id":"tax-notice-2026","label":"الإشعار الضريبي لسنة 2026","format":"PDF","size":"212 ك.ب"},
+    {"id":"benefits-certificate","label":"شهادة الاستفادة من الحقوق","format":"PDF","size":"98 ك.ب"}
+  ]
+}

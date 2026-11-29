@@ -5,10 +5,13 @@
       "id": "EXC-001",
       "rule": "aria-command-name",
       "selector": ".third-party-chat [role=\"button\"]",
-      "steps": ["contact-form"],
+      "steps": [
+        "contact-form"
+      ],
       "reason": {
         "en": "Chat widget supplied by a third party, cannot be modified by the team. Fix requested from the vendor; accessible alternative: the contact form on the same page.",
-        "fr": "Widget de chat fourni par un tiers, non modifiable par l'équipe. Correctif demandé à l'éditeur ; alternative accessible : formulaire de contact de la même page."
+        "fr": "Widget de chat fourni par un tiers, non modifiable par l'équipe. Correctif demandé à l'éditeur ; alternative accessible : formulaire de contact de la même page.",
+        "ar": "أداة دردشة يوفّرها طرف ثالث، ولا يمكن للفريق تعديلها. طُلب التصحيح من المورّد؛ البديل القابل للوصول: استمارة الاتصال في الصفحة نفسها."
       },
       "owner": "Test Authority",
       "ticket": "VND-1234",

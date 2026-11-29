@@ -71,7 +71,7 @@ For each gap between your findings and the automated report, say which kind it i
 
 ## Minimal protocol per journey (about 30 min per journey)
 
-Replay **the same journeys** as the automated tests, in **each site language** (`/en/…`, `/fr/…`).
+Replay **the same journeys** as the automated tests, in **each site language** (`/en/…`, `/fr/…`, `/ar/…`).
 
 ### 1. Keyboard only (no mouse)
 - [ ] The first Tab reaches "Skip to main content".
@@ -105,6 +105,8 @@ Replay **the same journeys** as the automated tests, in **each site language** (
 - [ ] Changing language keeps you on the same page, and the focus starts again at the top of the page.
 - [ ] Dates, numbers and plurals read naturally in each language ("1 result", "4 errors to fix").
 - [ ] No text remains in the other language (labels, error messages, page titles, alternatives).
+- [ ] **Arabic (`/ar/…`)**: the whole page reads from right to left (header, menus, labels, tables); tracking numbers, email addresses and dates keep their order; the screen reader uses an Arabic voice (NVDA with an Arabic voice, or VoiceOver).
+- [ ] **Arabic, contrast**: check the contrast of Arabic texts with a measuring tool. axe-core 4.14 skips many of them (see the README); the pilot compensates, but a human check remains the reference.
 
 ## Trap defect present in the pilot
 

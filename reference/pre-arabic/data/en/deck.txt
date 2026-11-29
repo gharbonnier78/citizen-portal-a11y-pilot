@@ -1,0 +1,375 @@
+## Slide 1
+Testing accessibility automatically: what is checked, and what is not
+Pilot on a fictitious citizen portal — WCAG/RGAA recap, actual coverage, and the target for what comes next
+A
+AA
+AAA
+-- notes --
+This presentation answers three simple questions.
+One: what accessibility is, and how many rules exist at each level.
+Two: which of these rules an automated tool such as axe-core can check, and what our pilot actually covers today.
+Three: how to organise the pilot to measure this properly, with compliant pages and deliberately faulty pages at each level.
+I will start with a recap, without jargon.
+
+## Slide 2
+Three messages to remember
+1
+The obligation is level AA
+In France, the RGAA (106 criteria) turns the 50 WCAG 2.1 level A and AA criteria into checks. Level AAA is not required.
+2
+The tool only sees part of it
+axe-core touches 16 of the 31 A criteria, 7 of the 24 AA and 5 of the 31 AAA, often only partially. The higher the level, the less it helps.
+3
+Measure with known defects
+Compliant pages and trapped pages, with 5 defects per level, make it possible to measure what the test chain really detects.
+-- notes --
+If you only remember three things.
+One: the legal obligation is level AA. The RGAA, the French standard, has 106 criteria that check the 50 level A and AA criteria of WCAG 2.1.
+Two: the automated tool only sees part of the picture. At level A, axe touches about half of the criteria; at level AA, less than a third; at level AAA, almost nothing. And “touches” often means “partially”.
+Three: to know what our test chain really detects, we must challenge it with known defects, planted on purpose. Pilot v0.1 did this partially; I propose to do it systematically.
+
+## Slide 3
+Digital accessibility in one minute
+Making sure everyone can use an online service, whatever their disability or situation: blind, partially sighted, deaf, with reduced mobility, with cognitive impairments… but also in bright sunlight, with an arm in plaster, or in old age.
+P
+Perceivable
+Information must be perceivable in another way: text for an image, captions for a video, sufficient contrast.
+O
+Operable
+Everything must work with the keyboard, without traps, without imposed time limits, with a visible focus.
+U
+Understandable
+Clear text, predictable behaviour, errors explained and help to fix them.
+R
+Robust
+The code must be readable by assistive technologies: right names, roles and states.
+Legal framework in France: law of 11 February 2005 (article 47), decree 2019-768 and RGAA 4.1.2 for public services. The European Accessibility Act has extended the obligation to many private services since 28 June 2025.
+-- notes --
+Digital accessibility means that everyone can use an online service. Not only people with a permanent disability: also someone in a temporary or passing situation.
+The WCAG rules are organised around four principles, which are easy to remember with the acronym “POUR”.
+Perceivable: you must be able to perceive the information through another sense. Operable: you must be able to do everything with the keyboard, without traps. Understandable: the content and the errors must be clear. Robust: the code must be understood by assistive technologies, such as a screen reader.
+On the legal side in France: the 2005 law and the RGAA for the public sector; and since June 2025, the European Accessibility Act also covers many private services.
+
+## Slide 4
+How many rules? WCAG 2.2 and RGAA 4.1.2
+chart: WCAG 2.2: 86 success criteria
+categories: Level A | Level AA | Level AAA
+series: WCAG 2.2 criteria=[31.0, 24.0, 31.0]
+Levels are cumulative: being AA means meeting the 31 A criteria and the 24 AA criteria, i.e. 55 criteria.
+RGAA 4.1.2 (French standard)
+106
+audit criteria, about 2.5 tests each
+13
+themes: images, colours, forms, navigation…
+50
+WCAG 2.1 criteria covered: 30 at level A and 20 at level AA
+The RGAA is based on WCAG 2.1, not yet on 2.2.
+-- notes --
+How many rules exactly?
+The international standard WCAG, version 2.2, has 86 success criteria: 31 at level A, 24 at level AA, 31 at level AAA.
+Levels stack up: targeting AA means meeting A and AA, so 55 criteria.
+The RGAA, the French standard, is built on the previous version, WCAG 2.1. It turns its 50 level A and AA criteria into 106 audit criteria, grouped in 13 themes, with two to three concrete tests per criterion on average. This is the grid an auditor uses.
+WCAG says what must be achieved; the RGAA says how to check it.
+
+## Slide 5
+What must we comply with?
+A
+Mandatory
+The bare minimum. Without it, some people are simply blocked: an image without text, a form that cannot be used with the keyboard.
+AA
+Mandatory
+The legal target (RGAA, European standard EN 301 549). It adds contrast, zoom, visible focus, helpful error messages.
+AAA
+Not required
+Impossible to guarantee for all content. It can be targeted on specific zones, such as the personal account in the pilot.
+Consequence for testing: everything at levels A and AA must be checked, automatically where possible, manually otherwise. AAA is a quality goal, not a compliance to demonstrate.
+-- notes --
+In practice, what must we comply with?
+Levels A and AA: mandatory. That is what the RGAA and the European standard require.
+Level AAA: not required, because some criteria cannot be met for all content. For example, a 7:1 contrast everywhere, or explaining every unusual word. It can be targeted on one zone, as we did on the personal account.
+Direct consequence for the test strategy: everything at levels A and AA must be checked. Automatically when the tool allows it, and otherwise through a manual check. This split is exactly what the next slides make visible.
+
+## Slide 6
+Level A: 10 representative criteria (out of 31)
+WCAG criterion | What it means, in practice | Checked by axe? | In pilot v0.1
+1.1.1 Non-text Content | Every meaningful image has a text alternative | yes | Designed · checked by axe · planted, detected
+1.3.1 Info and Relationships | Headings, lists, tables, field groups marked up | partial | Designed · checked by axe
+2.1.1 Keyboard | Everything can be used with the keyboard | partial | Designed · checked by a Playwright test
+2.1.2 No Keyboard Trap | You can always get out of a component | no | Not covered
+2.4.1 Bypass Blocks | “Skip to main content” link | yes | Designed · checked by axe
+2.4.2 Page Titled | A unique, explicit title for each page | partial | Designed · checked by axe
+2.4.3 Focus Order | Logical tab order | no | Designed · checked by a Playwright test
+3.3.1 Error Identification | The field in error is flagged in text | no | Designed · checked by a Playwright test
+3.3.2 Labels or Instructions | Every field has a visible label | partial | Designed · checked by axe · planted, NOT detected
+4.1.2 Name, Role, Value | An icon button has an accessible name | yes | Designed · checked by axe · planted, detected
+Out of these 10 criteria: axe touches 7 · the pilot implements 9 · verifies 9 automatically · defects planted: 3 (2 detected)
+-- notes --
+Here are ten level A criteria, chosen from the 31 because they appear in almost every online service.
+The “Does axe check it?” column: yes if a rule of the tool checks it properly, partial if it only checks one aspect, no if it does not check it at all. An example of partial: for the page title, axe checks that it exists, not that it is meaningful.
+The pilot column: what the current version does. Nine criteria out of ten are implemented. Three defects were planted: two are detected, and one, the missing label replaced by placeholder text, is not detected by axe.
+Only the keyboard trap is not covered at all.
+
+## Slide 7
+Level AA: 10 representative criteria (out of 24)
+WCAG criterion | What it means, in practice | Checked by axe? | In pilot v0.1
+1.3.5 Identify Input Purpose | autocomplete="email" on the email field | yes | Designed · checked by axe
+1.4.3 Contrast (Minimum) | Text contrast of at least 4.5:1 | yes | Designed · checked by axe · planted, detected
+1.4.4 Resize Text | Text zoom to 200 % without loss | partial | Designed · not checked automatically
+1.4.10 Reflow | Readable at 320 px without horizontal scrolling | no | Not covered
+1.4.11 Non-text Contrast | Field borders and icons at 3:1 | no | Designed · not checked automatically
+1.4.12 Text Spacing | Nothing is cut off when text spacing is increased | partial | Not covered
+2.4.6 Headings and Labels | Headings and labels that describe the content | no | Designed · not checked automatically
+2.4.7 Focus Visible | You can see where the keyboard focus is | no | Designed · checked by a Playwright test
+3.3.3 Error Suggestion | “Format: DD/MM/YYYY” | no | Designed · not checked automatically
+4.1.3 Status Messages | “1 result” announced without moving the focus | no | Designed · not checked automatically
+Out of these 10 criteria: axe touches 4 · the pilot implements 8 · verifies 3 automatically · defects planted: 1 (1 detected)
+-- notes --
+Ten level AA criteria, out of 24.
+The difference with level A is immediately visible: axe only touches four out of ten. Contrast and autocomplete are properly checked. Zoom and text spacing only partially. Reflow at 320 pixels, meaningful headings, error suggestions and the announcement of status messages are not checked at all by the tool.
+In the pilot, eight are implemented, but only three are verified automatically. Visible focus is verified thanks to a hand-written Playwright test, not thanks to axe.
+Only one AA defect was planted: contrast, and it is detected.
+
+## Slide 8
+Level AAA: 10 representative criteria (out of 31)
+WCAG criterion | What it means, in practice | Checked by axe? | In pilot v0.1
+1.4.6 Contrast (Enhanced) | Text contrast of at least 7:1 | yes | Designed · checked by axe · planted, detected
+1.4.8 Visual Presentation | Short lines, line height of 1.5 | no | Designed · not checked automatically
+2.1.3 Keyboard (No Exception) | No function reserved for the mouse | partial | Designed · checked by a Playwright test
+2.2.3 No Timing | No time limit | no | Designed · not checked automatically
+2.4.9 Link Purpose (Link Only) | “Download the 2026 tax notice (PDF)” | partial | Designed · checked by axe
+2.4.10 Section Headings | Content divided by headings | no | Designed · not checked automatically
+2.5.5 Target Size (Enhanced) | Clickable targets of 44 × 44 px | no | Designed · not checked automatically
+3.1.3 Unusual Words | Administrative jargon is explained | no | Not covered
+3.1.4 Abbreviations | “PDF” expanded | no | Designed · not checked automatically
+3.3.5 Help | Context-sensitive help available | no | Designed · not checked automatically
+Out of these 10 criteria: axe touches 3 · the pilot implements 9 · verifies 3 automatically · defects planted: 1 (1 detected)
+-- notes --
+Ten AAA criteria out of 31.
+Here, the tool hardly helps any more: enhanced contrast is checked, link purpose and keyboard without exception partially, and that is all.
+The pilot implements nine of these criteria in the personal account, but only verifies three of them automatically. The others, such as abbreviations, context-sensitive help or the absence of time limits, require a human.
+Only one AAA defect was planted: the contrast of the dates in the A zone, detected only when scanning at AAA.
+Message: for AAA, a green page proves almost nothing.
+
+## Slide 9
+The higher the level, the less the tool helps
+chart: WCAG 2.2 criteria touched by at least one axe-core 4.14 rule
+categories: A | AA | AAA
+series: Criteria touched by axe=[16.0, 7.0, 5.0] | Criteria not touched=[15.0, 17.0, 26.0]
+How to read it
+A: 16 criteria out of 31, about half.
+AA: 7 out of 24, less than a third.
+AAA: 5 out of 31.
+“Touched” ≠ “checked”: a rule often checks only one aspect of the criterion, such as the presence of a title but not its relevance.
+Count based on the WCAG tags of the 105 rules of axe-core 4.14.1.
+-- notes --
+This chart summarises the possible coverage of the tool, across the whole standard and not only on our examples.
+We took the 105 rules of axe-core, version 4.14, and looked at which WCAG criteria they are mapped to.
+At level A, the tool touches 16 criteria out of 31. At level AA, 7 out of 24. At level AAA, 5 out of 31.
+And beware: “touched” does not mean “fully checked”. A rule often checks a single aspect.
+This is what justifies the manual layer. It is not a weakness of axe: these criteria require human judgement.
+
+## Slide 10
+Pilot v0.1 in one diagram
+A
+Official information
+Pages compliant with A, with a deliberate AAA gap (contrast 5.3:1)
+AA
+Home, online service, sign-in
+Pages compliant with AA
+AAA
+My account
+Pages compliant with AAA
+!
+Contact (trapped page)
+5 defects planted, at levels A and AA
+1. Install
+2. Chromium
+3. Build
+4. Start
+5. Test
+The same script runs in Codespaces, locally and in GitHub Actions.
+At each step of a journey
+a user action (click, input)
+a functional check
+an axe scan at the zone's level
+a screenshot in the Allure report
+-- notes --
+The current pilot, in a single diagram.
+On the left, the site: three compliant zones, one per level, and one trapped page, Contact, which contains defects planted on purpose.
+In the middle, the five steps of the chain, identical everywhere.
+On the right, what happens at each step of a journey: we act like a user, we check that the function works, we run axe at the zone's level, and we keep evidence in the report.
+This is already the “compliant pages / trapped pages” principle you described, but not yet in a systematic way: there is only one trapped page, and its defects do not cover the three levels.
+
+## Slide 11
+Do we cover 10 + 10 + 10? Not yet
+chart: Pilot v0.1, on the 10 criteria selected per level
+categories: A | AA | AAA
+series: Implemented (designed)=[9.0, 8.0, 9.0] | Verified automatically=[9.0, 3.0, 3.0] | Defects planted=[3.0, 1.0, 1.0]
+A straight answer
+Designed: almost everything (9, 8 and 9 out of 10).
+Verified automatically: 9 at A, but only 3 at AA and 3 at AAA, some of them partially.
+Defects planted: 3 at A, 1 at AA, 1 at AAA, instead of 5 per level. 4 of 5 are detected.
+So: the pilot demonstrates the principle, not yet the coverage.
+-- notes --
+Your question: does the pilot really cover 10 A, 10 AA and 10 AAA criteria, compliant by design and verified by the tools? The straight answer is: not yet.
+On design, almost: the site implements nearly all the selected criteria.
+On automated verification, no: it is fine at A thanks to axe and the keyboard tests, but at AA and AAA only three criteria out of ten are verified automatically.
+On planted defects, we have five in total, not five per level.
+Conclusion: pilot v0.1 demonstrates that the chain works. It does not yet demonstrate the coverage. That is the purpose of the proposal that follows.
+
+## Slide 12
+What pilot v0.1 has shown
+What we tested | Result | What it teaches us
+12 steps on compliant pages | 0 violations | The rules the tool can check are met, nothing more.
+Trapped page: 5 defects | 4 detected, 1 invisible | A field without a label slips past axe and the linter.
+A zone scanned at AAA | 1 gap detected | The level requested from the tool really changes what is checked.
+Defect added on purpose (regression) | Red pipeline | A new detectable defect is blocked before delivery.
+Hand-written keyboard test | 1 real defect found | The “Skip to main content” link was no longer the first stop. Fixed.
+Readable errors (v0.1.1) | Plain-language sheets | A non-specialist understands the problem, its severity and the fix.
+On the trapped page, the detected elements are outlined in red in the report. The email field without a label is not.
+-- notes --
+The results of pilot v0.1, simplified.
+The compliant pages report no violations, which only means that the rules the tool knows are met.
+On the trapped page, four defects out of five are detected. The fifth, a field without a label, goes unnoticed.
+The AAA scan of the A zone finds the expected gap, and a defect added on purpose makes the pipeline fail.
+Finally, the most interesting result did not come from axe: a hand-written keyboard test found a real design defect. Dedicated tests therefore have their full place alongside the tool.
+Last line: since version 0.1.1, every defect is explained in plain language, so that the whole team understands it. That is the topic of the next slide.
+
+## Slide 13
+Reading the report: four cases
+New defect
+Not in the list of known defects. The pipeline fails: we fix it before delivering.
+Known defect
+It already existed and is in the list of known defects. It does not block but stays visible, so that it gets fixed one day.
+Justified exception
+A specific element we do not control (a vendor widget), with an owner and a deadline.
+To be checked by a human
+The tool could not decide. Example in the pilot: an ARIA attribute on the error summary.
+Each red defect and each grey item comes with a plain-language sheet (next slide). The list of known defects can only get shorter.
+-- notes --
+To read the report, you only need to know four cases.
+Red: a new defect. It is the only one that blocks.
+Orange: a known defect. We do not block the team, but it remains visible on every run.
+Purple: a justified exception, for example a component from a vendor that we cannot modify. It always has an owner and a deadline; after that date, it blocks.
+Grey: the tool could not decide, a human must look at it.
+The list of known defects works like a ratchet: it can only go down.
+
+## Slide 14
+A defect explained for the whole team
+Heading | 1. BUTTON WITHOUT A NAME — Home (AA zone)
+Problem | A button has no text that assistive technologies can read (often: an icon on its own).
+Where | Button without readable text (only shows “⚙”), right after “Search”, section “Welcome to the citizen portal”
+Who is affected | Screen reader users: they hear “button” without knowing what it does. Voice control users: they cannot name it.
+Severity | Blocking — some people cannot use this element
+Fix | Add visible text inside the button, or failing that aria-label="…" describing the action.
+Standards | WCAG 4.1.2 Name, Role, Value (A) · RGAA 7.1, 11.9
+For the developer | axe rule button-name, HTML of the element, axe diagnostic, link to the documentation
+Zoomed screenshot attached to the report, one per new defect.
+How it is produced
+A catalogue of 47 axe rules explained in English and French, versioned in the repository
+The “Where” is computed in the page: nature, text read, neighbour, section
+The same sheet in the failure message, in Allure and in the GitHub summary
+RGAA mappings to be reviewed by an expert
+-- notes --
+Before, a defect was shown as “button-name, critical, WCAG 4.1.2, dot secondary”: understandable for a developer who knows the tool, opaque for everyone else.
+Since version 0.1.1, every new defect produces a plain-language sheet. It says what the problem is, where it is in terms you can find on screen, who is affected, the severity, how to fix it and the WCAG and RGAA criteria. The technical details remain available for the developer.
+On the right, the zoomed screenshot attached to the report: you immediately see the button at fault, next to “Search”.
+These explanations come from a catalogue of 47 rules, versioned in the repository and protected by tests. One point of attention: the mappings to the RGAA criteria are indicative and must be reviewed by an expert before any contractual use.
+
+## Slide 15
+Proposal: compliant and trapped pages, per level
+Compliant pages
+Trapped pages (twins)
+A
+10 A criteria met
+5 A defects planted
+AA
+10 AA criteria met
+5 AA defects planted
+AAA
+10 AAA criteria met
+5 AAA defects planted
+Principle: each trapped page is a copy of a compliant page, with 5 targeted defects. We decide in advance who must detect each defect: axe, a dedicated Playwright test, or only a human. The pilot then measures the gap between what was expected and what was observed.
+-- notes --
+Here is the proposal, which takes up exactly your idea.
+For each level, two sets of pages. Compliant pages, which meet the ten selected criteria. And twin pages, identical but with five targeted defects of that level planted in them.
+The benefit of twins: we do not multiply pages. We start from the compliant page and break it in a controlled way, which allows a direct comparison.
+And above all, for each defect, we decide in advance who is supposed to detect it: axe, a Playwright test written for it, or only a human. The pilot then becomes a measurement: what we expected from the test chain, against what it actually found.
+
+## Slide 16
+The 15 targeted defects and who must detect them
+Lvl | WCAG | Defect planted | Expected detector
+A | 1.1.1 | Informative image without an alternative | axe
+A | 4.1.2 | Icon button without an accessible name | axe
+A | 2.4.2 | Page without a title | axe
+A | 2.1.2 | Modal window that traps the focus | Playwright test
+A | 3.3.2 | Field with placeholder text only, no label | human
+AA | 1.4.3 | Grey text at 3:1 | axe
+AA | 1.3.5 | Invalid autocomplete on the email field | axe
+AA | 1.4.10 | Horizontal scrolling at 320 px | Playwright test
+Lvl | WCAG | Defect planted | Expected detector
+AA | 2.4.7 | Hidden focus (outline: none) | Playwright test
+AA | 4.1.3 | Result message not announced | human
+AAA | 1.4.6 | Text at 5:1 (AA compliant, not AAA) | axe
+AAA | 2.4.9 | Several “Read more” links to different pages | axe
+AAA | 2.5.5 | Clickable targets of 30 px | Playwright test
+AAA | 3.1.4 | Unexplained abbreviation | human
+AAA | 2.2.3 | Session limited to 5 minutes | human
+Expected result: axe 7 defects out of 15, dedicated Playwright tests 4, human only 4. Pilot v0.2 will confirm or correct these forecasts.
+-- notes --
+Here are the fifteen defects I propose to plant, five per level.
+For each one, the right-hand column says who should detect it. This is deliberate: we mix defects that the tool sees, defects that a specific Playwright test can see, such as horizontal scrolling at 320 pixels or a hidden focus, and defects that only a human can judge, such as a result message that is not announced to the screen reader.
+Forecast: axe would find seven out of fifteen, dedicated tests four, and four would remain for the manual check.
+It is a forecast: pilot v0.2 will be used precisely to confirm or correct it.
+
+## Slide 17
+What pilot v0.2 will measure
+chart: Expected detection of the 5 planted defects per level
+categories: A | AA | AAA
+series: axe=[3.0, 2.0, 2.0] | Dedicated Playwright test=[1.0, 2.0, 1.0] | Human only=[1.0, 1.0, 2.0]
+Indicators produced on every run
+False positives: alerts on compliant pages. Expected: 0.
+Detection rate: defects found out of defects planted, per level and per tool.
+Gap with the forecast: an “axe” defect that is not detected is a surprise to analyse.
+Remaining manual effort: the list of criteria that only the human review covers, which serves as an audit grid.
+-- notes --
+What pilot v0.2 will produce, on every run.
+The chart shows the forecast per level: you can see that the human share grows as the level goes up.
+Four indicators. False positives: the tool must not report anything on compliant pages. Detection rate: how many planted defects are found, per level and per tool. Gap with the forecast: if a defect we thought axe could detect goes unnoticed, that is information. And the remaining manual effort: the exact list of what the human review must cover.
+This last point is the most useful for a real project: it says exactly where to put the manual effort.
+
+## Slide 18
+The human part: assistive technologies
+Assistive technology | Used by | What it helps to check
+Screen reader: NVDA, JAWS, VoiceOver, TalkBack | blind or severely sight-impaired people | reading order, element names, announcement of errors and results
+Braille display | blind and deafblind people | the same information, in braille
+Magnifier, zoom 200 to 400 % | partially sighted people | lost or overlapping content
+Keyboard only | people with motor impairments | traps, focus order and visibility
+Voice control | people with motor impairments | buttons that cannot be named by voice
+Proposal: about 30 minutes per critical journey, with the grid in the repository (docs/manual-verification.md). These tests are run on a Windows PC or a Mac: Codespaces cannot run a screen reader.
+-- notes --
+The human part, with assistive technologies. These are the tools that people with disabilities use to browse.
+The screen reader reads the page aloud; it is the most revealing test: you immediately hear whether an error is announced or not.
+The magnifier and zoom show what breaks when you enlarge. Keyboard only reveals traps. Voice control shows the buttons that cannot be named.
+Proposal: half an hour per critical journey, with the grid in the repository. And these tests are run on a real computer, not in Codespaces.
+
+## Slide 19
+Proposed next steps
+Decision expected: launch v0.2 of the pilot
+1
+Trapped pages
+Create the twin pages with the 15 targeted defects
+2
+Dedicated tests
+Add the 4 Playwright tests: trap, reflow, focus, target size
+3
+Measure
+Compare expected and observed detection, per level and per tool
+4
+Expert review
+Have the RGAA mappings of the catalogue reviewed, then run the manual grid
+-- notes --
+To conclude, the decision expected is to launch version 0.2 of the pilot.
+Four steps. One: create the trapped pages, twins of the compliant pages, with the fifteen defects. Two: write the four Playwright tests dedicated to what axe does not see but a script can measure. Three: measure the gap between the forecast detection and the actual detection. Four: have an expert review the RGAA mappings of the explanation catalogue, then run the human review on what remains.
+In the end, we will know precisely, level by level, what automation covers and where the manual effort must go. That is exactly the information missing today to size accessibility on a real project.
+

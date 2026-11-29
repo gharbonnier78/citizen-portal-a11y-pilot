@@ -1,0 +1,8 @@
+{
+  "step": "bc-step1-errors",
+  "locale": "ar",
+  "level": "AA",
+  "url": "/ar/services/birth-certificate",
+  "axe": "4.14.1",
+  "findings": []
+}

@@ -15,10 +15,11 @@ ACCEPTED = [
     'Identifiers made language-neutral (news, documents, steps, attachments, #main-content)',
     'Real ICU plurals: "1 résultat" instead of "1 résultat(s)", "4 erreurs", "1 nouveau défaut"',
     'Article date formatted with Intl ("2 novembre 2026" instead of "2026-11-02")',
-    'New language switcher in the header; adds the passing axe rule valid-lang on AA/AAA steps',
+    'New language switcher in the header (English, Français, then العربية since phase 2); adds the passing axe rule valid-lang on AA/AAA steps',
     'GitHub summary: one section per site language',
     'Footer shows the build version and commit ("Version x.y.z · commit abcdef0"), for matching manual and automated evaluations',
     'Deck: guide path docs/manual-verification.fr.md; slide 12 note sentence announced in v0.3 now present',
+    'Deck v0.5 (intended): 3 new slides (Arabic, manual evaluation, browsers); slide on the rule catalogue (+ Arabic) and next steps (5 instead of 4) edited, diffs printed above',
 ]
 
 STEPS = {'accueil': 'home', 'accueil-recherche': 'home-search', 'actualites-liste': 'news-list', 'actualites-article': 'news-article',
@@ -50,7 +51,7 @@ def without_switcher(s):
     s = re.sub(r'  - navigation "Langue":\n(    .*\n)+', '', s)
     s = re.sub(r'\n *- paragraph: Version \S+ · commit \S+', '', s)   # footer build version (aria)
     s = re.sub(r'\n\nVersion \S+ · commit \S+(?=\n)', '', s)          # footer build version (text)
-    return s.replace('\nEnglish\nFrançais', '')
+    return s.replace('\nEnglish\nFrançais\nالعربية', '').replace('\nEnglish\nFrançais', '')
 
 unexpected = []
 def check(level, item, a, b):
@@ -126,8 +127,12 @@ print(f'GitHub summary (French site): {"identical" if ok else "DIFFERENT"}')
 ref_deck = read(REF, 'deck-v0.3.txt').replace('docs/verification-manuelle.md', 'docs/manual-verification.fr.md')
 run_deck = read(RUN, 'deck.txt').replace(
     "Dernière ligne : depuis la version 0.1.1, chaque défaut est expliqué en français, pour que toute l'équipe le comprenne. C'est l'objet de la slide suivante.\n", '')
-ok = check('deck', 'French deck text', ref_deck, run_deck)
-print(f'Deck (slides, tables, charts, notes): {"identical" if ok else "DIFFERENT"}')
+# Slide by slide, matched by title: the slides added or intentionally edited in deck v0.5
+# are listed (and the edits printed); every other slide must be identical.
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', '..', 'pre-arabic', 'tools'))
+from deckdiff import compare as deck_compare
+ok = deck_compare('fr', ref_deck, run_deck, check)
+print(f'Deck (slides, tables, charts, notes): {"identical apart from the intended v0.5 changes" if ok else "DIFFERENT"}')
 
 print('\nAccepted deviations (neutralised above):')
 for a in ACCEPTED: print(f'  - {a}')

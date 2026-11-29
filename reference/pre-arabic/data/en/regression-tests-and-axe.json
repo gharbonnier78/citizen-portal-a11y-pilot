@@ -1,0 +1,144 @@
+{
+ "tests": {
+  "Home → search → official information → article @a11y": {
+   "status": "failed",
+   "steps": [
+    "Before Hooks [passed]",
+    "  Fixture \"browser\" [passed]",
+    "    Launch browser [passed]",
+    "  Fixture \"_localeParam\" [passed]",
+    "  Fixture \"context\" [passed]",
+    "    Create context [passed]",
+    "  Fixture \"page\" [passed]",
+    "    Create page [passed]",
+    "  Fixture \"t\" [passed]",
+    "Open the home page [passed]",
+    "  Navigate [passed]",
+    "  Expect \"toBeVisible\" [passed]",
+    "  Expect \"toBeVisible\" [passed]",
+    "Accessibility WCAG AA — Home [failed]",
+    "  Wait for load state [passed]",
+    "  [A11Y-LEVEL] The page declares AA, step “home” tests AA [passed]",
+    "  Evaluate [passed]",
+    "  Evaluate [passed]",
+    "  Evaluate [passed]",
+    "  Evaluate [passed]",
+    "  Create page [passed]",
+    "  Evaluate [passed]",
+    "  Evaluate [passed]",
+    "  Evaluate [passed]",
+    "  Evaluate [passed]",
+    "  Evaluate [passed]",
+    "  Close page [passed]",
+    "  Evaluate [passed]",
+    "  Evaluate [passed]",
+    "  Evaluate [passed]",
+    "  Evaluate [passed]",
+    "  Screenshot [passed]",
+    "  Evaluate [passed]",
+    "  a11y-home-defect-1-button-name.png [?]",
+    "  a11y-home-summary.md [?]",
+    "  Evaluate [passed]",
+    "  Screenshot [passed]",
+    "  Evaluate [passed]",
+    "  a11y-home-screenshot.png [?]",
+    "  a11y-home-axe.json [?]",
+    "  [A11Y-EXCLUSION] Expired exclusions on “home” [passed]",
+    "  [A11Y-NEW] 1 new accessibility defect — Home (AA zone, /en/)\nThese defects are not in the initial baseline: they must be fixed before merging.\n\n1. BUTTON WITHOUT A NAME\n   Problem        : A button has no text that assistive technologies can read (often: an icon on its own).\n   Where          : button without readable text (only shows “⚙”), right after “Search”, section “Welcome to the citizen portal”\n   Element        : <button type=\"button\" class=\"secondary\"><span aria-hidden=\"true\">⚙</span></button>\n   Who is affected: Screen reader users: they hear “button” without knowing what it does. Voice control users: they cannot name it.\n   Severity       : Blocking — some people cannot use this element\n   Fix            : Add visible text inside the button, or failing that aria-label=\"…\" describing the action (e.g. “Send by email”).\n   Standards      : WCAG 4.1.2 Name, Role, Value (A) · RGAA 7.1, 11.9\n   axe rule       : button-name — https://dequeuniversity.com/rules/axe/4.14/button-name?application=playwright\n\nZoomed screenshot of each defect: “a11y-…-defect-N-….png” attachments in the Allure report. [failed]",
+    "screenshot [?]",
+    "error-context [?]",
+    "trace [?]",
+    "After Hooks [passed]",
+    "  Fixture \"t\" [passed]",
+    "  Fixture \"page\" [passed]",
+    "  Fixture \"context\" [passed]",
+    "    Close context [passed]",
+    "  Fixture \"_localeParam\" [passed]",
+    "  Fixture \"siteLocale\" [passed]"
+   ],
+   "labels": [
+    [
+     "epic",
+     "Citizen portal"
+    ],
+    [
+     "feature",
+     "Citizen information"
+    ],
+    [
+     "severity",
+     "critical"
+    ],
+    [
+     "story",
+     "Read official information"
+    ],
+    [
+     "tag",
+     "WCAG-AA"
+    ],
+    [
+     "tag",
+     "a11y"
+    ],
+    [
+     "wcag_level",
+     "AA"
+    ]
+   ]
+  }
+ },
+ "axe": {
+  "home": {
+   "passes": [
+    "aria-allowed-attr",
+    "aria-conditional-attr",
+    "aria-deprecated-role",
+    "aria-hidden-body",
+    "aria-hidden-focus",
+    "aria-prohibited-attr",
+    "aria-required-attr",
+    "aria-roles",
+    "aria-valid-attr",
+    "aria-valid-attr-value",
+    "button-name",
+    "bypass",
+    "color-contrast",
+    "document-title",
+    "duplicate-id-aria",
+    "form-field-multiple-labels",
+    "html-has-lang",
+    "html-lang-valid",
+    "label",
+    "link-name",
+    "list",
+    "listitem",
+    "meta-viewport",
+    "nested-interactive",
+    "target-size",
+    "valid-lang"
+   ],
+   "violations": [
+    [
+     "button-name",
+     ".secondary"
+    ]
+   ],
+   "incomplete": []
+  }
+ },
+ "synth": {
+  "a11y-home-summary.md": "# Home — WCAG AA\nURL: `/en/` · axe-core 4.14.1 · tags: wcag2a, wcag21a, wcag22a, wcag2aa, wcag21aa, wcag22aa\nRules passed: **26** · not applicable: 38 · to review manually: **0**\n\n## New defects (blocking): 1\n\n### 1. Button without a name\n\n| | |\n|---|---|\n| **Problem** | A button has no text that assistive technologies can read (often: an icon on its own). |\n| **Where** | button without readable text (only shows “⚙”), right after “Search”, section “Welcome to the citizen portal” |\n| **Element** | `<button type=\"button\" class=\"secondary\"><span aria-hidden=\"true\">⚙</span></button>` |\n| **Who is affected** | Screen reader users: they hear “button” without knowing what it does. Voice control users: they cannot name it. |\n| **Severity** | Blocking — some people cannot use this element |\n| **Fix** | Add visible text inside the button, or failing that aria-label=\"…\" describing the action (e.g. “Send by email”). |\n| **Standards** | WCAG 4.1.2 Name, Role, Value (A) · RGAA 7.1, 11.9 |\n| **axe rule** | [button-name](https://dequeuniversity.com/rules/axe/4.14/button-name?application=playwright) — selector `.secondary` |\n\n<details><summary>Technical diagnostic from axe (English)</summary>\n\n```\nFix any of the following:\n  Element does not have inner text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element does not have an implicit (wrapped) <label>\n  Element does not have an explicit <label>\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"\n```\n</details>\n\n\n## Known defects tolerated (initial baseline): 0\n\n_None._\n\n\n## Fixed since the baseline (to remove with `npm run a11y:baseline`): 0\n\n_None._\n\n\n## Justified exceptions applied: 0\n\n\n## To be checked by a human (axe could not decide): 0\n\n_None._\n"
+ },
+ "attachments": {
+  "Home → search → official information → article @a11y": [
+   "a11y-home-defect-1-button-name.png",
+   "a11y-home-summary.md",
+   "a11y-home-screenshot.png",
+   "a11y-home-axe.json",
+   "screenshot",
+   "error-context",
+   "trace"
+  ]
+ }
+}

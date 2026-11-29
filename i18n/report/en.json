@@ -99,6 +99,7 @@
   "md.header": "# {name} — WCAG {level}",
   "md.meta": "URL: `{url}` · axe-core {version} · tags: {tags}",
   "md.counts": "Rules passed: **{passes}** · not applicable: {inapplicable} · to review manually: **{review}**",
+  "md.cursive": "Contrast of text in a joined script, skipped by axe-core and checked by the pilot complement: {checked} {checked, plural, one {element} other {elements}}, {failed} below the threshold.",
   "md.new": "## New defects (blocking): {count}",
   "md.tolerated": "## Known defects tolerated (initial baseline): {count}",
   "md.fixed": "## Fixed since the baseline (to remove with `npm run a11y:baseline`): {count}",
@@ -152,5 +153,15 @@
   "summary.counts": "Journey steps covered: **{steps}** · tolerated violations: **{violations}** · justified exclusions: **{exclusions}**",
   "summary.tableHead": "| Step | Level | URL | Tolerated defects | Problems |",
   "summary.exception": "- Exception **{id}** — {title}: {reason} (expires on {expires})",
-  "summary.untranslated": "{rule} (explanation to be written)"
+  "summary.untranslated": "{rule} (explanation to be written)",
+  "rtl.describe": "Right-to-left layout (automatable checks)",
+  "rtl.feature": "Right-to-left languages",
+  "rtl.t.served": "Every page is served with its language and the right-to-left direction, before any script",
+  "rtl.t.mirrored": "The layout is mirrored: header, skip link and form labels start on the right",
+  "rtl.t.noOverflow": "No page scrolls horizontally in right-to-left",
+  "rtl.t.tabs": "The tabs follow the reading direction: ArrowLeft goes to the next tab",
+  "rtl.t.isolation": "Left-to-right values are isolated, email fields are typed left to right, dates follow the locale",
+  "rtl.t.axeGap": "axe-core skips the contrast of Arabic text (tool limitation, compensated by the pilot)",
+  "list.sep": ", ",
+  "summary.sep": " ; "
 }

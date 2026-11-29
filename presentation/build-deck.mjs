@@ -1,5 +1,5 @@
 // Generates the pilot presentation in one language, from the translation tables.
-//   node presentation/build-deck.mjs --lang en [--version v0.4]
+//   node presentation/build-deck.mjs --lang en [--version v0.5]
 // Layout and data live here; every visible text and every speaker note lives in
 // i18n/deck/<lang>.json. Screenshots come from presentation/img/<lang>/ (see
 // scripts/capture-deck-images.mjs). Output: presentation/<file-prefix>_<version>_<lang>.pptx
@@ -13,10 +13,14 @@ import { loadCatalog, localeInfo } from '../i18n/lib/catalog.js';
 
 const require = createRequire(import.meta.url);
 const { applyTheme } = require('./apply_theme.cjs');
-const { values: args } = parseArgs({ options: { lang: { type: 'string', default: 'en' }, version: { type: 'string', default: process.env.DECK_VERSION ?? 'v0.4' } } });
+const { values: args } = parseArgs({ options: { lang: { type: 'string', default: 'en' }, version: { type: 'string', default: process.env.DECK_VERSION ?? 'v0.5' } } });
 const LANG = args.lang;
 const D = loadCatalog('deck', LANG);
 const INTL = localeInfo(LANG).intl;
+// Right-to-left languages: the whole layout is mirrored (positions, alignment, table
+// columns) and every paragraph is marked right-to-left; see mirror() below.
+const RTL = localeInfo(LANG).dir === 'rtl';
+const W = 13.333;
 const HERE = import.meta.dirname;
 const OUT = path.join(HERE, `${D.meta.filePrefix}_${args.version}_${LANG}.pptx`);
 const IMG = (f) => path.join(HERE, 'img', LANG, f);
@@ -25,8 +29,9 @@ const fmt = (msg, values) => new IntlMessageFormat(msg, INTL).format(values);
 
 const THEME = {
   name: 'Accessibility pilot',
-  headFontFace: 'Cambria',
-  bodyFontFace: 'Calibri',
+  // Cambria and Calibri have no Arabic letters: Arabic decks use Arial, which has them on every Office installation.
+  headFontFace: RTL ? 'Arial' : 'Cambria',
+  bodyFontFace: RTL ? 'Arial' : 'Calibri',
   colors: {
     dk1: '1A1A1A', lt1: 'FFFFFF', dk2: '12343B', lt2: 'EAF2F1',
     accent1: '0B6E69', accent2: 'B3261E', accent3: '2E7D32', accent4: 'B7791F', accent5: '4B3F8A', accent6: '5F6B6D',
@@ -42,13 +47,48 @@ pres.author = 'Test Authority';
 pres.theme = { headFontFace: THEME.headFontFace, bodyFontFace: THEME.bodyFontFace };
 const C = pres.SchemeColor;
 
+// ---------- Right-to-left mirroring ----------
+const flipAlign = (a) => ({ left: 'right', right: 'left' }[a] ?? a);
+/** Mirrors the options of a positioned object (x and alignment); no-op in left-to-right decks. */
+const mirror = (o = {}) => {
+  if (!RTL) return o;
+  const out = { ...o, rtlMode: true, align: o.align ? flipAlign(o.align) : 'right' };
+  if (typeof o.x === 'number' && typeof o.w === 'number') out.x = W - o.x - o.w;
+  return out;
+};
+/** Text runs: each paragraph gets the right-to-left flag and alignment. */
+const mirrorRuns = (text) => (RTL && Array.isArray(text) ? text.map((r) => ({ ...r, options: { ...(r.options || {}), rtlMode: true } })) : text);
+const mirrorSlide = (slide) => {
+  if (!RTL) return slide;
+  const { addText, addShape, addImage, addChart, addTable } = slide;
+  slide.addText = (text, o = {}) => addText.call(slide, mirrorRuns(text), o.placeholder ? { ...o, rtlMode: true, align: 'right' } : mirror(o));
+  slide.addShape = (shape, o) => addShape.call(slide, shape, { ...o, x: W - o.x - o.w });
+  slide.addImage = (o) => addImage.call(slide, { ...o, x: W - o.x - o.w });
+  // Charts: categories and bars read from the right; the title becomes a right-to-left text box
+  // (chart titles cannot be marked right-to-left, and mixed Arabic and Latin text gets reordered).
+  slide.addChart = (type, data, o) => {
+    const x = W - o.x - o.w;
+    const titleH = o.showTitle ? 0.5 : 0;
+    if (o.showTitle) addText.call(slide, o.title, { isTextBox: true, x, y: o.y, w: o.w, h: titleH, fontSize: o.titleFontSize, bold: true, color: o.titleColor, align: 'center', valign: 'middle', rtlMode: true, lang: INTL, margin: 0 });
+    const flip = o.barDir === 'bar' ? { valAxisOrientation: 'maxMin' } : { catAxisOrientation: o.catAxisOrientation === 'maxMin' ? 'minMax' : 'maxMin' };
+    return addChart.call(slide, type, data, { ...o, ...flip, x, y: o.y + titleH, h: o.h - titleH, showTitle: false });
+  };
+  // Tables: columns in reverse order, cells right-to-left.
+  slide.addTable = (rows, o) => addTable.call(slide, rows.map((row) => [...row].reverse().map((cell) => (typeof cell === 'string'
+    ? { text: cell, options: { rtlMode: true, align: 'right' } }
+    : { ...cell, text: mirrorRuns(cell.text), options: { ...(cell.options || {}), rtlMode: true, align: cell.options?.align ?? 'right' } }))),
+  { ...o, x: W - o.x - o.w, colW: o.colW ? [...o.colW].reverse() : o.colW });
+  return slide;
+};
+const addSlide = (opts) => mirrorSlide(pres.addSlide(opts));
+
 // ---------- Layouts ----------
 pres.defineSlideMaster({
   title: 'TITLE',
   background: { color: C.text2 },
   objects: [
-    { placeholder: { options: { name: 'title', type: 'title', x: 0.8, y: 2.0, w: 11.7, h: 1.9, fontSize: 40, bold: true, color: C.background1, valign: 'bottom', align: 'left', margin: 0 }, text: '' } },
-    { placeholder: { options: { name: 'body', type: 'body', x: 0.8, y: 4.15, w: 11.7, h: 1.6, fontSize: 20, color: C.background2, valign: 'top', margin: 0 }, text: '' } },
+    { placeholder: { options: mirror({ name: 'title', type: 'title', x: 0.8, y: 2.0, w: 11.7, h: 1.9, fontSize: 40, bold: true, color: C.background1, valign: 'bottom', align: 'left', margin: 0 }), text: '' } },
+    { placeholder: { options: mirror({ name: 'body', type: 'body', x: 0.8, y: 4.15, w: 11.7, h: 1.6, fontSize: 20, color: C.background2, valign: 'top', margin: 0 }), text: '' } },
   ],
 });
 pres.defineSlideMaster({
@@ -56,10 +96,10 @@ pres.defineSlideMaster({
   background: { color: C.background1 },
   margin: [0.5, 0.6, 0.7, 0.6],
   objects: [
-    { placeholder: { options: { name: 'title', type: 'title', x: 0.6, y: 0.35, w: 12.1, h: 0.95, fontSize: 32, bold: true, color: C.text2, valign: 'middle', align: 'left', margin: 0 }, text: '' } },
-    { text: { text: D.meta.footer, options: { x: 0.6, y: 7.02, w: 9, h: 0.3, fontSize: 10, color: C.accent6, margin: 0 } } },
+    { placeholder: { options: mirror({ name: 'title', type: 'title', x: 0.6, y: 0.35, w: 12.1, h: 0.95, fontSize: 32, bold: true, color: C.text2, valign: 'middle', align: 'left', margin: 0 }), text: '' } },
+    { text: { text: D.meta.footer, options: mirror({ x: 0.6, y: 7.02, w: 9, h: 0.3, fontSize: 10, color: C.accent6, margin: 0, lang: INTL }) } },
   ],
-  slideNumber: { x: 12.2, y: 7.02, w: 0.6, h: 0.3, fontSize: 10, color: C.accent6, align: 'right' },
+  slideNumber: mirror({ x: 12.2, y: 7.02, w: 0.6, h: 0.3, fontSize: 10, color: C.accent6, align: 'right' }),
 });
 
 // ---------- Helpers ----------
@@ -125,7 +165,7 @@ const stats = (lvl) => {
 };
 
 const critSlide = (lvl, content) => {
-  const s = pres.addSlide({ masterName: 'CONTENT', sectionTitle: S.recap });
+  const s = addSlide({ masterName: 'CONTENT', sectionTitle: S.recap });
   s.addText(content.title, { placeholder: 'title' });
   const L = D.labels;
   const rows = [HEAD(L.critHead)];
@@ -152,7 +192,7 @@ const critSlide = (lvl, content) => {
 // 1. Title
 let c = D.s01;
 pres.addSection({ title: S.intro });
-let s = pres.addSlide({ masterName: 'TITLE', sectionTitle: S.intro });
+let s = addSlide({ masterName: 'TITLE', sectionTitle: S.intro });
 s.addText(c.title, { placeholder: 'title' });
 s.addText(c.body, { placeholder: 'body' });
 ['A', 'AA', 'AAA'].forEach((l, i) => badge(s, 0.8 + i * 1.05, 0.9, 0.85, l, LVL_COL[l], l.length > 2 ? 15 : 18));
@@ -160,7 +200,7 @@ s.addNotes(c.notes);
 
 // 2. Three messages
 c = D.s02;
-s = pres.addSlide({ masterName: 'CONTENT', sectionTitle: S.intro });
+s = addSlide({ masterName: 'CONTENT', sectionTitle: S.intro });
 s.addText(c.title, { placeholder: 'title' });
 c.messages.forEach(({ h, d }, i) => {
   const y = 1.5 + i * 1.75;
@@ -175,7 +215,7 @@ s.addNotes(c.notes);
 // 3. Accessibility in one minute
 c = D.s03;
 pres.addSection({ title: S.recap });
-s = pres.addSlide({ masterName: 'CONTENT', sectionTitle: S.recap });
+s = addSlide({ masterName: 'CONTENT', sectionTitle: S.recap });
 s.addText(c.title, { placeholder: 'title' });
 T(s, c.intro, { x: 0.6, y: 1.4, w: 12.1, h: 0.9, fontSize: 16 });
 c.principles.forEach(({ l, h, d }, i) => {
@@ -190,7 +230,7 @@ s.addNotes(c.notes);
 
 // 4. How many rules
 c = D.s04;
-s = pres.addSlide({ masterName: 'CONTENT', sectionTitle: S.recap });
+s = addSlide({ masterName: 'CONTENT', sectionTitle: S.recap });
 s.addText(c.title, { placeholder: 'title' });
 s.addChart(pres.charts.BAR, [{ name: c.chartSeries, labels: c.chartLabels, values: [31, 24, 31] }], {
   x: 0.6, y: 1.4, w: 6.2, h: 4.2, barDir: 'col', chartColors: [HEX.accent6, HEX.accent1, HEX.accent5],
@@ -211,7 +251,7 @@ s.addNotes(c.notes);
 
 // 5. What must we comply with
 c = D.s05;
-s = pres.addSlide({ masterName: 'CONTENT', sectionTitle: S.recap });
+s = addSlide({ masterName: 'CONTENT', sectionTitle: S.recap });
 s.addText(c.title, { placeholder: 'title' });
 ['A', 'AA', 'AAA'].forEach((l, i) => {
   const { st, d } = c.levels[i];
@@ -231,7 +271,7 @@ critSlide('AAA', D.s08);
 
 // 9. What the tool can check
 c = D.s09;
-s = pres.addSlide({ masterName: 'CONTENT', sectionTitle: S.recap });
+s = addSlide({ masterName: 'CONTENT', sectionTitle: S.recap });
 s.addText(c.title, { placeholder: 'title' });
 s.addChart(pres.charts.BAR, [
   { name: c.series[0], labels: ['A', 'AA', 'AAA'], values: [16, 7, 5] },
@@ -254,7 +294,7 @@ s.addNotes(c.notes);
 // 10. The pilot in one diagram
 c = D.s10;
 pres.addSection({ title: S.pilot });
-s = pres.addSlide({ masterName: 'CONTENT', sectionTitle: S.pilot });
+s = addSlide({ masterName: 'CONTENT', sectionTitle: S.pilot });
 s.addText(c.title, { placeholder: 'title' });
 ['A', 'AA', 'AAA', '!'].forEach((l, i) => {
   const { h, d } = c.zones[i];
@@ -277,7 +317,7 @@ s.addNotes(c.notes);
 
 // 11. Real coverage
 c = D.s11;
-s = pres.addSlide({ masterName: 'CONTENT', sectionTitle: S.pilot });
+s = addSlide({ masterName: 'CONTENT', sectionTitle: S.pilot });
 s.addText(c.title, { placeholder: 'title' });
 const sA = stats('A'); const sAA = stats('AA'); const sAAA = stats('AAA');
 s.addChart(pres.charts.BAR, [
@@ -305,7 +345,7 @@ s.addNotes(c.notes);
 
 // 12. Results of v0.1
 c = D.s12;
-s = pres.addSlide({ masterName: 'CONTENT', sectionTitle: S.pilot });
+s = addSlide({ masterName: 'CONTENT', sectionTitle: S.pilot });
 s.addText(c.title, { placeholder: 'title' });
 const RES_STYLE = [OK, WARN, OK, OK, KO, OK];
 tbl(s, [HEAD(c.head), ...c.rows.map(([a, b, d], i) => [a, { text: b, options: RES_STYLE[i] }, d])],
@@ -316,7 +356,7 @@ s.addNotes(c.notes);
 
 // 13. Reading the report
 c = D.s13;
-s = pres.addSlide({ masterName: 'CONTENT', sectionTitle: S.pilot });
+s = addSlide({ masterName: 'CONTENT', sectionTitle: S.pilot });
 s.addText(c.title, { placeholder: 'title' });
 const FOUR_COL = [HEX.accent2, HEX.accent4, HEX.accent5, HEX.accent6];
 c.cases.forEach(({ colour, h, d }, i) => {
@@ -332,7 +372,7 @@ s.addNotes(c.notes);
 
 // 14. A defect explained for the whole team
 c = D.s14;
-s = pres.addSlide({ masterName: 'CONTENT', sectionTitle: S.pilot });
+s = addSlide({ masterName: 'CONTENT', sectionTitle: S.pilot });
 s.addText(c.title, { placeholder: 'title' });
 const Lb = (t) => ({ text: t, options: { bold: true, color: HEX.dk2 } });
 tbl(s, [HEAD(c.head), ...c.rows.map(([k, v], i) => [Lb(k), i === 3 ? { text: v, options: KO } : v])],
@@ -344,11 +384,26 @@ T(s, c.howTitle, { x: 8.65, y: 3.9, w: 3.8, h: 0.45, fontSize: 16, bold: true, c
 T(s, bullets(c.how), { x: 8.65, y: 4.4, w: 3.85, h: 2.2, fontSize: 13 });
 s.addNotes(c.notes);
 
+
 // =====================================================================
-// 15. Proposal: compliant and trapped pages
+// 15. Third language: Arabic, right to left
+c = D.s20;
+pres.addSection({ title: S.languages });
+s = addSlide({ masterName: 'CONTENT', sectionTitle: S.languages });
+s.addText(c.title, { placeholder: 'title' });
+card(s, 0.6, 1.4, 7.25, 5.25, C.background2, 'right to left');
+T(s, c.changesTitle, { x: 0.9, y: 1.6, w: 6.7, h: 0.5, fontSize: 18, bold: true, color: C.text2 });
+T(s, bullets(c.changes), { x: 0.9, y: 2.2, w: 6.75, h: 4.3, fontSize: 15.5 });
+card(s, 8.15, 1.4, 4.55, 5.25, C.background2, 'results');
+T(s, c.resultsTitle, { x: 8.45, y: 1.6, w: 4.0, h: 0.5, fontSize: 18, bold: true, color: C.text2 });
+T(s, bullets(c.results), { x: 8.45, y: 2.2, w: 4.0, h: 4.3, fontSize: 15 });
+s.addNotes(c.notes);
+
+// =====================================================================
+// 16. Proposal: compliant and trapped pages
 c = D.s15;
 pres.addSection({ title: S.proposal });
-s = pres.addSlide({ masterName: 'CONTENT', sectionTitle: S.proposal });
+s = addSlide({ masterName: 'CONTENT', sectionTitle: S.proposal });
 s.addText(c.title, { placeholder: 'title' });
 T(s, c.compliant, { x: 1.9, y: 1.4, w: 4.6, h: 0.45, fontSize: 17, bold: true, color: C.accent3, align: 'center' });
 T(s, c.trapped, { x: 6.8, y: 1.4, w: 4.6, h: 0.45, fontSize: 17, bold: true, color: C.accent2, align: 'center' });
@@ -364,9 +419,9 @@ s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 0.6, y: 5.5, w: 12.1, h: 1.2, fil
 T(s, lead(c.leadIn, c.text), { x: 0.9, y: 5.62, w: 11.5, h: 1.0, fontSize: 14.5 });
 s.addNotes(c.notes);
 
-// 16. The 15 targeted defects
+// 17. The 15 targeted defects
 c = D.s16;
-s = pres.addSlide({ masterName: 'CONTENT', sectionTitle: S.proposal });
+s = addSlide({ masterName: 'CONTENT', sectionTitle: S.proposal });
 s.addText(c.title, { placeholder: 'title' });
 const DET = { axe: { text: c.detector.axe, options: OK }, pw: { text: c.detector.pw, options: { color: HEX.accent1, bold: true } }, man: { text: c.detector.man, options: KO } };
 const KO_DATA = [['A', '1.1.1', 'axe'], ['A', '4.1.2', 'axe'], ['A', '2.4.2', 'axe'], ['A', '2.1.2', 'pw'], ['A', '3.3.2', 'man'],
@@ -379,9 +434,9 @@ const count = (d) => KO_DATA.filter((x) => x[2] === d).length;
 T(s, fmt(c.note, { axe: count('axe'), pw: count('pw'), man: count('man'), total: KO_DATA.length }), { x: 6.75, y: 5.95, w: 5.95, h: 0.8, fontSize: 13, italic: true, color: C.accent6 });
 s.addNotes(c.notes);
 
-// 17. What v0.2 will measure
+// 18. What v0.2 will measure
 c = D.s17;
-s = pres.addSlide({ masterName: 'CONTENT', sectionTitle: S.proposal });
+s = addSlide({ masterName: 'CONTENT', sectionTitle: S.proposal });
 s.addText(c.title, { placeholder: 'title' });
 const byLevel = (d) => ['A', 'AA', 'AAA'].map((l) => KO_DATA.filter((x) => x[0] === l && x[2] === d).length);
 s.addChart(pres.charts.BAR, [
@@ -401,25 +456,52 @@ T(s, c.indicatorsTitle, { x: 7.9, y: 1.6, w: 4.6, h: 0.5, fontSize: 17, bold: tr
 T(s, bullets(c.bullets), { x: 7.9, y: 2.15, w: 4.6, h: 4.1, fontSize: 14 });
 s.addNotes(c.notes);
 
-// 18. Assistive technologies
+// =====================================================================
+// 19. Comparing with a manual evaluation
+c = D.s21;
+pres.addSection({ title: S.evaluation });
+s = addSlide({ masterName: 'CONTENT', sectionTitle: S.evaluation });
+s.addText(c.title, { placeholder: 'title' });
+c.steps.forEach(({ h, d }, i) => {
+  const x = 0.6 + i * 4.1;
+  card(s, x, 1.45, 3.85, 3.55, C.background2, `step ${i + 1}`);
+  badge(s, x + 0.25, 1.7, 0.7, String(i + 1), HEX.accent1, 18);
+  T(s, h, { x: x + 1.1, y: 1.7, w: 2.6, h: 0.7, fontSize: 18, bold: true, color: C.text2, valign: 'middle' });
+  T(s, d, { x: x + 0.3, y: 2.6, w: 3.3, h: 2.3, fontSize: 14 });
+});
+s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 0.6, y: 5.25, w: 12.1, h: 1.45, fill: { color: C.background1 }, line: { color: HEX.accent1, width: 1.5 }, rectRadius: 0.08, objectName: 'recorded' });
+T(s, lead(c.leadIn, c.text), { x: 0.9, y: 5.37, w: 11.5, h: 1.25, fontSize: 14 });
+s.addNotes(c.notes);
+
+// 20. Does the browser change the results?
+c = D.s22;
+s = addSlide({ masterName: 'CONTENT', sectionTitle: S.evaluation });
+s.addText(c.title, { placeholder: 'title' });
+const BR_STYLE = [OK, WARN, KO, WARN];
+tbl(s, [HEAD(c.head), ...c.rows.map(([a, b, d], i) => [{ text: a, options: { bold: true, color: HEX.dk2 } }, { text: b, options: BR_STYLE[i] }, d])],
+  { x: 0.6, y: 1.4, w: 12.1, colW: [3.3, 3.7, 5.1], fontSize: 13, rowH: 0.78 });
+T(s, lead(c.leadIn, c.text), { x: 0.6, y: 5.45, w: 12.1, h: 1.2, fontSize: 14 });
+s.addNotes(c.notes);
+
+// 21. Assistive technologies
 c = D.s18;
-pres.addSection({ title: S.next });
-s = pres.addSlide({ masterName: 'CONTENT', sectionTitle: S.next });
+s = addSlide({ masterName: 'CONTENT', sectionTitle: S.evaluation });
 s.addText(c.title, { placeholder: 'title' });
 tbl(s, [HEAD(c.head), ...c.rows], { x: 0.6, y: 1.4, w: 12.1, colW: [3.9, 3.4, 4.8], fontSize: 14, rowH: 0.62 });
 T(s, lead(c.leadIn, c.text), { x: 0.6, y: 5.6, w: 12.1, h: 0.9, fontSize: 14.5 });
 s.addNotes(c.notes);
 
-// 19. Next steps
+// 22. Next steps
 c = D.s19;
-s = pres.addSlide({ masterName: 'TITLE', sectionTitle: S.next });
+pres.addSection({ title: S.next });
+s = addSlide({ masterName: 'TITLE', sectionTitle: S.next });
 s.addText(c.title, { placeholder: 'title' });
 s.addText(c.body, { placeholder: 'body' });
 c.next.forEach(({ h, d }, i) => {
-  const x = 0.8 + i * 3.0;
+  const x = 0.8 + i * 2.4;
   badge(s, x, 5.0, 0.6, String(i + 1), HEX.accent1, 16);
-  T(s, h, { x: x + 0.75, y: 5.0, w: 2.1, h: 0.6, fontSize: 17, bold: true, color: C.background1, valign: 'middle' });
-  T(s, d, { x, y: 5.7, w: 2.75, h: 1.3, fontSize: 13, color: C.background2 });
+  T(s, h, { x: x + 0.72, y: 5.0, w: 1.55, h: 0.6, fontSize: 15, bold: true, color: C.background1, valign: 'middle' });
+  T(s, d, { x, y: 5.7, w: 2.25, h: 1.4, fontSize: 12.5, color: C.background2 });
 });
 s.addNotes(c.notes);
 
