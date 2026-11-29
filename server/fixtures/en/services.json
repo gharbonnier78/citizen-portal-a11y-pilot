@@ -1,0 +1,6 @@
+[
+  {"id":"birth-certificate","title":"Request a birth certificate","description":"Full copy or extract, sent by post.","route":"services/birth-certificate"},
+  {"id":"news","title":"Read official information","description":"News and announcements from public administrations.","route":"news"},
+  {"id":"account","title":"Access my account","description":"Your information, your requests and your documents.","route":"sign-in"},
+  {"id":"contact","title":"Contact an advisor","description":"Contact form (former version).","route":"contact"}
+]

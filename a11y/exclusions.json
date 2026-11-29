@@ -1,12 +1,15 @@
 {
-  "$comment": "Exclusions JUSTIFIÉES uniquement. Chaque entrée exige : règle, sélecteur, justification, responsable, ticket, date d'expiration. Une exclusion expirée fait échouer la CI. Ne jamais exclure une règle entière.",
+  "$comment": "JUSTIFIED exclusions only. Each entry requires: rule, selector, reason (in every language), owner, ticket, expiry date. An expired exclusion makes the CI fail. Never exclude a whole rule. Step identifiers are language-neutral; an exclusion applies to every site language.",
   "exclusions": [
     {
       "id": "EXC-001",
       "rule": "aria-command-name",
       "selector": ".third-party-chat [role=\"button\"]",
-      "steps": ["contact-formulaire"],
-      "reason": "Widget de chat fourni par un tiers, non modifiable par l'équipe. Correctif demandé à l'éditeur ; alternative accessible : formulaire de contact de la même page.",
+      "steps": ["contact-form"],
+      "reason": {
+        "en": "Chat widget supplied by a third party, cannot be modified by the team. Fix requested from the vendor; accessible alternative: the contact form on the same page.",
+        "fr": "Widget de chat fourni par un tiers, non modifiable par l'équipe. Correctif demandé à l'éditeur ; alternative accessible : formulaire de contact de la même page."
+      },
       "owner": "Test Authority",
       "ticket": "VND-1234",
       "expires": "2027-06-30"

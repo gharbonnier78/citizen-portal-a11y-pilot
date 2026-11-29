@@ -1,5 +1,7 @@
-export async function api(path, { method = 'GET', body, token } = {}) {
-  const res = await fetch(`/api${path}`, {
+// Calls the mocked back end; ?lang= selects the language of the returned content.
+export async function api(path, { method = 'GET', body, token, locale } = {}) {
+  const url = `/api${path}${locale ? `${path.includes('?') ? '&' : '?'}lang=${encodeURIComponent(locale)}` : ''}`;
+  const res = await fetch(url, {
     method,
     headers: {
       ...(body ? { 'Content-Type': 'application/json' } : {}),

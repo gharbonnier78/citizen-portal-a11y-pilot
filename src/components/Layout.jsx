@@ -1,35 +1,59 @@
-import { NavLink, Link } from 'react-router-dom';
+import { NavLink, Link, useLocation } from 'react-router-dom';
+import { useT, useHref, useLocale, PUBLIC_LOCALES } from '../i18n.jsx';
 
-const nav = [
-  { to: '/', label: 'Accueil', end: true },
-  { to: '/actualites', label: 'Informations officielles' },
-  { to: '/demarches/acte-naissance', label: 'Démarches' },
-  { to: '/connexion', label: 'Mon espace' },
-  { to: '/contact', label: 'Contact' },
+const NAV = [
+  { route: '', key: 'layout.nav.home', end: true },
+  { route: 'news', key: 'layout.nav.news' },
+  { route: 'services/birth-certificate', key: 'layout.nav.services' },
+  { route: 'sign-in', key: 'layout.nav.account' },
+  { route: 'contact', key: 'layout.nav.contact' },
 ];
 
+// Language switcher: each language is written in its own language and carries its
+// own lang attribute, so that screen readers pronounce it correctly (WCAG 3.1.2).
+function LanguageSwitcher() {
+  const t = useT();
+  const locale = useLocale();
+  const { pathname } = useLocation();
+  const rest = pathname.split('/').slice(2).join('/');
+  return (
+    <nav aria-label={t('layout.lang.label')} className="lang-switcher">
+      <ul>
+        {PUBLIC_LOCALES.map(({ code, name }) => (
+          <li key={code}>
+            <a href={`/${code}/${rest}`} lang={code} hrefLang={code} aria-current={code === locale ? 'true' : undefined}>{name}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
+
 export default function Layout({ children }) {
+  const t = useT();
+  const href = useHref();
   return (
     <>
-      <a className="skip-link" href="#contenu">Aller au contenu principal</a>
+      <a className="skip-link" href="#main-content">{t('layout.skipLink')}</a>
       <header className="site-header">
-        <Link to="/" className="logo">Portail citoyen <span className="visually-hidden">— accueil</span></Link>
-        <nav aria-label="Navigation principale">
+        <Link to={href()} className="logo">{t('app.name')} <span className="visually-hidden">{t('layout.homeLinkHidden')}</span></Link>
+        <nav aria-label={t('layout.nav.label')}>
           <ul>
-            {nav.map((item) => (
-              <li key={item.to}>
-                <NavLink to={item.to} end={item.end}>{item.label}</NavLink>
+            {NAV.map((item) => (
+              <li key={item.route}>
+                <NavLink to={href(item.route)} end={item.end}>{t(item.key)}</NavLink>
               </li>
             ))}
           </ul>
         </nav>
+        <LanguageSwitcher />
       </header>
-      <main id="contenu" tabIndex={-1}>{children}</main>
+      <main id="main-content" tabIndex={-1}>{children}</main>
       <footer className="site-footer">
-        <p>Site de démonstration — toutes les données sont fictives.</p>
+        <p>{t('layout.footer.demo')}</p>
         <ul>
-          <li><Link to="/accessibilite">Accessibilité : partiellement conforme</Link></li>
-          <li><Link to="/contact">Nous contacter</Link></li>
+          <li><Link to={href('accessibility')}>{t('layout.footer.a11y')}</Link></li>
+          <li><Link to={href('contact')}>{t('layout.footer.contact')}</Link></li>
         </ul>
       </footer>
     </>

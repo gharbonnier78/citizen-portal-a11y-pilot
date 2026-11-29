@@ -1,0 +1,6 @@
+[
+  {"id":"birth-certificate","title":"Demander un acte de naissance","description":"Copie intégrale ou extrait, envoyé par courrier.","route":"services/birth-certificate"},
+  {"id":"news","title":"Consulter les informations officielles","description":"Actualités et annonces des administrations.","route":"news"},
+  {"id":"account","title":"Accéder à mon espace","description":"Vos informations, vos démarches et vos documents.","route":"sign-in"},
+  {"id":"contact","title":"Contacter un conseiller","description":"Formulaire de contact (ancienne version).","route":"contact"}
+]

@@ -1,50 +1,59 @@
-// Transforme une violation axe en « fiche » lisible par toute l'équipe :
-// quoi, où (repère humain + HTML), qui est gêné, gravité, comment corriger, WCAG/RGAA.
-import { readFileSync } from 'node:fs';
-import path from 'node:path';
+// Turns an axe violation into a "defect sheet" the whole team can read:
+// what, where (human landmark + HTML), who is affected, severity, how to fix, WCAG/RGAA.
+// All texts come from i18n/report and i18n/rules, in the report language.
+import { r, rules } from './i18n.js';
 
-const ROOT = path.resolve(import.meta.dirname, '..', '..');
-export const CATALOGUE = JSON.parse(readFileSync(path.join(ROOT, 'a11y', 'catalogue-fr.json'), 'utf8'));
+const NATURES = ['div', 'section', 'form', 'button', 'a', 'img', 'input', 'select', 'textarea', 'p', 'iframe', 'svg', 'li', 'ul', 'ol', 'table', 'html'];
+// Templates passed to the browser, where the element is described.
+const WHERE = {
+  natures: Object.fromEntries(NATURES.map((n) => [n, r(`nature.${n}`)])),
+  role: r('where.role', { role: '%ROLE%' }),
+  tag: r('where.tag', { tag: '%TAG%' }),
+  named: r('where.named', { nature: '%N%', text: '%T%' }),
+  iconOnly: r('where.iconOnly', { nature: '%N%', shown: '%T%' }),
+  noText: r('where.noText', { nature: '%N%' }),
+  after: r('where.after', { text: '%T%' }),
+  section: r('where.section', { text: '%T%' }),
+};
 
-/** Repère humain de l'élément, calculé dans la page : nature, texte, voisin, section. */
+/** Human landmark of the element, computed in the page: nature, text, neighbour, section. */
 export async function locate(page, target) {
-  return page.evaluate((sel) => {
+  return page.evaluate(({ sel, W }) => {
     const el = document.querySelector(sel);
     if (!el) return null;
-    const clean = (t, n = 50) => (t || '').replace(/\s+/g, ' ').trim().slice(0, n);
-    const TAGS = { div: 'bloc', section: 'section', form: 'formulaire', button: 'bouton', a: 'lien', img: 'image', input: 'champ de saisie', select: 'liste déroulante', textarea: 'zone de texte', p: 'paragraphe', iframe: 'cadre', svg: 'image SVG', li: 'élément de liste', ul: 'liste', ol: 'liste', table: 'tableau', html: 'page' };
+    const clean = (s, n = 50) => (s || '').replace(/\s+/g, ' ').trim().slice(0, n);
+    const fill = (tpl, map) => Object.entries(map).reduce((acc, [k, v]) => acc.replace(k, v), tpl);
     const role = el.getAttribute('role');
-    const nature = role ? `élément « ${role} »` : (TAGS[el.tagName.toLowerCase()] ?? `élément <${el.tagName.toLowerCase()}>`);
-    // Texte réellement exposé aux technologies d'assistance (hors contenu aria-hidden).
+    const tag = el.tagName.toLowerCase();
+    const nature = role ? fill(W.role, { '%ROLE%': role }) : (W.natures[tag] ?? fill(W.tag, { '%TAG%': tag }));
+    // Text actually exposed to assistive technologies (aria-hidden content excluded).
     const clone = el.cloneNode(true);
     clone.querySelectorAll('[aria-hidden="true"]').forEach((n) => n.remove());
-    // Un bloc qui contient un titre est désigné par ce titre ; sinon, texte des nœuds joints par des espaces.
+    // A block containing a heading is named after it; otherwise text nodes joined with spaces.
     const innerHeading = el.querySelector('h1,h2,h3,h4,h5,h6');
     const words = [];
     const walker = document.createTreeWalker(clone, NodeFilter.SHOW_TEXT);
     while (walker.nextNode()) words.push(walker.currentNode.nodeValue);
     const own = clean(el.getAttribute('aria-label') || (innerHeading && innerHeading.innerText) || words.join(' ') || el.getAttribute('alt') || el.getAttribute('value'));
     const shown = clean(el.innerText || el.getAttribute('placeholder'), 30);
-    // Voisin visible le plus proche avant l'élément (même parent puis parents successifs).
     let prev = null;
     for (let n = el; n && !prev; n = n.parentElement) {
       for (let s = n.previousElementSibling; s && !prev; s = s.previousElementSibling) {
-        const t = clean(s.innerText, 40);
-        if (t) prev = t;
+        const txt = clean(s.innerText, 40);
+        if (txt) prev = txt;
       }
     }
-    // Titre de section le plus proche au-dessus.
     const heads = [...document.querySelectorAll('h1,h2,h3,h4')].filter((h) => h.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING);
     const section = heads.length ? clean(heads[heads.length - 1].innerText, 60) : '';
     const r = el.getBoundingClientRect();
-    const parts = [own ? `${nature} « ${own} »` : (shown ? `${nature} sans texte lisible (affiche seulement « ${shown} »)` : `${nature} sans texte`)];
-    if (prev && prev !== own) parts.push(`juste après « ${prev} »`);
-    if (section) parts.push(`section « ${section} »`);
+    const parts = [own ? fill(W.named, { '%N%': nature, '%T%': own }) : (shown ? fill(W.iconOnly, { '%N%': nature, '%T%': shown }) : fill(W.noText, { '%N%': nature }))];
+    if (prev && prev !== own) parts.push(fill(W.after, { '%T%': prev }));
+    if (section) parts.push(fill(W.section, { '%T%': section }));
     return { text: parts.join(', '), box: { x: r.left + window.scrollX, y: r.top + window.scrollY, width: r.width, height: r.height } };
-  }, target.split(' >> ')[0]);
+  }, { sel: target.split(' >> ')[0], W: WHERE });
 }
 
-/** Capture recadrée autour de l'élément, avec une marge, l'élément encadré en rouge. */
+/** Screenshot cropped around the element, with a margin, the element outlined in red. */
 export async function zoomShot(page, target, box) {
   if (!box || !box.width || !box.height) return null;
   const sel = target.split(' >> ')[0];
@@ -67,58 +76,64 @@ export async function zoomShot(page, target, box) {
   return shot;
 }
 
-/** Fiche structurée pour une violation (axe + catalogue + repère). */
-export function fiche(f, where) {
-  const c = CATALOGUE.regles[f.rule];
+/** Structured sheet for one violation (axe + explanation catalogue + landmark). */
+export function sheet(f, where) {
+  const c = rules.rules[f.rule];
   return {
     rule: f.rule,
-    titre: c?.titre ?? `${f.help} (explication à rédiger)`,
-    probleme: c?.probleme ?? f.help,
-    gene: c?.gene ?? '—',
-    correction: c?.correction ?? `Voir la documentation de la règle : ${f.helpUrl}`,
-    gravite: CATALOGUE.gravite[f.impact] ?? f.impact,
+    title: c?.title ?? r('fiche.untranslated', { help: f.help }),
+    problem: c?.problem ?? f.help,
+    affected: c?.affected ?? '—',
+    fix: c?.fix ?? r('fiche.seeDoc', { url: f.helpUrl }),
+    severity: rules.severity[f.impact] ?? f.impact,
     wcag: c?.wcag?.join(' · ') ?? (f.wcag || '—'),
-    rgaa: c?.rgaa?.join(', ') ?? 'à établir',
-    ou: where?.text ?? 'élément introuvable au moment de l’analyse',
+    rgaa: c?.rgaa?.join(', ') ?? r('fiche.rgaaUnknown'),
+    where: where?.text ?? r('fiche.notFound'),
     html: f.html,
-    selecteur: f.target,
+    selector: f.target,
     detail: f.summary ?? '',
     doc: f.helpUrl,
-    traduite: !!c,
+    explained: !!c,
   };
 }
 
-/** Texte brut d'une fiche (message d'échec du test, console CI). */
-export function ficheTexte(x, n) {
+const LABELS = ['problem', 'where', 'element', 'affected', 'severity', 'fix', 'standards', 'rule'];
+
+/** Plain-text sheet (test failure message, CI console). */
+export function sheetText(x, n) {
+  const label = Object.fromEntries(LABELS.map((k) => [k, r(`fiche.${k}`)]));
+  const width = Math.max(...Object.values(label).map((s) => s.length));
+  const line = (k, v) => `   ${label[k].padEnd(width)}${r('fiche.sep')}${v}`;
   return [
-    `${n ? `${n}. ` : ''}${x.titre.toUpperCase()}`,
-    `   Problème     : ${x.probleme}`,
-    `   Où           : ${x.ou}`,
-    `   Élément      : ${x.html}`,
-    `   Qui est gêné : ${x.gene}`,
-    `   Gravité      : ${x.gravite}`,
-    `   Correction   : ${x.correction}`,
-    `   Référentiels : WCAG ${x.wcag} · RGAA ${x.rgaa}`,
-    `   Règle axe    : ${x.rule} — ${x.doc}`,
+    `${n ? `${n}. ` : ''}${x.title.toLocaleUpperCase(r.locale)}`,
+    line('problem', x.problem),
+    line('where', x.where),
+    line('element', x.html),
+    line('affected', x.affected),
+    line('severity', x.severity),
+    line('fix', x.fix),
+    line('standards', `WCAG ${x.wcag} · RGAA ${x.rgaa}`),
+    line('rule', `${x.rule} — ${x.doc}`),
   ].join('\n');
 }
 
-/** Fiche en Markdown (synthèse Allure). */
-export function ficheMarkdown(x, n) {
+/** Markdown sheet (Allure summary). */
+export function sheetMarkdown(x, n) {
+  const esc = (s) => s.replace(/\|/g, '\\|');
   return [
-    `### ${n}. ${x.titre}`,
+    `### ${n}. ${x.title}`,
     '',
-    `| | |`,
-    `|---|---|`,
-    `| **Problème** | ${x.probleme} |`,
-    `| **Où** | ${x.ou} |`,
-    `| **Élément** | \`${x.html.replace(/\|/g, '\\|')}\` |`,
-    `| **Qui est gêné** | ${x.gene} |`,
-    `| **Gravité** | ${x.gravite} |`,
-    `| **Correction** | ${x.correction} |`,
-    `| **Référentiels** | WCAG ${x.wcag} · RGAA ${x.rgaa} |`,
-    `| **Règle axe** | [${x.rule}](${x.doc}) — sélecteur \`${x.selecteur.replace(/\|/g, '\\|')}\` |`,
-    x.detail ? `\n<details><summary>Diagnostic technique d'axe (anglais)</summary>\n\n\`\`\`\n${x.detail}\n\`\`\`\n</details>` : '',
+    '| | |',
+    '|---|---|',
+    `| **${r('fiche.problem')}** | ${x.problem} |`,
+    `| **${r('fiche.where')}** | ${x.where} |`,
+    `| **${r('fiche.element')}** | \`${esc(x.html)}\` |`,
+    `| **${r('fiche.affected')}** | ${x.affected} |`,
+    `| **${r('fiche.severity')}** | ${x.severity} |`,
+    `| **${r('fiche.fix')}** | ${x.fix} |`,
+    `| **${r('fiche.standards')}** | WCAG ${x.wcag} · RGAA ${x.rgaa} |`,
+    `| **${r('fiche.rule')}** | [${x.rule}](${x.doc}) — ${r('fiche.selector')} \`${esc(x.selector)}\` |`,
+    x.detail ? `\n<details><summary>${r('fiche.diagnostic')}</summary>\n\n\`\`\`\n${x.detail}\n\`\`\`\n</details>` : '',
     '',
   ].join('\n');
 }

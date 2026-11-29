@@ -1,0 +1,11 @@
+{
+  "firstName":"Camille","lastName":"Martin","birthDate":"1984-03-12","address":"12 rue des Lilas, 75011 Paris",
+  "requests":[
+    {"reference":"DEM-2026-000142","label":"Birth certificate — full copy","status":"Sent by post","updated":"2026-11-14"},
+    {"reference":"DEM-2026-000097","label":"Change of address","status":"Completed","updated":"2026-09-30"}
+  ],
+  "documents":[
+    {"id":"tax-notice-2026","label":"2026 tax notice","format":"PDF","size":"212 KB"},
+    {"id":"benefits-certificate","label":"Benefits certificate","format":"PDF","size":"98 KB"}
+  ]
+}
