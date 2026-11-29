@@ -12,6 +12,7 @@
   "layout.nav.contact": "Contact",
   "layout.lang.label": "Langue",
   "layout.footer.demo": "Site de démonstration — toutes les données sont fictives.",
+  "layout.footer.version": "Version {version} · commit {commit}",
   "layout.footer.a11y": "Accessibilité : partiellement conforme",
   "layout.footer.contact": "Nous contacter",
   "zone.badge": "Niveau WCAG visé : {level}",

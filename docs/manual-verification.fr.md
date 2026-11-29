@@ -18,6 +18,57 @@ C'est un logiciel ou un matériel qu'une personne en situation de handicap utili
 | **Contacteurs** | handicap moteur sévère | balayage par contacteur (Switch Control) | parcours trop longs, cibles trop petites |
 | **Personnalisation de l'affichage** | troubles visuels ou cognitifs, dyslexie | contraste élevé Windows, polices et espacements forcés, mode lecture | contenus qui disparaissent ou deviennent illisibles |
 
+## Avant de commencer : accès, version et environnement de test
+
+Une évaluation manuelle n'est comparable à l'exécution automatisée que si les deux portent sur **le même build**, dans **des conditions connues**. Remplissez la fiche ci-dessous une fois par séance et joignez-la à vos constats.
+
+### Accès au site (Codespaces, port public)
+
+Le site n'est pas hébergé en permanence : il tourne dans un Codespace GitHub, ce qui le garde dynamique (vrai serveur, vrais appels d'API), exactement comme le voient les tests.
+
+1. Le responsable du pilote démarre le Codespace et l'application (`npm run build && npm start`, ou `npm run pilot`).
+2. Il rend le port 4173 public : panneau **Ports** → clic droit sur 4173 → **Port visibility → Public**, ou `gh codespace ports visibility 4173:public -c <nom-du-codespace>`.
+3. L'évaluateur ouvre `https://<nom-du-codespace>-4173.app.github.dev/fr/` (ou `/en/`). Aucun compte GitHub n'est nécessaire pour consulter un port public.
+
+Limites à connaître :
+- Le Codespace **s'arrête après 30 minutes d'inactivité** (valeur par défaut ; le propriétaire peut la porter à 4 heures dans ses paramètres GitHub). L'adresse reste la même quand on redémarre le même Codespace ; après un redémarrage, le propriétaire relance l'application (`npm start`) et vérifie que le port 4173 est toujours public.
+- Seul le propriétaire d'un Codespace peut le redémarrer. Si l'évaluateur doit le relancer seul, il faut lui donner accès au dépôt : il crée alors **son propre** Codespace, qui a **une autre adresse**.
+- Un port public est visible par toute personne qui a l'adresse. C'est acceptable ici : toutes les données sont fictives. Une règle de l'organisation peut interdire les ports publics ; on partage alors le port en « Private to organisation ».
+
+### Version du site
+
+Le pied de chaque page affiche **« Version x.y.z · commit abcdef0 »** (aussi renvoyé par `/api/health`). Notez-le dans la fiche. Le rapport Allure affiche la même valeur dans **Environment → Version du site** : si les deux diffèrent, l'évaluation et l'exécution automatisée ne portent pas sur le même build.
+
+### Fiche d'environnement de test (une par séance)
+
+| Élément | Votre séance | Exécution automatisée (référence, voir Allure → Environment) | Pourquoi c'est important |
+|---|---|---|---|
+| Version du site et commit (pied de page) | | Même valeur | Même build des deux côtés |
+| Navigateur, version exacte, canal | ex. Chrome 1xx.0.xxxx stable | Chromium fourni avec Playwright, version exacte dans Allure | Le moteur et sa version déterminent le rendu et l'exposition des rôles et des noms |
+| Système d'exploitation et version | ex. Windows 11 24H2 | Linux (runner GitHub ou Codespace), valeur exacte dans Allure | API d'accessibilité, polices, couleurs forcées |
+| Extensions du navigateur | Lister toutes celles qui sont actives | Aucune (profil vierge) | Bloqueurs de publicité, mode sombre, traducteurs ou outils d'audit injectent du code ou des styles |
+| Zoom du navigateur | 100 % au départ | 100 % | Les critères 1.4.4 et 1.4.10 se mesurent à partir de 100 % |
+| Taille de police par défaut et minimale | 16 px / pas de minimum | 16 px / pas de minimum | Une taille minimale masque les textes trop petits |
+| Couleurs forcées, contraste élevé, mode sombre | Désactivé / activé (quel thème) | `forced-colors: none`, `prefers-color-scheme: light` | Change complètement le contraste perçu |
+| Réduction des animations | Réglage du système | `prefers-reduced-motion: no-preference` | La page peut se comporter autrement |
+| Langue du navigateur et du système | ex. fr-FR | en-GB pour `/en/`, fr-FR pour `/fr/` | Annonces, contrôles natifs (dates) |
+| Écran, mise à l'échelle du système, taille de fenêtre | ex. 1920×1080, 125 %, fenêtre de 1280 px | 1280 × 900 px CSS, échelle 1 | Le reflow à 400 % suppose une fenêtre de 1280 px CSS |
+| Technologie d'assistance, version, réglages | ex. NVDA 2026.x, mode navigation | Aucune | Le comportement change d'une version à l'autre |
+| Date et heure, pages et états testés | | Parcours du rapport | Pour rejouer les mêmes états |
+
+Utilisez un **profil de navigateur dédié et vierge** (aucune extension, ou seulement l'outil d'audit, désactivé pendant les vérifications de rendu). Sinon, une extension peut créer ou masquer un écart qu'on attribuerait à tort à l'outil.
+
+### Quels navigateurs, dans quel ordre
+
+L'exécution automatisée utilise Chromium, le moteur de Chrome et d'Edge. Les résultats des contrôles par règles (axe) diffèrent rarement d'un moteur à l'autre, sauf pour les règles de rendu comme le contraste des couleurs. Avec un lecteur d'écran, en revanche, le couple navigateur + lecteur d'écran change beaucoup le résultat.
+
+1. **Passage 1, sans technologie d'assistance** : clavier, focus visible, zoom 200 % et 400 %, contrastes, couleurs forcées. Dans **Chrome ou Edge** (même moteur que l'exécution automatisée), profil vierge.
+2. **Passage 2, lecteur d'écran, combinaison de référence du RGAA** : **NVDA + Firefox** sous Windows (gratuit).
+3. **Passage 3, usage réel le plus courant** : NVDA + Chrome ou Edge, et JAWS + Chrome ou Edge si une licence est disponible.
+4. Si du matériel Apple est disponible : VoiceOver + Safari (macOS), et VoiceOver + Safari sur iOS.
+
+Pour chaque écart entre vos constats et le rapport automatisé, indiquez sa nature : **hors de ce qu'un outil peut vérifier**, **différence d'environnement**, ou **faux positif / faux négatif de l'outil**.
+
 ## Protocole minimal par parcours (environ 30 min par parcours)
 
 Rejouer **les mêmes parcours** que les tests automatisés, dans **chaque langue du site** (`/en/…`, `/fr/…`).
