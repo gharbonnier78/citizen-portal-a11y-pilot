@@ -1,162 +1,202 @@
-# Pilote — Tests d'accessibilité automatisés sur des parcours utilisateurs
+# Pilot — Automated accessibility tests on user journeys
 
-Portail citoyen **fictif** (back-end entièrement mocké) qui sert de banc de démonstration pour :
+*Version française : [README.fr.md](README.fr.md)*
 
-- des **parcours utilisateurs automatisés** (Playwright), étape par étape, pas seulement la page d'accueil ;
-- une **vérification WCAG à chaque étape** (axe-core), avec un niveau visé **par zone** : A, AA, AAA ;
-- une **référence initiale** (baseline) : l'existant non conforme est toléré et tracé, **toute nouvelle violation bloque** ;
-- des **exclusions justifiées** uniquement (règle + sélecteur + raison + responsable + ticket + date d'expiration) ;
-- une **couche lint** (eslint-plugin-jsx-a11y) dès l'écriture du code ;
-- un **rapport Allure** (et Playwright HTML), plus **Lighthouse CI** en complément.
+A **fictitious**, multilingual citizen portal (fully mocked back end) used as a test bench for:
 
-> ⚠️ Un test automatisé **ne certifie pas** la conformité WCAG / RGAA. Il détecte une partie des défauts observables dans le code ou le DOM. Voir [Ce que l'outil ne voit pas](#ce-que-loutil-ne-voit-pas) et [docs/verification-manuelle.md](docs/verification-manuelle.md).
+- **automated user journeys** (Playwright), step by step, not only the home page;
+- a **WCAG check at every step** (axe-core), with a target level **per zone**: A, AA, AAA;
+- an **initial baseline**: existing non-compliant content is tolerated and tracked, **any new violation blocks**;
+- **justified exclusions** only (rule + selector + reason + owner + ticket + expiry date);
+- a **lint layer** (eslint-plugin-jsx-a11y + no hard-coded text) as soon as code is written;
+- an **Allure report** (and Playwright HTML), plus **Lighthouse CI** as a complement;
+- **every text in translation tables** (English, French): site, tests, reports and presentation.
+
+> ⚠️ An automated test **does not certify** WCAG / RGAA compliance. It detects part of the defects observable in the code or the DOM. See [What the tool does not see](#what-the-tool-does-not-see) and [docs/manual-verification.md](docs/manual-verification.md).
 
 ---
 
-## Exécuter le pilote
+## Running the pilot
 
-### Dans GitHub Codespaces (recommandé)
+### In GitHub Codespaces (recommended)
 
-1. **Code → Codespaces → Create codespace on main.** Le conteneur (`.devcontainer/`) installe Node 22, les dépendances et Chromium.
-2. Dans le terminal :
+1. **Code → Codespaces → Create codespace on main.** The container (`.devcontainer/`) installs Node 22, the dependencies and Chromium.
+2. In the terminal:
    ```bash
-   npm run pilot          # rejoue les 5 étapes de bout en bout
-   npm run report:open    # sert le rapport Allure sur le port 8080 (ouvert automatiquement)
+   npm run pilot                    # replays the 5 steps end to end (English report)
+   REPORT_LOCALE=fr npm run pilot   # same, with the report in French
+   npm run report:open              # serves the Allure report on port 8080 (opened automatically)
    ```
-3. Pour voir l'application : `npm start`, puis ouvrir le port **4173** dans l'onglet *Ports*.
+3. To see the application: `npm start`, then open port **4173** in the *Ports* tab (`/en/` or `/fr/`).
 
-### En local (Node 22)
+### Locally (Node 22)
 
 ```bash
 npm run pilot
 ```
 
-### Dans GitHub Actions
+### In GitHub Actions
 
-Le workflow `.github/workflows/a11y.yml` s'exécute à chaque push et chaque PR. Il peut aussi être lancé à la main (*Actions → Accessibilité → Run workflow*), avec l'option **« Injecter une régression »** pour montrer un build rouge. Les rapports sont publiés en artefact `rapports-accessibilite`, et la synthèse de la référence apparaît dans le résumé du job.
+The workflow `.github/workflows/a11y.yml` runs on every push and pull request. It can also be started by hand (*Actions → Accessibility → Run workflow*), with two options: **plant a regression** (to show a red build) and **report language** (en, fr). Reports are published as the `accessibility-reports-<language>` artefact, the baseline summary appears in the job summary, and the EN and FR decks are published as the `presentation` artefact.
 
-### Les 5 étapes (identiques partout)
+### The 5 steps (identical everywhere)
 
-| # | Étape | Commande |
+| # | Step | Command |
 |---|---|---|
-| 1 | Installer les dépendances (versions exactes, lockfile) | `npm ci` |
-| 2 | Installer Chromium (version liée à `@playwright/test`) | `npx playwright install --with-deps chromium` |
-| 3 | Construire l'application | `npm run build` |
-| 4 | Démarrer l'application et le mock en arrière-plan | `node server/index.js &` + `wait-on` |
-| 5 | Lint, parcours + axe, rapport Allure | `npm run lint && npx playwright test && npm run report:allure` |
+| 1 | Install dependencies (exact versions, lockfile) | `npm ci` |
+| 2 | Install Chromium (version tied to `@playwright/test`) | `npx playwright install --with-deps chromium` |
+| 3 | Build the application (pseudo-locale generated first) | `npm run build` |
+| 4 | Start the application and the mock in the background | `node server/index.js &` + `wait-on` |
+| 5 | Lint, journeys + axe in every language, Allure report | `npm run lint && npx playwright test && npm run report:allure` |
 
-### Reproductibilité
+### Reproducibility
 
-- **Versions figées** : dépendances en version exacte (`.npmrc save-exact`) + `package-lock.json`, Node 22 (`.nvmrc`, `engines`), Chromium lié à la version de Playwright, image de devcontainer et runner (`ubuntu-24.04`) explicites.
-- **Données déterministes** : le back-end mocké (`server/fixtures/`) répond toujours la même chose (références de dossier fixes, aucune date « maintenant »).
-- **Exécution déterministe** : un seul worker, ordre fixe, aucun retry, locale `fr-FR` et fuseau `Europe/Paris` imposés.
-- **Vérifié** : régénérer la référence deux fois de suite produit des fichiers identiques.
-- **Une seule exception, voulue** : l'expiration des exclusions dépend de la date du jour. Pour rejouer un run passé : `A11Y_TODAY=2027-01-15 npx playwright test`.
+- **Pinned versions**: exact dependency versions (`.npmrc save-exact`) + `package-lock.json`, Node 22 (`.nvmrc`, `engines`), Chromium tied to the Playwright version, explicit devcontainer image and runner (`ubuntu-24.04`).
+- **Deterministic data**: the mocked back end (`server/fixtures/<language>/`) always returns the same answers (fixed request references, no "now" dates).
+- **Deterministic execution**: a single worker, fixed order, no retries, locale and time zone set per project.
+- **Checked**: regenerating the baseline twice in a row produces identical files.
+- **One deliberate exception**: exclusion expiry depends on today's date. To replay a past run: `A11Y_TODAY=2027-01-15 npx playwright test`.
 
 ---
 
-## Le portail et les niveaux visés « par conception »
+## Languages
 
-| Zone | Pages | Niveau visé | Choix de conception |
-|---|---|---|---|
-| Informations officielles | `/actualites`, article | **A** | Dates en gris 5,3:1 : conforme AA, **non conforme AAA** (voulu) |
-| Accueil, démarche, connexion | `/`, `/demarches/acte-naissance`, `/connexion` | **AA** | Étiquettes, résumé d'erreurs relié, `aria-invalid`, `aria-describedby`, focus géré, titres de page |
-| Mon espace | `/mon-espace` | **AAA** | Contraste ≥ 7:1, cibles ≥ 44 px, liens explicites hors contexte, abréviations développées, onglets clavier |
-| Contact (hérité) | `/contact` | AA (non atteint) | **Existant non conforme**, sous référence initiale |
+**English is the reference language.** Every other language must have exactly the same keys, the same ICU arguments and complete plural forms; the CI checks it.
 
-Chaque page déclare son niveau (`data-a11y-level`). Le test vérifie que le niveau déclaré est bien celui testé (catégorie Allure « Incohérence niveau »).
+```
+i18n/
+  locales.json          supported languages (name, direction, Intl tag, status) + pseudo-locales
+  site/<lang>.json      texts of the portal (ICU MessageFormat)
+  report/<lang>.json    test titles, steps, summaries, failure messages, GitHub summary
+  rules/<lang>.json     plain-language explanations of 47 axe rules (problem, who is affected, fix, WCAG, RGAA)
+  deck/<lang>.json      slides and speaker notes of the presentation
+  lib/                  strict loader (a missing key throws) and pseudo-localisation
+```
 
-Le test `06-ecart-niveaux` prouve que les niveaux sont réellement différenciés : la zone « A » passe en A et en AA, mais un scan AAA révèle `color-contrast-enhanced`.
-
-> Référentiel français : pour un service public, la référence légale est le **RGAA 4.1**, aligné sur **WCAG 2.1 niveau AA**. Le niveau AAA n'est jamais exigé globalement. Il est ici visé sur une zone pour l'exercice.
-
-## Les parcours
-
-| Parcours | Étapes vérifiées (axe) |
+| Layer | How the language is chosen |
 |---|---|
-| 1. Consulter les informations gouvernementales | accueil → résultats de recherche → liste → article |
-| 2. Demander un acte de naissance | étape 1 vierge → **résumé d'erreurs** → étape 2 → vérification → confirmation |
-| 3. Consulter mes informations | connexion → mon espace (démarches) → onglet documents **au clavier** |
-| 4. Contacter un conseiller (hérité) | formulaire (référence initiale + exclusion justifiée) |
-| 5. Clavier (automatisable) | lien d'évitement premier, ordre de tabulation, soumission au clavier, focus visible |
-| 6. Diagnostic | écart de niveau A / AA / AAA |
+| Site | URL prefix: `/en/…`, `/fr/…`. The server sets `<html lang dir>`, the title and the description before any script runs. An accessible language switcher sits in the header (each language written in its own language, with its own `lang`). |
+| Mocked back end | `?lang=` on every API call; fixtures in `server/fixtures/<lang>/`. |
+| Tests | One Playwright project per site language (`site-en`, `site-fr`); journeys find elements by their **translated** label. `SITE_LOCALES=fr` restricts the run. |
+| Reports | `REPORT_LOCALE` (default `en`), **independent from the site language**: the French site can be tested with an English report. The Allure interface follows `REPORT_LOCALE`. The raw axe diagnostic stays in English and is labelled as such. |
+| Baselines | One per site language: `a11y/baseline/<lang>/<step>.json`. They only contain language-independent facts. |
+| Presentation | `npm run deck` produces `presentation/accessibility-pilot-wcag_<version>_en.pptx` and `presentation/pilote-accessibilite-wcag_<version>_fr.pptx` from the same generator; screenshots per language with `npm run deck:images`. |
 
-Les états dynamiques (erreurs affichées, onglet changé, confirmation) sont scannés, pas seulement les pages au chargement.
+Quality gates:
+- **Lint**: `formatjs/no-literal-string-in-jsx` forbids text written directly in JSX.
+- **Pseudo-locale `en-XA`**: every text is accented, lengthened by about 30 % and wrapped in ⟦ ⟧; the `pseudo-en-XA` project fails if a visible text was not translated (hard-coded) or if a page scrolls horizontally.
+- **Unit tests** (`tests/unit/catalogue.spec.js`): key parity, same ICU arguments, CLDR plural categories, same list lengths, rule explanations in every language, every known defect explained.
 
-## Référence initiale, effet cliquet et exclusions
+Adding a language: add it to `i18n/locales.json`, create the `site`, `report`, `rules` and `deck` tables and the `server/fixtures/<lang>/` folder, then run `npm run a11y:baseline`. The unit tests list everything that is missing. Arabic (right-to-left) is planned for phase 2: the CSS already uses logical properties, and the plural checks will require the six Arabic CLDR forms.
 
-- `a11y/baseline/<étape>.json` : violations connues **par étape**, avec leur empreinte (règle + sélecteur).
-  - Une violation **nouvelle** → échec (`[A11Y-NEW]`).
-  - Une violation connue → tolérée, mais **listée** dans le rapport.
-  - Une violation **corrigée** → signalée « à retirer ». On relance `npm run a11y:baseline` et on commite : la dette baisse, elle ne remonte jamais.
-- `a11y/exclusions.json` : **aucune exclusion de règle entière**. Chaque exclusion cible un élément précis, vérifié dans le DOM, avec une justification et une **date d'expiration**. Une exclusion expirée fait échouer la CI (`[A11Y-EXCLUSION]`).
-- `npm run a11y:summary` : tableau de bord de la dette (repris dans le résumé GitHub Actions).
+---
 
-**Limite connue** : l'empreinte repose sur le sélecteur CSS calculé par axe. Une refonte du DOM peut faire apparaître une violation connue comme « nouvelle ». Dans ce cas, on la revoit et on régénère la référence en revue de code.
+## The portal and its target levels "by design"
 
-## Des défauts compréhensibles par toute l'équipe
+| Zone | Pages | Target level | Design choice |
+|---|---|---|---|
+| Official information | `/<lang>/news`, article | **A** | Dates in grey at 5.3:1: AA compliant, **not AAA** (deliberate) |
+| Home, online service, sign-in | `/<lang>/`, `/<lang>/services/birth-certificate`, `/<lang>/sign-in` | **AA** | Labels, linked error summary, `aria-invalid`, `aria-describedby`, focus management, page titles |
+| My account | `/<lang>/my-account` | **AAA** | Contrast ≥ 7:1, targets ≥ 44 px, link texts meaningful out of context, abbreviations expanded, keyboard tabs |
+| Contact (legacy) | `/<lang>/contact` | AA (not met) | **Existing non-compliant page**, under the initial baseline |
 
-Chaque nouveau défaut produit une **fiche en français**, identique dans le message d'échec du test, dans la synthèse Allure et (pour la dette connue) dans le résumé GitHub Actions :
+Each page declares its level (`data-a11y-level`). The test checks that the declared level is the one being tested (Allure category "Declared level / tested level mismatch").
+
+The `06-level-gap` test proves that the levels are really differentiated: the "A" zone passes A and AA, but an AAA scan reveals `color-contrast-enhanced`.
+
+> French framework: for a public service, the legal reference is **RGAA 4.1**, aligned with **WCAG 2.1 level AA**. Level AAA is never required globally; here it is targeted on one zone for the exercise.
+
+## The journeys
+
+| Journey | Steps checked (axe) |
+|---|---|
+| 1. Read government information | home → search results → list → article |
+| 2. Request a birth certificate | blank step 1 → **error summary** → step 2 → review → confirmation |
+| 3. View my information | sign-in → my account (requests) → documents tab **with the keyboard** |
+| 4. Contact an advisor (legacy) | form (initial baseline + justified exclusion) |
+| 5. Keyboard (automatable) | skip link first, tab order, keyboard submission, visible focus |
+| 6. Diagnostic | level gap A / AA / AAA |
+
+Dynamic states (errors shown, tab changed, confirmation) are scanned, not only pages on load. Every journey runs in every site language.
+
+## Initial baseline, ratchet and exclusions
+
+- `a11y/baseline/<lang>/<step>.json`: known violations **per step and per language**, with their fingerprint (rule + selector).
+  - A **new** violation → failure (`[A11Y-NEW]`).
+  - A known violation → tolerated, but **listed** in the report.
+  - A **fixed** violation → reported as "to remove": run `npm run a11y:baseline` and commit. The debt goes down; it never goes back up.
+- `a11y/exclusions.json`: **no exclusion of a whole rule**. Each exclusion targets a precise element, checked in the DOM, with a reason (in every language), an owner and an **expiry date**. An expired exclusion fails the CI (`[A11Y-EXCLUSION]`).
+- `npm run a11y:summary`: debt dashboard per language (shown in the GitHub Actions summary).
+
+**Known limit**: the fingerprint relies on the CSS selector computed by axe. A DOM rework can make a known violation look "new"; it is then reviewed, and the baseline regenerated, in code review.
+
+## Defects everyone can understand
+
+Each new defect produces a **plain-language sheet** in the report language, identical in the test failure message and in the Allure summary:
 
 ```
-1. BOUTON SANS NOM
-   Problème     : Un bouton n'a aucun texte lisible par les technologies d'assistance (souvent : une icône seule).
-   Où           : bouton sans texte lisible (affiche seulement « ⚙ »), juste après « Rechercher », section « Bienvenue sur le portail citoyen »
-   Élément      : <button type="button" class="secondary"><span aria-hidden="true">⚙</span></button>
-   Qui est gêné : Utilisateurs de lecteur d'écran : ils entendent « bouton » sans savoir à quoi il sert. …
-   Gravité      : Bloquant — certaines personnes ne peuvent pas utiliser cet élément
-   Correction   : Ajouter un texte visible dans le bouton, ou à défaut aria-label="…" décrivant l'action.
-   Référentiels : WCAG 4.1.2 Nom, rôle et valeur (A) · RGAA 7.1, 11.9
-   Règle axe    : button-name — lien vers la documentation
+1. BUTTON WITHOUT A NAME
+   Problem        : A button has no text that assistive technologies can read (often: an icon on its own).
+   Where          : button without readable text (only shows “⚙”), right after “Search”, section “Welcome to the citizen portal”
+   Element        : <button type="button" class="secondary"><span aria-hidden="true">⚙</span></button>
+   Who is affected: Screen reader users: they hear “button” without knowing what it does. …
+   Severity       : Blocking — some people cannot use this element
+   Fix            : Add visible text inside the button, or failing that aria-label="…" describing the action.
+   Standards      : WCAG 4.1.2 Name, Role, Value (A) · RGAA 7.1, 11.9
+   axe rule       : button-name — link to the documentation
 ```
 
-- Les explications viennent de `a11y/catalogue-fr.json` (47 règles axe : problème, qui est gêné, correction, critères WCAG et RGAA). Une règle absente du catalogue reste signalée, avec le texte anglais d'axe et la mention « explication à rédiger ».
-- **Les correspondances RGAA sont indicatives et doivent être relues par un expert accessibilité** avant tout usage contractuel.
-- Le « Où » est calculé dans la page : nature de l'élément, texte réellement exposé aux lecteurs d'écran, libellé voisin, titre de section.
-- Chaque nouveau défaut a sa **capture zoomée**, avec l'élément encadré en rouge (`a11y-<étape>-defaut-N-<règle>.png`).
-- Les points « à vérifier par un humain » (résultats `incomplete` d'axe) sont expliqués avec le même catalogue.
-- Des tests de garde-fou (`tests/unit/catalogue.spec.js`) vérifient que le catalogue correspond aux règles d'axe-core installées, que chaque entrée est complète et que chaque défaut connu est expliqué.
+- Explanations come from `i18n/rules/<lang>.json` (47 axe rules). A rule missing from the catalogue is still reported, with axe's English text and the mention "explanation to be written".
+- **RGAA mappings are indicative and must be reviewed by an accessibility expert** before any contractual use.
+- The "Where" is computed in the page: nature of the element, text actually exposed to screen readers, neighbouring label, section heading.
+- Each new defect has its own **zoomed screenshot**, with the element outlined in red (`a11y-<step>-defect-N-<rule>.png`).
+- "To be checked by a human" items (axe `incomplete` results) are explained with the same catalogue.
 
-## Le rapport Allure
+## The Allure report
 
-Pour chaque étape de parcours, le rapport fournit :
-- une **synthèse** (Markdown) : règles réussies, **fiche détaillée de chaque nouveau défaut**, défauts tolérés, corrigés, exceptions, et points **« à vérifier par un humain »** ;
-- une **capture zoomée** par nouveau défaut ;
-- une **capture** de la page avec les éléments en échec encadrés ;
-- le **JSON brut** d'axe : règle, impact, critère WCAG, sélecteur, HTML, lien vers la documentation de la règle.
+For each journey step, the report provides:
+- a **summary** (Markdown): rules passed, **detailed sheet for each new defect**, tolerated defects, fixed ones, exceptions, and items **"to be checked by a human"**;
+- a **zoomed screenshot** per new defect;
+- an **annotated screenshot** of the page, with the failing elements outlined;
+- the **raw axe JSON**: rule, impact, WCAG criterion, selector, HTML, link to the rule documentation.
 
-Les tests sont classés par epic, feature et story, avec un tag `WCAG-A`, `WCAG-AA` ou `WCAG-AAA`. L'environnement est tracé : versions d'axe-core, de Playwright et de Node, OS et commit.
+Tests are grouped by epic, feature and story, with a `WCAG-A`, `WCAG-AA` or `WCAG-AAA` tag and a "Site language" parameter. The environment is recorded: site and report languages, axe-core, Playwright and Node versions, OS and commit.
 
-## Démonstrations prêtes à l'emploi
+## Ready-to-use demonstrations
 
 ```bash
-npm run demo:regression   # ajoute un bouton icône sans nom → le pipeline échoue (axe le voit, le lint non)
-npm run demo:lint         # fichier JSX fautif → le lint le voit dès l'écriture, sans navigateur
-npm run lhci              # Lighthouse CI : 1,0 sur les pages propres… ce qui ne prouve pas la conformité
+npm run demo:regression   # adds an icon button without a name → the pipeline fails (axe sees it, the linter does not)
+npm run demo:lint         # faulty JSX file → the linter sees it as soon as it is written, without a browser
+npm run lhci              # Lighthouse CI: 1.0 on the clean pages… which does not prove compliance
+npm run deck              # regenerates the EN and FR presentations from the translation tables
 ```
 
-## Ce que l'outil ne voit pas
+## What the tool does not see
 
-Le pilote contient volontairement un défaut **non détecté** : sur `/contact`, le champ e-mail n'a qu'un *placeholder* et aucune étiquette. axe l'accepte comme nom accessible et le lint ne le voit pas. C'est pourtant un défaut WCAG 3.3.2 / RGAA 11.1. Il illustre ce que seule une vérification humaine trouve.
+The pilot deliberately contains an **undetected** defect: on `/<lang>/contact`, the email field only has a *placeholder* and no label. axe accepts the placeholder as an accessible name and the linter does not see it. It is nevertheless a WCAG 3.3.2 / RGAA 11.1 defect, and it illustrates what only a human check finds.
 
-D'une manière générale, l'automatisation ne juge pas :
-- la **pertinence** d'un texte alternatif, d'un intitulé de lien ou d'un message d'erreur ;
-- la **logique** de navigation et la compréhension du contenu ;
-- l'**expérience réelle** au clavier, avec un lecteur d'écran, en zoom 200 % ou en commande vocale ;
-- les vidéos (sous-titres, audiodescription), les animations et les contenus complexes.
+More generally, automation does not judge:
+- the **relevance** of a text alternative, a link text or an error message;
+- the **logic** of navigation and the understanding of the content;
+- the **real experience** with the keyboard, a screen reader, 200 % zoom or voice control;
+- videos (captions, audio description), animations and complex content.
 
-→ Compléter par une revue manuelle et des essais avec des technologies d'assistance : [docs/verification-manuelle.md](docs/verification-manuelle.md).
+→ Complement with a manual review and tests with assistive technologies: [docs/manual-verification.md](docs/manual-verification.md).
 
 ## Structure
 
 ```
-server/                  back-end mocké (Express) + fixtures déterministes
-src/                     portail React ; src/legacy/ = page héritée non conforme
-tests/journeys/          parcours Playwright
-tests/support/a11y.js    vérification par étape : niveau, axe, exclusions, référence, pièces jointes Allure
-a11y/                    niveaux → tags axe, référence initiale, exclusions justifiées
-scripts/pilot.sh         les 5 étapes de bout en bout
-.devcontainer/           environnement Codespaces
-.github/workflows/       CI : lint → parcours + axe → Allure ; Lighthouse en parallèle
-lighthouserc.cjs         seuils Lighthouse par page (plancher pour la page héritée)
+i18n/                    translation tables (site, report, rules, deck) + strict loader and pseudo-localisation
+server/                  mocked back end (Express) + deterministic fixtures per language
+src/                     React portal (react-intl); src/legacy/ = non-compliant legacy page
+tests/journeys/          Playwright journeys (run in every site language)
+tests/pseudo/            hard-coded text check on the pseudo-locale
+tests/unit/              guard rails of the translation tables and of the rule explanations
+tests/support/           step check: level, axe, exclusions, baseline, sheets, Allure attachments
+a11y/                    levels → axe tags, initial baselines per language, justified exclusions
+presentation/            deck generator (build-deck.mjs) and screenshots per language
+scripts/                 pilot.sh (the 5 steps), snapshot-site.mjs, capture-deck-images.mjs, a11y-summary.js
+.devcontainer/           Codespaces environment
+.github/workflows/       CI: lint → journeys + axe → Allure; Lighthouse and decks in parallel
+lighthouserc.cjs         Lighthouse thresholds per page (floor for the legacy page), every language
 ```

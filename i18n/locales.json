@@ -1,0 +1,31 @@
+{
+  "$comment": "Single source of truth for supported languages. 'source' is the reference language: every other catalogue must have exactly the same keys. 'intl' is the BCP 47 tag used for dates and numbers. 'pseudo' locales are generated (never edited) and used only for testing. 'pluralOptional' lists CLDR plural categories that may be omitted because their fallback to 'other' is correct for the texts used (e.g. French 'many' only applies to millions).",
+  "source": "en",
+  "default": "en",
+  "locales": {
+    "en": {
+      "name": "English",
+      "dir": "ltr",
+      "intl": "en-GB",
+      "status": "reference",
+      "pluralOptional": []
+    },
+    "fr": {
+      "name": "Français",
+      "dir": "ltr",
+      "intl": "fr-FR",
+      "status": "reviewed",
+      "pluralOptional": [
+        "many"
+      ]
+    }
+  },
+  "pseudo": {
+    "en-XA": {
+      "name": "Pseudo (accents)",
+      "dir": "ltr",
+      "intl": "en-GB",
+      "from": "en"
+    }
+  }
+}

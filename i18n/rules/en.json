@@ -1,0 +1,588 @@
+{
+  "$comment": "English explanations of axe-core rules, for reports that the whole team can read. RGAA 4.1.2 mappings are indicative: TO BE REVIEWED by an accessibility expert before any contractual use.",
+  "version": "0.2",
+  "severity": {
+    "critical": "Blocking — some people cannot use this element",
+    "serious": "Major — very difficult to use for some people",
+    "moderate": "Moderate — real nuisance, can be worked around",
+    "minor": "Minor — slight nuisance"
+  },
+  "rules": {
+    "image-alt": {
+      "title": "Image without a text alternative",
+      "problem": "An image has no alt attribute. If it carries information, that information is lost for anyone who cannot see the image.",
+      "affected": "Screen reader and braille display users; also anyone when the image fails to load.",
+      "fix": "Add alt=\"…\" describing the information carried by the image. If the image is purely decorative: alt=\"\".",
+      "wcag": [
+        "1.1.1 Non-text Content (A)"
+      ],
+      "rgaa": [
+        "1.1",
+        "1.2"
+      ]
+    },
+    "input-image-alt": {
+      "title": "Image button without a text alternative",
+      "problem": "An image button (<input type=\"image\">) has no alternative text: its function is not announced.",
+      "affected": "Screen reader users.",
+      "fix": "Add alt=\"…\" describing the button's action (e.g. “Search”).",
+      "wcag": [
+        "1.1.1 Non-text Content (A)",
+        "4.1.2 Name, Role, Value (A)"
+      ],
+      "rgaa": [
+        "1.1",
+        "11.9"
+      ]
+    },
+    "svg-img-alt": {
+      "title": "SVG image without a text alternative",
+      "problem": "An SVG image declared as an image (role=\"img\") has no alternative text.",
+      "affected": "Screen reader users.",
+      "fix": "Add a <title> inside the SVG, or aria-label / aria-labelledby. If decorative: aria-hidden=\"true\".",
+      "wcag": [
+        "1.1.1 Non-text Content (A)"
+      ],
+      "rgaa": [
+        "1.1"
+      ]
+    },
+    "role-img-alt": {
+      "title": "“Image” element without a text alternative",
+      "problem": "An element declared as an image (role=\"img\") has no accessible name.",
+      "affected": "Screen reader users.",
+      "fix": "Add aria-label or aria-labelledby describing the information.",
+      "wcag": [
+        "1.1.1 Non-text Content (A)"
+      ],
+      "rgaa": [
+        "1.1"
+      ]
+    },
+    "button-name": {
+      "title": "Button without a name",
+      "problem": "A button has no text that assistive technologies can read (often: an icon on its own).",
+      "affected": "Screen reader users: they hear “button” without knowing what it does. Voice control users: they cannot name it.",
+      "fix": "Add visible text inside the button, or failing that aria-label=\"…\" describing the action (e.g. “Send by email”).",
+      "wcag": [
+        "4.1.2 Name, Role, Value (A)"
+      ],
+      "rgaa": [
+        "7.1",
+        "11.9"
+      ]
+    },
+    "input-button-name": {
+      "title": "Form button without a label",
+      "problem": "An <input type=\"button|submit|reset\"> has no label (empty or missing value attribute).",
+      "affected": "Screen reader and voice control users.",
+      "fix": "Fill in the value attribute with the action (e.g. value=\"Confirm\").",
+      "wcag": [
+        "4.1.2 Name, Role, Value (A)"
+      ],
+      "rgaa": [
+        "11.9"
+      ]
+    },
+    "aria-command-name": {
+      "title": "Clickable element without a name",
+      "problem": "An element that behaves like a button or a link (role=\"button\", \"link\", \"menuitem\") has no accessible name.",
+      "affected": "Screen reader and voice control users.",
+      "fix": "Prefer a real <button> with text. Otherwise, add aria-label=\"…\".",
+      "wcag": [
+        "4.1.2 Name, Role, Value (A)"
+      ],
+      "rgaa": [
+        "7.1"
+      ]
+    },
+    "link-name": {
+      "title": "Link without text",
+      "problem": "A link has no text (often: an image or icon on its own, without an alternative).",
+      "affected": "Screen reader users: the link is announced without its destination.",
+      "fix": "Add text to the link, or an alternative to the image it contains, describing the destination.",
+      "wcag": [
+        "2.4.4 Link Purpose (In Context) (A)",
+        "4.1.2 Name, Role, Value (A)"
+      ],
+      "rgaa": [
+        "6.2"
+      ]
+    },
+    "identical-links-same-purpose": {
+      "title": "Links with the same text leading to different destinations",
+      "problem": "Several links have the same text (e.g. “Read more”) but lead to different pages.",
+      "affected": "Screen reader users browsing the list of links: they cannot tell them apart.",
+      "fix": "Make each link text unique and explicit (e.g. “Read more about the energy voucher”).",
+      "wcag": [
+        "2.4.9 Link Purpose (Link Only) (AAA)"
+      ],
+      "rgaa": [
+        "6.1"
+      ]
+    },
+    "link-in-text-block": {
+      "title": "Link distinguished by colour only",
+      "problem": "A link within a paragraph is distinguished from the text by its colour only.",
+      "affected": "People with colour blindness or low vision.",
+      "fix": "Underline the link, or ensure a 3:1 contrast with the surrounding text plus an indicator on hover and focus.",
+      "wcag": [
+        "1.4.1 Use of Color (A)"
+      ],
+      "rgaa": [
+        "3.1",
+        "10.6"
+      ]
+    },
+    "label": {
+      "title": "Form field without a label",
+      "problem": "An input field has no associated label.",
+      "affected": "Screen reader users: they do not know what to enter. Voice control users: they cannot refer to the field.",
+      "fix": "Add a visible <label for=\"field-id\">. Note: a placeholder alone is not enough, it disappears when typing (yet axe accepts it).",
+      "wcag": [
+        "4.1.2 Name, Role, Value (A)",
+        "3.3.2 Labels or Instructions (A)"
+      ],
+      "rgaa": [
+        "11.1"
+      ]
+    },
+    "form-field-multiple-labels": {
+      "title": "Field with several labels",
+      "problem": "A field is associated with several <label> elements: assistive technologies do not all announce the same thing.",
+      "affected": "Screen reader users.",
+      "fix": "Keep a single label; additional information goes through aria-describedby.",
+      "wcag": [
+        "3.3.2 Labels or Instructions (A)"
+      ],
+      "rgaa": [
+        "11.2"
+      ]
+    },
+    "select-name": {
+      "title": "Drop-down list without a label",
+      "problem": "A selection list (<select>) has no associated label.",
+      "affected": "Screen reader and voice control users.",
+      "fix": "Add a visible <label for=\"…\">.",
+      "wcag": [
+        "4.1.2 Name, Role, Value (A)"
+      ],
+      "rgaa": [
+        "11.1"
+      ]
+    },
+    "aria-input-field-name": {
+      "title": "Custom field without a name",
+      "problem": "A field built with ARIA (role=\"combobox\", \"textbox\", \"searchbox\"…) has no accessible name.",
+      "affected": "Screen reader users.",
+      "fix": "Add aria-labelledby pointing to the visible label, or aria-label.",
+      "wcag": [
+        "4.1.2 Name, Role, Value (A)"
+      ],
+      "rgaa": [
+        "11.1"
+      ]
+    },
+    "aria-toggle-field-name": {
+      "title": "Custom checkbox or switch without a name",
+      "problem": "A checkbox, radio button or switch built with ARIA has no name.",
+      "affected": "Screen reader users.",
+      "fix": "Add aria-labelledby or aria-label; better, use a native <input type=\"checkbox\"> with a <label>.",
+      "wcag": [
+        "4.1.2 Name, Role, Value (A)"
+      ],
+      "rgaa": [
+        "11.1"
+      ]
+    },
+    "label-content-name-mismatch": {
+      "title": "Accessible name differs from the visible text",
+      "problem": "The name read by assistive technologies does not contain the text shown on screen.",
+      "affected": "Voice control users: they say the visible text, and nothing happens.",
+      "fix": "Start the aria-label with the visible text, or remove the aria-label.",
+      "wcag": [
+        "2.5.3 Label in Name (A)"
+      ],
+      "rgaa": [
+        "6.1",
+        "11.2"
+      ]
+    },
+    "autocomplete-valid": {
+      "title": "Invalid autocomplete attribute",
+      "problem": "The value of the autocomplete attribute is not recognised: the browser cannot offer to fill in the field.",
+      "affected": "People with motor or cognitive impairments, for whom every input is costly.",
+      "fix": "Use a standard value: email, given-name, family-name, bday, street-address…",
+      "wcag": [
+        "1.3.5 Identify Input Purpose (AA)"
+      ],
+      "rgaa": [
+        "11.13"
+      ]
+    },
+    "color-contrast": {
+      "title": "Insufficient text contrast",
+      "problem": "The text is not contrasted enough with its background: less than 4.5:1 (or 3:1 for large text).",
+      "affected": "People with low vision, older people, or any user in bright sunlight.",
+      "fix": "Darken the text or lighten the background to reach at least 4.5:1. Check with a contrast measurement tool.",
+      "wcag": [
+        "1.4.3 Contrast (Minimum) (AA)"
+      ],
+      "rgaa": [
+        "3.2"
+      ]
+    },
+    "color-contrast-enhanced": {
+      "title": "Insufficient enhanced contrast (level AAA)",
+      "problem": "The text is contrasted at less than 7:1 (4.5:1 for large text). Enough for AA, not for AAA.",
+      "affected": "People with low vision.",
+      "fix": "Darken the text to reach 7:1. Only applies to zones targeting level AAA.",
+      "wcag": [
+        "1.4.6 Contrast (Enhanced) (AAA)"
+      ],
+      "rgaa": [
+        "outside RGAA (level AAA)"
+      ]
+    },
+    "document-title": {
+      "title": "Page without a title",
+      "problem": "The page has no <title>: the tab and the spoken announcement do not say where you are.",
+      "affected": "Screen reader users, and anyone with several tabs open.",
+      "fix": "Give each page a unique title: “Step 2 of 3 — Birth certificate request — Citizen portal”.",
+      "wcag": [
+        "2.4.2 Page Titled (A)"
+      ],
+      "rgaa": [
+        "8.5",
+        "8.6"
+      ]
+    },
+    "html-has-lang": {
+      "title": "Page language not declared",
+      "problem": "The <html> element has no lang attribute: speech synthesis may read the text with the wrong accent.",
+      "affected": "Screen reader users.",
+      "fix": "Add <html lang=\"en\"> (or the page's language).",
+      "wcag": [
+        "3.1.1 Language of Page (A)"
+      ],
+      "rgaa": [
+        "8.3"
+      ]
+    },
+    "html-lang-valid": {
+      "title": "Invalid page language",
+      "problem": "The lang attribute of <html> contains an unrecognised language code.",
+      "affected": "Screen reader users.",
+      "fix": "Use a valid code: lang=\"en\", lang=\"en-GB\", lang=\"fr\".",
+      "wcag": [
+        "3.1.1 Language of Page (A)"
+      ],
+      "rgaa": [
+        "8.4"
+      ]
+    },
+    "valid-lang": {
+      "title": "Change of language incorrectly declared",
+      "problem": "A passage declares a language with an unrecognised code.",
+      "affected": "Screen reader users.",
+      "fix": "Fix the code (e.g. lang=\"fr\" for a passage in French).",
+      "wcag": [
+        "3.1.2 Language of Parts (AA)"
+      ],
+      "rgaa": [
+        "8.8"
+      ]
+    },
+    "bypass": {
+      "title": "No way to skip repeated blocks",
+      "problem": "The page offers no skip link, headings or landmarks to go straight to the content.",
+      "affected": "Keyboard and screen reader users: they must go through the whole menu on every page.",
+      "fix": "Add a “Skip to main content” link at the very top of the page, and a <main> element.",
+      "wcag": [
+        "2.4.1 Bypass Blocks (A)"
+      ],
+      "rgaa": [
+        "12.7"
+      ]
+    },
+    "frame-title": {
+      "title": "Frame (iframe) without a title",
+      "problem": "An iframe has no title attribute: its content is not announced.",
+      "affected": "Screen reader users.",
+      "fix": "Add title=\"…\" describing the content (e.g. “Map of town halls”).",
+      "wcag": [
+        "4.1.2 Name, Role, Value (A)"
+      ],
+      "rgaa": [
+        "2.1",
+        "2.2"
+      ]
+    },
+    "list": {
+      "title": "Badly structured list",
+      "problem": "A <ul> or <ol> list contains something other than <li> elements.",
+      "affected": "Screen reader users: the announced number of items is wrong.",
+      "fix": "Put each list item inside an <li>.",
+      "wcag": [
+        "1.3.1 Info and Relationships (A)"
+      ],
+      "rgaa": [
+        "9.3"
+      ]
+    },
+    "listitem": {
+      "title": "Orphan list item",
+      "problem": "An <li> is not inside a <ul> or <ol> list.",
+      "affected": "Screen reader users.",
+      "fix": "Put the <li> inside a <ul> or an <ol>.",
+      "wcag": [
+        "1.3.1 Info and Relationships (A)"
+      ],
+      "rgaa": [
+        "9.3"
+      ]
+    },
+    "definition-list": {
+      "title": "Badly structured definition list",
+      "problem": "A <dl> list contains something other than <dt>/<dd> pairs.",
+      "affected": "Screen reader users.",
+      "fix": "Only put <dt> and <dd> elements in a <dl> (optionally grouped in <div> elements).",
+      "wcag": [
+        "1.3.1 Info and Relationships (A)"
+      ],
+      "rgaa": [
+        "9.3"
+      ]
+    },
+    "dlitem": {
+      "title": "Term or definition outside a list",
+      "problem": "A <dt> or <dd> is not inside a <dl> list.",
+      "affected": "Screen reader users.",
+      "fix": "Put the <dt>/<dd> elements inside a <dl>.",
+      "wcag": [
+        "1.3.1 Info and Relationships (A)"
+      ],
+      "rgaa": [
+        "9.3"
+      ]
+    },
+    "td-headers-attr": {
+      "title": "Table cell linked to a non-existent header",
+      "problem": "The headers attribute of a cell points to a header that does not exist in the table.",
+      "affected": "Screen reader users: the cell is read without its header.",
+      "fix": "Fix the identifiers in headers, or use <th scope=\"col|row\">.",
+      "wcag": [
+        "1.3.1 Info and Relationships (A)"
+      ],
+      "rgaa": [
+        "5.7"
+      ]
+    },
+    "th-has-data-cells": {
+      "title": "Table header without data",
+      "problem": "A table header does not correspond to any data cell.",
+      "affected": "Screen reader users.",
+      "fix": "Remove the unnecessary header or revise the table structure.",
+      "wcag": [
+        "1.3.1 Info and Relationships (A)"
+      ],
+      "rgaa": [
+        "5.6",
+        "5.7"
+      ]
+    },
+    "aria-required-attr": {
+      "title": "Required ARIA attribute missing",
+      "problem": "An element has an ARIA role that requires an attribute which is missing (e.g. role=\"checkbox\" without aria-checked).",
+      "affected": "Screen reader users: the state of the component is not announced.",
+      "fix": "Add the required attribute, or use the equivalent native HTML element.",
+      "wcag": [
+        "4.1.2 Name, Role, Value (A)"
+      ],
+      "rgaa": [
+        "7.1"
+      ]
+    },
+    "aria-valid-attr": {
+      "title": "Non-existent ARIA attribute",
+      "problem": "An aria-* attribute is misspelt or does not exist.",
+      "affected": "Screen reader users: the intended information is not conveyed.",
+      "fix": "Fix the attribute name (e.g. aria-labelledby, not aria-labeledby).",
+      "wcag": [
+        "4.1.2 Name, Role, Value (A)"
+      ],
+      "rgaa": [
+        "7.1"
+      ]
+    },
+    "aria-valid-attr-value": {
+      "title": "Invalid ARIA attribute value",
+      "problem": "An aria-* attribute has a value that is not allowed (e.g. aria-describedby pointing to a non-existent id).",
+      "affected": "Screen reader users.",
+      "fix": "Fix the value; check that the referenced ids exist in the page.",
+      "wcag": [
+        "4.1.2 Name, Role, Value (A)"
+      ],
+      "rgaa": [
+        "7.1"
+      ]
+    },
+    "aria-allowed-attr": {
+      "title": "ARIA attribute not allowed on this role",
+      "problem": "An aria-* attribute is used on an element whose role does not allow it.",
+      "affected": "Screen reader users: unpredictable behaviour depending on the software.",
+      "fix": "Remove the attribute, or give the element a role that accepts it.",
+      "wcag": [
+        "4.1.2 Name, Role, Value (A)"
+      ],
+      "rgaa": [
+        "7.1"
+      ]
+    },
+    "aria-prohibited-attr": {
+      "title": "ARIA attribute prohibited on this element",
+      "problem": "An aria-label or aria-labelledby is set on an element without a role (e.g. a plain <div>): most screen readers ignore it.",
+      "affected": "Screen reader users: the intended name is not announced.",
+      "fix": "Give the element a role (e.g. role=\"region\" or role=\"alert\"), or put the text in a visible heading.",
+      "wcag": [
+        "4.1.2 Name, Role, Value (A)"
+      ],
+      "rgaa": [
+        "7.1"
+      ]
+    },
+    "aria-hidden-focus": {
+      "title": "Hidden element reachable with the keyboard",
+      "problem": "An element is hidden from assistive technologies (aria-hidden=\"true\") but contains a focusable element.",
+      "affected": "Screen reader users: the focus lands on an “invisible” element and nothing is announced.",
+      "fix": "Remove aria-hidden, or make the inner elements non-focusable (tabindex=\"-1\", inert).",
+      "wcag": [
+        "4.1.2 Name, Role, Value (A)",
+        "1.3.1 Info and Relationships (A)"
+      ],
+      "rgaa": [
+        "10.8"
+      ]
+    },
+    "aria-required-children": {
+      "title": "Incomplete ARIA component",
+      "problem": "An ARIA role requires specific child elements (e.g. role=\"tablist\" must contain role=\"tab\") that are missing.",
+      "affected": "Screen reader users.",
+      "fix": "Add the required children with the right role.",
+      "wcag": [
+        "1.3.1 Info and Relationships (A)"
+      ],
+      "rgaa": [
+        "7.1"
+      ]
+    },
+    "aria-required-parent": {
+      "title": "ARIA element outside its container",
+      "problem": "An ARIA role must be inside a specific container (e.g. role=\"tab\" inside role=\"tablist\").",
+      "affected": "Screen reader users.",
+      "fix": "Place the element inside the container with the expected role.",
+      "wcag": [
+        "1.3.1 Info and Relationships (A)"
+      ],
+      "rgaa": [
+        "7.1"
+      ]
+    },
+    "aria-roles": {
+      "title": "Non-existent ARIA role",
+      "problem": "The role attribute contains a value that does not exist.",
+      "affected": "Screen reader users.",
+      "fix": "Use a valid role or, better, the native HTML element.",
+      "wcag": [
+        "4.1.2 Name, Role, Value (A)"
+      ],
+      "rgaa": [
+        "7.1"
+      ]
+    },
+    "aria-tab-name": {
+      "title": "Tab without a name",
+      "problem": "A tab (role=\"tab\") has no text.",
+      "affected": "Screen reader users.",
+      "fix": "Give each tab visible text.",
+      "wcag": [
+        "4.1.2 Name, Role, Value (A)"
+      ],
+      "rgaa": [
+        "7.1"
+      ]
+    },
+    "nested-interactive": {
+      "title": "Nested clickable elements",
+      "problem": "An interactive element contains another one (e.g. a button inside a link).",
+      "affected": "Screen reader and keyboard users: the inner element is often unreachable.",
+      "fix": "Separate the two elements.",
+      "wcag": [
+        "4.1.2 Name, Role, Value (A)"
+      ],
+      "rgaa": [
+        "7.1"
+      ]
+    },
+    "duplicate-id-aria": {
+      "title": "Duplicate identifier used by ARIA",
+      "problem": "The same id appears several times and is used to link a label or a description.",
+      "affected": "Screen reader users: the wrong label may be announced.",
+      "fix": "Make every id unique within the page.",
+      "wcag": [
+        "4.1.2 Name, Role, Value (A)"
+      ],
+      "rgaa": [
+        "8.2"
+      ]
+    },
+    "scrollable-region-focusable": {
+      "title": "Scrollable area unreachable with the keyboard",
+      "problem": "An area with a scroll bar cannot receive focus: it cannot be scrolled with the keyboard.",
+      "affected": "Keyboard-only users.",
+      "fix": "Add tabindex=\"0\" and a name (aria-label) to the area, or place a focusable element inside it.",
+      "wcag": [
+        "2.1.1 Keyboard (A)"
+      ],
+      "rgaa": [
+        "7.3"
+      ]
+    },
+    "meta-viewport": {
+      "title": "Zoom blocked on mobile",
+      "problem": "The meta viewport tag prevents or limits zooming (user-scalable=no or a low maximum-scale).",
+      "affected": "People with low vision on mobile.",
+      "fix": "Remove user-scalable=no and maximum-scale.",
+      "wcag": [
+        "1.4.4 Resize Text (AA)"
+      ],
+      "rgaa": [
+        "10.4"
+      ]
+    },
+    "target-size": {
+      "title": "Clickable target too small",
+      "problem": "A clickable element is smaller than 24 × 24 px and too close to another one.",
+      "affected": "People with tremors or motor impairments, touch screen users.",
+      "fix": "Enlarge the clickable area (padding) or space the targets apart.",
+      "wcag": [
+        "2.5.8 Target Size (Minimum) (AA, WCAG 2.2)"
+      ],
+      "rgaa": [
+        "outside RGAA 4.1 (WCAG 2.2 criterion)"
+      ]
+    },
+    "meta-refresh": {
+      "title": "Automatic page refresh",
+      "problem": "The page reloads or redirects automatically after a delay.",
+      "affected": "Slow readers, screen reader users.",
+      "fix": "Remove the automatic refresh, or let the user trigger it.",
+      "wcag": [
+        "2.2.1 Timing Adjustable (A)"
+      ],
+      "rgaa": [
+        "13.1"
+      ]
+    }
+  }
+}

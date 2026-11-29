@@ -1,7 +1,8 @@
-/* Jetons de design. Les contrastes sont choisis par niveau visé :
-   - base : texte ≥ 7:1 et liens ≥ 7:1 (compatible AAA)
-   - --muted-aa : 5,3:1 → conforme AA (4,5:1) mais pas AAA (7:1). Utilisé
-     volontairement dans la zone "niveau A" pour montrer qu'un scan AAA le signalerait. */
+/* Design tokens. Contrasts are chosen per target level:
+   - base: text ≥ 7:1 and links ≥ 7:1 (AAA compatible)
+   - --muted-aa: 5.3:1 → AA compliant (4.5:1) but not AAA (7:1). Used on purpose
+     in the "level A" zone to show that an AAA scan would flag it.
+   Layout uses CSS logical properties (inline-start/end) so that it mirrors in RTL. */
 :root {
   --text: #1e1e1e;
   --bg: #ffffff;
@@ -23,8 +24,8 @@
 body { margin: 0; }
 a { color: var(--brand); text-underline-offset: 0.15em; }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
-.skip-link { position: absolute; left: -9999px; top: 0; background: var(--brand); color: var(--brand-contrast); padding: .75rem 1rem; z-index: 10; }
-.skip-link:focus { left: 1rem; top: 1rem; }
+.skip-link { position: absolute; inset-inline-start: -9999px; top: 0; background: var(--brand); color: var(--brand-contrast); padding: .75rem 1rem; z-index: 10; }
+.skip-link:focus { inset-inline-start: 1rem; top: 1rem; }
 .site-header { border-bottom: 4px solid var(--brand); padding: 1rem 1.5rem; display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; }
 .site-header .logo { font-weight: 700; font-size: 1.25rem; color: var(--text); text-decoration: none; }
 .site-header nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: 1.25rem; margin: 0; padding: 0; }
@@ -52,14 +53,17 @@ button.secondary { background: var(--bg); color: var(--brand); border: 2px solid
 .stepper { list-style: none; display: flex; gap: 1rem; padding: 0; flex-wrap: wrap; }
 .stepper li[aria-current="step"] { font-weight: 700; text-decoration: underline; }
 table { border-collapse: collapse; width: 100%; }
-th, td { text-align: left; padding: .5rem; border-bottom: 1px solid var(--border); }
-/* Zone AAA : interlignage et espacements renforcés (WCAG 1.4.8), cibles ≥ 44px (2.5.5). */
+th, td { text-align: start; padding: .5rem; border-bottom: 1px solid var(--border); }
+/* AAA zone: increased line height and spacing (WCAG 1.4.8), targets ≥ 44 px (2.5.5). */
 .zone-aaa { line-height: 1.6; max-width: 70ch; }
 .zone-aaa a, .zone-aaa button { min-height: 44px; display: inline-flex; align-items: center; }
 .tabs [role="tablist"] { display: flex; gap: .5rem; }
 .tabs [role="tab"][aria-selected="true"] { background: var(--brand); color: var(--brand-contrast); }
 .tabs [role="tab"][aria-selected="false"] { background: var(--bg); color: var(--brand); border: 2px solid var(--brand); }
 .visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-/* Styles "hérités" (page contact v1) : volontairement non conformes, voir a11y/baseline. */
+/* "Legacy" styles (contact page v1): deliberately non-compliant, see a11y/baseline. */
 .legacy-note { color: #9a9a9a; }
 .legacy-icon-btn { background: #ccc; color: #333; width: 2.5rem; height: 2.5rem; padding: 0; }
+
+.lang-switcher ul { list-style: none; display: flex; gap: 1rem; margin: 0; padding: 0; }
+.lang-switcher a[aria-current="true"] { font-weight: 700; }

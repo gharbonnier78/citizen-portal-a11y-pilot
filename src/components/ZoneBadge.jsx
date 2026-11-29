@@ -1,10 +1,13 @@
-// Indique le niveau WCAG visé "par conception" pour la zone affichée.
-// L'attribut data-a11y-level est lu par les tests pour vérifier la cohérence
-// entre le niveau déclaré dans la page et le niveau scanné.
+import { useT } from '../i18n.jsx';
+
+// Shows the WCAG level targeted "by design" for the displayed zone.
+// The data-a11y-level attribute is read by the tests to check that the level
+// declared by the page is the level being scanned.
 export default function ZoneBadge({ level }) {
+  const t = useT();
   return (
     <p data-a11y-level={level}>
-      <span className="zone-badge">Niveau WCAG visé : {level}</span>
+      <span className="zone-badge">{t('zone.badge', { level })}</span>
     </p>
   );
 }

@@ -9,3 +9,4 @@ lighthouse-report/
 server.log
 a11y-summary.md
 presentation/*.pptx
+i18n/*/en-XA.json

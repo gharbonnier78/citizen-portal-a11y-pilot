@@ -1,4 +1,4 @@
-name: Accessibilité — parcours utilisateurs
+name: Accessibility — user journeys
 
 on:
   push:
@@ -7,9 +7,14 @@ on:
   workflow_dispatch:
     inputs:
       demo_regression:
-        description: "Injecter une régression d'accessibilité (démonstration : le job doit échouer)"
+        description: "Plant an accessibility regression (demonstration: the job must fail)"
         type: boolean
         default: false
+      report_locale:
+        description: "Language of the reports (en, fr)"
+        type: choice
+        options: [en, fr]
+        default: en
 
 permissions:
   contents: read
@@ -18,9 +23,12 @@ concurrency:
   group: a11y-${{ github.ref }}
   cancel-in-progress: true
 
+env:
+  REPORT_LOCALE: ${{ inputs.report_locale || 'en' }}
+
 jobs:
   lint:
-    name: Couche 1 — lint JSX a11y
+    name: Layer 1 — JSX a11y and i18n lint
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
@@ -30,7 +38,7 @@ jobs:
       - run: npm run lint
 
   e2e-a11y:
-    name: Couche 2 — parcours + axe-core (WCAG A/AA/AAA)
+    name: Layer 2 — journeys + axe-core (WCAG A/AA/AAA), every site language
     runs-on: ubuntu-24.04
     needs: lint
     env:
@@ -41,35 +49,35 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version-file: .nvmrc, cache: npm }
 
-      - name: 1. Installer les dépendances
+      - name: 1. Install dependencies
         run: npm ci --no-audit --no-fund
 
-      - name: 2. Installer Chromium
+      - name: 2. Install Chromium
         run: npx playwright install --with-deps chromium
 
-      - name: 3. Construire l'application
+      - name: 3. Build the application
         run: npm run build
 
-      - name: 4. Démarrer l'application en arrière-plan
+      - name: 4. Start the application in the background
         run: |
           nohup node server/index.js > server.log 2>&1 &
           npx wait-on -t 60000 http://localhost:${PORT}/api/health
 
-      - name: 5. Lancer les parcours et les tests d'accessibilité
+      - name: 5. Run the journeys and the accessibility tests
         run: npx playwright test
 
-      - name: Générer le rapport Allure
+      - name: Generate the Allure report
         if: ${{ !cancelled() }}
         run: npm run report:allure
 
-      - name: Synthèse dans le résumé du job
+      - name: Summary in the job page
         if: ${{ !cancelled() }}
         run: node scripts/a11y-summary.js >> "$GITHUB_STEP_SUMMARY"
 
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}
         with:
-          name: rapports-accessibilite
+          name: accessibility-reports-${{ env.REPORT_LOCALE }}
           path: |
             allure-report/
             playwright-report/
@@ -77,7 +85,7 @@ jobs:
           retention-days: 30
 
   lighthouse:
-    name: Complément — Lighthouse CI
+    name: Complement — Lighthouse CI
     runs-on: ubuntu-24.04
     needs: lint
     steps:
@@ -90,3 +98,16 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}
         with: { name: lighthouse, path: lighthouse-report/, retention-days: 30 }
+
+  deck:
+    name: Presentation — EN and FR decks generated from the tables
+    runs-on: ubuntu-24.04
+    needs: lint
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version-file: .nvmrc, cache: npm }
+      - run: npm ci --no-audit --no-fund
+      - run: npm run deck
+      - uses: actions/upload-artifact@v4
+        with: { name: presentation, path: presentation/*.pptx, retention-days: 30 }

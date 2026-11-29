@@ -1,13 +1,13 @@
 {
-  "name": "Pilote accessibilité — Portail citoyen",
+  "name": "Accessibility pilot — Citizen portal",
   "image": "mcr.microsoft.com/devcontainers/javascript-node:1-22-bookworm",
   "hostRequirements": { "cpus": 2, "memory": "4gb" },
   "postCreateCommand": "npm ci --no-audit --no-fund && npx playwright install --with-deps chromium",
   "forwardPorts": [4173, 9323, 8080],
   "portsAttributes": {
-    "4173": { "label": "Portail citoyen (mock)", "onAutoForward": "notify" },
-    "9323": { "label": "Rapport Playwright" },
-    "8080": { "label": "Rapport Allure", "onAutoForward": "openBrowser" }
+    "4173": { "label": "Citizen portal (mock) — /en/ and /fr/", "onAutoForward": "notify" },
+    "9323": { "label": "Playwright report" },
+    "8080": { "label": "Allure report", "onAutoForward": "openBrowser" }
   },
   "customizations": {
     "vscode": {

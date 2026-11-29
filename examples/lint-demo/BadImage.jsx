@@ -1,11 +1,12 @@
-// Fichier de démonstration de la couche lint (npm run demo:lint).
-// Ces défauts sont visibles dès l'écriture du code, sans navigateur.
+// Demonstration file for the lint layer (npm run demo:lint).
+// These defects are visible as soon as the code is written, without a browser:
+// accessibility rules (jsx-a11y) and hard-coded text (formatjs).
 export default function BadImage() {
   return (
     <div>
       <img src="/photo.jpg" />
-      <div onClick={() => {}}>Cliquer ici</div>
-      <a href="#">En savoir plus</a>
+      <div onClick={() => {}}>Click here</div>
+      <a href="#">Read more</a>
     </div>
   );
 }

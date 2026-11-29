@@ -1,4 +1,4 @@
-/* eslint-disable no-control-regex -- utilitaire tiers : filtre volontairement les caractères de contrôle XML */
+/* eslint-disable no-control-regex -- third-party utility: deliberately filters XML control characters */
 // Give a deck pptxgenjs wrote its own theme colors and theme name. pptxgenjs sets the theme's
 // two fonts (pres.theme) but hard-codes Office's palette, so scheme colors resolve to Office
 // blue and orange until the deck's colors are written into ppt/theme/theme1.xml.
