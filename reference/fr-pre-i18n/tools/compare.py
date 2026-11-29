@@ -17,6 +17,7 @@ ACCEPTED = [
     'Article date formatted with Intl ("2 novembre 2026" instead of "2026-11-02")',
     'New language switcher in the header; adds the passing axe rule valid-lang on AA/AAA steps',
     'GitHub summary: one section per site language',
+    'Footer shows the build version and commit ("Version x.y.z · commit abcdef0"), for matching manual and automated evaluations',
     'Deck: guide path docs/manual-verification.fr.md; slide 12 note sentence announced in v0.3 now present',
 ]
 
@@ -47,6 +48,8 @@ def legacy_to_new(s, step_ids=False):
 
 def without_switcher(s):
     s = re.sub(r'  - navigation "Langue":\n(    .*\n)+', '', s)
+    s = re.sub(r'\n *- paragraph: Version \S+ · commit \S+', '', s)   # footer build version (aria)
+    s = re.sub(r'\n\nVersion \S+ · commit \S+(?=\n)', '', s)          # footer build version (text)
     return s.replace('\nEnglish\nFrançais', '')
 
 unexpected = []

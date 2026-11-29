@@ -51,6 +51,8 @@ export default function Layout({ children }) {
       <main id="main-content" tabIndex={-1}>{children}</main>
       <footer className="site-footer">
         <p>{t('layout.footer.demo')}</p>
+        {/* Version of the build: to be noted by a manual evaluator, to match the automated run. */}
+        <p className="build-info">{t('layout.footer.version', { version: import.meta.env.VITE_APP_VERSION, commit: import.meta.env.VITE_APP_COMMIT })}</p>
         <ul>
           <li><Link to={href('accessibility')}>{t('layout.footer.a11y')}</Link></li>
           <li><Link to={href('contact')}>{t('layout.footer.contact')}</Link></li>

@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { LOCALES, ALL_LOCALES, localeInfo, translator } from '../i18n/lib/catalog.js';
 import { pseudoData } from '../i18n/lib/pseudo.js';
+import { BUILD } from '../scripts/build-info.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const dist = path.resolve(here, '..', 'dist');
@@ -22,7 +23,7 @@ function fixture(name, locale) {
 const app = express();
 app.use(express.json());
 
-app.get('/api/health', (_req, res) => res.json({ status: 'ok' }));
+app.get('/api/health', (_req, res) => res.json({ status: 'ok', ...BUILD }));
 app.get('/api/services', (req, res) => res.json(fixture('services.json', apiLocale(req))));
 app.get('/api/news', (req, res) => res.json(fixture('news.json', apiLocale(req)).map(({ body, ...n }) => n)));
 app.get('/api/news/:id', (req, res) => {

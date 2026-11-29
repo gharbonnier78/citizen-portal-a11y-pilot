@@ -28,6 +28,7 @@ A **fictitious**, multilingual citizen portal (fully mocked back end) used as a 
    npm run report:open              # serves the Allure report on port 8080 (opened automatically)
    ```
 3. To see the application: `npm start`, then open port **4173** in the *Ports* tab (`/en/` or `/fr/`).
+4. To let someone else evaluate it manually (for example the CX team), make port 4173 public and give them the record of [docs/manual-verification.md](docs/manual-verification.md#before-you-start-access-version-and-test-environment). The footer shows the version and commit of the build.
 
 ### Locally (Node 22)
 

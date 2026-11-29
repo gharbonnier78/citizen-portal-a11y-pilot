@@ -8,9 +8,10 @@ import { site, r } from './i18n.js';
 export const test = base.extend({
   siteLocale: ['en', { option: true }],
   t: async ({ siteLocale }, use) => use(site(siteLocale)),
-  // Records the language under test in the report, for every test.
-  _localeParam: [async ({ siteLocale }, use) => {
+  // Records the language and the exact browser under test in the report, for every test.
+  _localeParam: [async ({ siteLocale, browserName, browser }, use) => {
     await allure.parameter(r('param.siteLocale'), siteLocale);
+    await allure.parameter(r('param.browser'), `${browserName} ${browser.version()}`);
     await use();
   }, { auto: true }],
 });

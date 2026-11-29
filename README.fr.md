@@ -28,6 +28,7 @@ Portail citoyen **fictif** et multilingue (back-end entièrement simulé), qui s
    npm run report:open              # sert le rapport Allure sur le port 8080 (ouvert automatiquement)
    ```
 3. Pour voir l'application : `npm start`, puis ouvrir le port **4173** dans l'onglet *Ports* (`/en/` ou `/fr/`).
+4. Pour faire évaluer le site manuellement par une autre personne (par exemple l'équipe CX), rendre le port 4173 public et lui remettre la fiche de [docs/manual-verification.fr.md](docs/manual-verification.fr.md#avant-de-commencer--accès-version-et-environnement-de-test). Le pied de page affiche la version et le commit du build.
 
 ### En local (Node 22)
 
