@@ -169,6 +169,7 @@ npm run demo:regression   # ajoute un bouton icône sans nom → le pipeline éc
 npm run demo:lint         # fichier JSX fautif → le lint le voit dès l'écriture, sans navigateur
 npm run lhci              # Lighthouse CI : 1,0 sur les pages propres… ce qui ne prouve pas la conformité
 npm run deck              # régénère les présentations EN et FR à partir des tables de traduction
+npm run compare:fr-reference  # compare la version française à la référence d'avant l'i18n (0 écart inattendu)
 ```
 
 ## Ce que l'outil ne voit pas

@@ -23,7 +23,8 @@
     "prebuild": "npm run i18n:generate",
     "deck:images": "node scripts/capture-deck-images.mjs",
     "snapshot": "node scripts/snapshot-site.mjs",
-    "report:allure:fr": "REPORT_LOCALE=fr allure generate allure-results"
+    "report:allure:fr": "REPORT_LOCALE=fr allure generate allure-results",
+    "compare:fr-reference": "bash reference/fr-pre-i18n/tools/run.sh"
   },
   "dependencies": {
     "@formatjs/icu-messageformat-parser": "3.5.23",

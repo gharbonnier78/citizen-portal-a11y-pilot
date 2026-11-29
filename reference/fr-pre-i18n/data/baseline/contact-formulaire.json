@@ -1,0 +1,35 @@
+{
+  "step": "contact-formulaire",
+  "level": "AA",
+  "url": "/contact",
+  "axe": "4.14.1",
+  "findings": [
+    {
+      "rule": "button-name",
+      "impact": "critical",
+      "wcag": "4.1.2",
+      "help": "Buttons must have discernible text",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/button-name?application=playwright",
+      "target": ".legacy-icon-btn",
+      "html": "<button type=\"button\" class=\"legacy-icon-btn\"><span aria-hidden=\"true\">✉</span></button>"
+    },
+    {
+      "rule": "color-contrast",
+      "impact": "serious",
+      "wcag": "1.4.3",
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+      "target": ".legacy-note",
+      "html": "<p class=\"legacy-note\">Réponse sous 48 heures ouvrées. Les champs marqués sont obligatoires.</p>"
+    },
+    {
+      "rule": "image-alt",
+      "impact": "critical",
+      "wcag": "1.1.1",
+      "help": "Images must have alternative text",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/image-alt?application=playwright",
+      "target": "img",
+      "html": "<img width=\"120\" height=\"120\" src=\"/conseiller.svg\">"
+    }
+  ]
+}

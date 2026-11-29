@@ -1,0 +1,14 @@
+[A11Y-NEW] 1 nouveau(x) défaut(s) d'accessibilité — Accueil (zone AA, /)
+Ces défauts ne figurent pas dans la référence initiale : ils doivent être corrigés avant fusion.
+
+1. BOUTON SANS NOM
+Problème     : Un bouton n'a aucun texte lisible par les technologies d'assistance (souvent : une icône seule).
+Où           : bouton sans texte lisible (affiche seulement « ⚙ »), juste après « Rechercher », section « Bienvenue sur le portail citoyen »
+Élément      : <button type="button" class="secondary"><span aria-hidden="true">⚙</span></button>
+Qui est gêné : Utilisateurs de lecteur d'écran : ils entendent « bouton » sans savoir à quoi il sert. Utilisateurs de commande vocale : ils ne peuvent pas le nommer.
+Gravité      : Bloquant — certaines personnes ne peuvent pas utiliser cet élément
+Correction   : Ajouter un texte visible dans le bouton, ou à défaut aria-label="…" décrivant l'action (ex. « Envoyer par e-mail »).
+Référentiels : WCAG 4.1.2 Nom, rôle et valeur (A) · RGAA 7.1, 11.9
+Règle axe    : button-name — https://dequeuniversity.com/rules/axe/4.14/button-name?application=playwright
+
+Capture zoomée de chaque défaut : pièces jointes « a11y-…-defaut-N-….png » du rapport Allure.
